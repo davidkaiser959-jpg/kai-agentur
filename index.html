@@ -152,7 +152,7 @@
       --font-display: Georgia, "Times New Roman", serif;
     }
 
-    /* 3. BOB (Dachdecker / Handwerk & Bau – Anthrazit, Ziegelrot & Sicherheitsgelb) */
+    /* 3. BOB (Dachdecker / Handwerk & Bau – scharfe Sans-Display-Schrift) */
     html[data-theme="bob"] {
       --bg: #110f0d;
       --bg-soft: #1f1a16;
@@ -188,7 +188,7 @@
       --playground-grad: linear-gradient(165deg, rgba(41, 31, 24, 0.94), rgba(17, 14, 12, 0.98));
       --featured-grad: linear-gradient(165deg, rgba(64, 42, 26, 0.95), rgba(24, 18, 14, 0.98));
       --radius: 10px;
-      --font-display: Impact, "Arial Black", Haettenschweiler, sans-serif;
+      --font-display: "Arial Black", "Trebuchet MS", system-ui, -apple-system, sans-serif;
     }
 
     /* 4. NOVA (Sneaker / High-Tech & Cyber – Dunkelgrau, Cyber-Lime & Cyan) */
@@ -324,6 +324,19 @@
       overflow-x: hidden;
       padding-bottom: env(safe-area-inset-bottom);
       transition: background 0.35s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    html[data-theme="bob"] .hero-uv-title,
+    html[data-theme="bob"] .sales-headline,
+    html[data-theme="bob"] .section-head h2,
+    html[data-theme="bob"] .packages-head h3,
+    html[data-theme="bob"] .addons-head h3,
+    html[data-theme="bob"] .cta-box h2,
+    html[data-theme="bob"] .popover-title {
+      letter-spacing: -0.01em;
+      font-weight: 850;
     }
 
     a {
@@ -402,6 +415,68 @@
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
+    }
+
+    /* Neuer Header-Menü-Button für alle 5 Unterseiten */
+    .nav-menu-wrap {
+      position: relative;
+    }
+
+    .nav-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 11px;
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 750;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .nav-menu-btn:hover,
+    .nav-menu-btn[aria-expanded="true"] {
+      border-color: var(--accent-pink);
+      background: color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 225px;
+      background: var(--bg-soft);
+      border: 1px solid var(--accent-pink);
+      border-radius: min(16px, var(--radius));
+      padding: 8px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.7), var(--glow);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 55;
+    }
+
+    .nav-dropdown.open {
+      display: flex;
+    }
+
+    .nav-dropdown a {
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-dropdown a:hover {
+      background: color-mix(in srgb, var(--accent) 25%, transparent);
+      color: var(--accent-bright);
     }
 
     .nav-icon-btn {
@@ -1052,48 +1127,6 @@
       font-size: 0.96rem;
     }
 
-    /* Über uns */
-    .about-card {
-      max-width: 920px;
-      margin: 0 auto;
-      background: var(--box-grad);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 32px 26px;
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), var(--glow);
-    }
-
-    .about-lead {
-      font-size: clamp(1.04rem, 1.85vw, 1.18rem);
-      color: var(--text);
-      margin-bottom: 14px;
-      line-height: 1.65;
-    }
-
-    .about-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin: 22px 0;
-      color: var(--text);
-      font-size: 0.98rem;
-    }
-
-    .about-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .about-outro {
-      color: var(--muted);
-      font-size: 0.98rem;
-      line-height: 1.65;
-      padding-top: 14px;
-      border-top: 1px solid var(--card-border);
-    }
-
     /* Pricing */
     .offer-box {
       background: var(--box-grad);
@@ -1154,18 +1187,6 @@
       font-size: 0.9rem;
       color: var(--muted);
       margin-top: 4px;
-    }
-
-    .price-bonus {
-      margin-top: 12px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #6ee7b7;
-      font-size: 0.88rem;
-      font-weight: 750;
-      width: 100%;
     }
 
     .offer-cta {
@@ -1394,172 +1415,6 @@
       font-size: 0.93rem;
     }
 
-    /* Formulare */
-    #formulare .form-wrap {
-      max-width: 920px;
-      margin: 0 auto;
-      background: var(--box-grad);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 32px 26px;
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), var(--glow);
-    }
-
-    #formulare .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    #formulare .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    #formulare .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    #formulare label {
-      font-size: 0.92rem;
-      font-weight: 750;
-      color: var(--text);
-    }
-
-    #formulare input[type="text"],
-    #formulare input[type="email"],
-    #formulare input[type="tel"],
-    #formulare input[type="url"],
-    #formulare select,
-    #formulare textarea {
-      width: 100%;
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
-      border: 1px solid var(--card-border);
-      color: var(--text);
-      border-radius: min(14px, var(--radius));
-      padding: 12px 14px;
-      font-family: inherit;
-      font-size: 0.96rem;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    #formulare input:focus,
-    #formulare select:focus,
-    #formulare textarea:focus {
-      border-color: var(--accent-pink);
-      box-shadow: 0 0 14px var(--ring-color);
-    }
-
-    #formulare textarea {
-      min-height: 96px;
-      resize: vertical;
-    }
-
-    #formulare .addon-toggle-box {
-      background: color-mix(in srgb, var(--accent) 16%, transparent);
-      border: 1px solid var(--card-border);
-      border-radius: min(16px, var(--radius));
-      padding: 16px 18px;
-      margin-bottom: 18px;
-    }
-
-    #formulare .checkbox-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      cursor: pointer;
-      font-weight: 750;
-      color: var(--text);
-    }
-
-    #formulare .checkbox-row input[type="checkbox"] {
-      width: 19px;
-      height: 19px;
-      margin-top: 2px;
-      accent-color: var(--accent-bright);
-      flex-shrink: 0;
-    }
-
-    #formulare .addon-subnote {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 6px;
-      padding-left: 30px;
-    }
-
-    #formulare .dynamic-panel {
-      background: color-mix(in srgb, var(--bg) 65%, transparent);
-      border: 1px solid var(--card-border);
-      border-radius: min(16px, var(--radius));
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-
-    #formulare .panel-title {
-      font-size: 1rem;
-      font-weight: 850;
-      color: var(--accent-bright);
-      margin-bottom: 12px;
-    }
-
-    #formulare .security-note {
-      font-size: 0.88rem;
-      margin-bottom: 18px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #a7f3d0;
-    }
-
-    #formulare .form-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    #formulare .form-actions .btn {
-      flex: 1 1 240px;
-    }
-
-    /* Daten & Sicherheit */
-    #daten-sicherheit .security-grid {
-      max-width: 960px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    #daten-sicherheit .sec-card {
-      background: var(--box-grad);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 24px 22px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38), var(--glow);
-    }
-
-    #daten-sicherheit .sec-card.highlight {
-      grid-column: 1 / -1;
-      border-color: var(--accent-pink);
-    }
-
-    #daten-sicherheit .sec-title {
-      font-size: 1.15rem;
-      font-weight: 850;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    #daten-sicherheit .sec-text {
-      color: var(--text);
-      font-size: 0.96rem;
-      line-height: 1.62;
-    }
-
     /* CTA */
     .cta-box {
       background: var(--box-grad);
@@ -1623,6 +1478,12 @@
       color: var(--text);
       font-size: 0.86rem;
       font-weight: 650;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .footer-tab:hover {
+      border-color: var(--accent-pink);
+      background: color-mix(in srgb, var(--accent) 26%, transparent);
     }
 
     /* Chat Bubble */
@@ -1830,8 +1691,7 @@
       .addons-grid,
       .offer-box,
       .live-cal-box,
-      .uv-cta-stack,
-      #daten-sicherheit .security-grid {
+      .uv-cta-stack {
         grid-template-columns: 1fr;
       }
 
@@ -1842,12 +1702,6 @@
       .hero-stage {
         --stage-size: min(92vw, 62dvh, 520px);
         --avatar-size: clamp(64px, calc(var(--stage-size) * 0.175), 94px);
-      }
-    }
-
-    @media (max-width: 720px) {
-      #formulare .form-grid {
-        grid-template-columns: 1fr;
       }
     }
 
@@ -1883,12 +1737,26 @@
       <a href="#start" class="brand">
         <span class="brand-main">
           <span class="brand-kai">KAI</span>
-          <span>Agentur 🤖</span>
+          <span>Agentur</span>
         </span>
         <span class="brand-sub"><strong>K</strong>unden · <strong>A</strong>utomatisch · <strong>I</strong>nformieren</span>
       </a>
 
       <div class="nav-actions">
+        <div class="nav-menu-wrap" id="navMenuWrap">
+          <button type="button" class="nav-menu-btn" id="navMenuBtn" aria-expanded="false" aria-controls="navDropdown">
+            <span>Seiten &amp; Info</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dropdown" id="navDropdown" role="menu">
+            <a href="ueber-uns.html" role="menuitem">Über uns</a>
+            <a href="formulare.html" role="menuitem">Formulare</a>
+            <a href="daten-sicherheit.html" role="menuitem">Daten &amp; Sicherheit</a>
+            <a href="impressum.html" role="menuitem">Impressum</a>
+            <a href="datenschutz.html" role="menuitem">Datenschutz</a>
+          </div>
+        </div>
+
         <a href="mailto:kai.agentur@gmail.com?subject=Anfrage%20KAI%20Agentur" class="nav-icon-btn nav-icon-email" aria-label="E-Mail senden" title="E-Mail senden">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--accent-dark);">
             <rect x="2" y="4" width="20" height="16" rx="3"></rect>
@@ -1905,7 +1773,7 @@
   </header>
 
   <main>
-    <!-- SCREEN 1: Großes Hauptbild + 6 Berater entlang des Kreises -->
+    <!-- SCREEN 1 -->
     <section id="start" class="hero-full">
       <div class="hero-top">
         <h1 class="hero-uv-title">Deine Website. Dein KI-Berater.</h1>
@@ -1926,48 +1794,48 @@
               alt="Kai – 24/7 KI-Berater für Websites von der KAI Agentur"
             />
           </div>
-          <span class="hero-center-hint" id="heroCenterHint">Klicken für Charakter-Info ✨</span>
+          <span class="hero-center-hint" id="heroCenterHint">Kai – Charakter-Info</span>
         </button>
 
-        <!-- Entlang des Kreises: Kai, Luna, Bob, Marcel, Kevin, Nova -->
+        <!-- Entlang des Kreises -->
         <button type="button" class="hero-orbit-btn active" data-char="kai" aria-label="Kai auswählen">
           <span class="hero-orbit-ring">
-            <img class="hero-orbit-avatar" data-orbit-avatar="kai" src="./kai.png" alt="Kai – KI-Berater der KAI Agentur" />
+            <img class="hero-orbit-avatar" data-orbit-avatar="kai" src="./kai.png" alt="Kai" />
           </span>
           <span class="hero-orbit-tag">Kai</span>
         </button>
 
         <button type="button" class="hero-orbit-btn" data-char="luna" aria-label="Luna auswählen">
           <span class="hero-orbit-ring">
-            <img class="hero-orbit-avatar" data-orbit-avatar="luna" src="./luna.png" alt="Luna – KI-Assistentin für Anfragen" />
+            <img class="hero-orbit-avatar" data-orbit-avatar="luna" src="./luna.png" alt="Luna" />
           </span>
           <span class="hero-orbit-tag">Luna</span>
         </button>
 
         <button type="button" class="hero-orbit-btn" data-char="bob" aria-label="Bob auswählen">
           <span class="hero-orbit-ring">
-            <img class="hero-orbit-avatar" data-orbit-avatar="bob" src="./bob.jpg" alt="Bob – Direkter KI-Berater" />
+            <img class="hero-orbit-avatar" data-orbit-avatar="bob" src="./bob.jpg" alt="Bob" />
           </span>
           <span class="hero-orbit-tag">Bob</span>
         </button>
 
         <button type="button" class="hero-orbit-btn" data-char="marcel" aria-label="Marcel auswählen">
           <span class="hero-orbit-ring">
-            <img class="hero-orbit-avatar" data-orbit-avatar="marcel" src="./marcel.png" alt="Marcel – Kundenzufriedenheit & Service" />
+            <img class="hero-orbit-avatar" data-orbit-avatar="marcel" src="./marcel.png" alt="Marcel" />
           </span>
           <span class="hero-orbit-tag">Marcel</span>
         </button>
 
         <button type="button" class="hero-orbit-btn" data-char="kevin" aria-label="Kevin auswählen">
           <span class="hero-orbit-ring">
-            <img class="hero-orbit-avatar" data-orbit-avatar="kevin" src="./kevin.png" alt="Kevin – Lockerer KI-Berater" />
+            <img class="hero-orbit-avatar" data-orbit-avatar="kevin" src="./kevin.png" alt="Kevin" />
           </span>
           <span class="hero-orbit-tag">Kevin</span>
         </button>
 
         <button type="button" class="hero-orbit-btn" data-char="nova" aria-label="Nova auswählen">
           <span class="hero-orbit-ring">
-            <img class="hero-orbit-avatar" data-orbit-avatar="nova" src="./nova.png" alt="Nova – Schnelle KI-Assistentin" />
+            <img class="hero-orbit-avatar" data-orbit-avatar="nova" src="./nova.png" alt="Nova" />
           </span>
           <span class="hero-orbit-tag">Nova</span>
         </button>
@@ -1986,8 +1854,8 @@
           <div class="popover-identity">
             <img id="popoverAvatar" class="popover-avatar" src="./kai.png" alt="Aktiver Charakter" />
             <div>
-              <div class="popover-title" id="popoverTitle">Kai – Dein KI-Berater 🤖✨</div>
-              <div class="popover-sub" id="popoverSub">● online · Ruhig, klar &amp; souverän</div>
+              <div class="popover-title" id="popoverTitle">Kai – Strategischer KI-Berater</div>
+              <div class="popover-sub" id="popoverSub">● online · Klarer Fokus &amp; ruhige Führung</div>
             </div>
           </div>
           <button type="button" class="popover-close" id="popoverClose" aria-label="Popover schließen">✕</button>
@@ -1995,7 +1863,7 @@
 
         <p class="popover-quote" id="popoverQuote"></p>
 
-        <div class="popover-pills" aria-label="Stil im Popover wechseln">
+        <div class="popover-pills" aria-label="Charakter im Popover wechseln">
           <button type="button" class="popover-pill-btn active" data-char="kai">Kai</button>
           <button type="button" class="popover-pill-btn" data-char="luna">Luna</button>
           <button type="button" class="popover-pill-btn" data-char="bob">Bob</button>
@@ -2005,8 +1873,8 @@
         </div>
 
         <div class="popover-actions">
-          <button type="button" class="btn btn-uv" id="popoverChatBtn">Im Chat direkt testen 💬</button>
-          <a href="#formulare" class="btn btn-uv-outline" id="popoverFormLink">Projekt anfragen</a>
+          <button type="button" class="btn btn-uv" id="popoverChatBtn">Im Chat direkt testen</button>
+          <a href="formulare.html" class="btn btn-uv-outline">Zum Formular</a>
         </div>
       </div>
     </div>
@@ -2022,9 +1890,9 @@
         </div>
 
         <div class="uv-cta-stack">
-          <button type="button" class="btn btn-uv" id="dynamicTalkBtn" data-open-chat>Mit Kai sprechen 💬</button>
-          <a href="#paket" class="btn btn-uv-outline">Pakete &amp; Preise ansehen 💎</a>
-          <a href="#formulare" class="btn btn-uv-outline">Projektformular öffnen 📝</a>
+          <button type="button" class="btn btn-uv" id="dynamicTalkBtn" data-open-chat>Mit Kai sprechen</button>
+          <a href="#paket" class="btn btn-uv-outline">Pakete &amp; Preise ansehen</a>
+          <a href="formulare.html" class="btn btn-uv-outline">Formulare öffnen</a>
         </div>
 
         <!-- Interaktiver 6er-Playground -->
@@ -2032,12 +1900,12 @@
           <div class="playground-top-label">Wähle deinen Charakter – Name, Bild, Buttons, Design &amp; Chat-Stil ändern sich live:</div>
 
           <div class="team-selector-grid" id="teamSelectorGrid">
-            <button type="button" class="team-btn active" data-char="kai">Kai 🤖✨</button>
-            <button type="button" class="team-btn" data-char="luna">Luna 🌸📋</button>
-            <button type="button" class="team-btn" data-char="bob">Bob 🛠️💪</button>
-            <button type="button" class="team-btn" data-char="nova">Nova 🚀📝</button>
-            <button type="button" class="team-btn" data-char="kevin">Kevin 😂</button>
-            <button type="button" class="team-btn" data-char="marcel">Marcel 🏆📞</button>
+            <button type="button" class="team-btn active" data-char="kai">Kai</button>
+            <button type="button" class="team-btn" data-char="luna">Luna</button>
+            <button type="button" class="team-btn" data-char="bob">Bob</button>
+            <button type="button" class="team-btn" data-char="nova">Nova</button>
+            <button type="button" class="team-btn" data-char="kevin">Kevin</button>
+            <button type="button" class="team-btn" data-char="marcel">Marcel</button>
           </div>
 
           <div class="active-char-card">
@@ -2050,10 +1918,8 @@
               />
             </div>
             <div>
-              <div class="active-char-role" id="activeCharRole">Kai – Dein KI-Berater 🤖✨</div>
-              <p class="active-char-quote" id="activeCharQuote">
-                Ruhig, souverän und glasklar. Beantwortet Fragen rund um die Uhr, erklärt alles verständlich und führt Besucher ohne Druck direkt zur Anfrage.
-              </p>
+              <div class="active-char-role" id="activeCharRole">Kai – Strategischer KI-Berater</div>
+              <p class="active-char-quote" id="activeCharQuote"></p>
             </div>
           </div>
         </div>
@@ -2064,24 +1930,24 @@
     <section id="vorteile">
       <div class="container">
         <div class="section-head">
-          <h2 id="benefitsTitle">Was Kai als 24/7 KI-Berater für deine Website übernimmt ⚡</h2>
+          <h2 id="benefitsTitle">Was Kai als 24/7 KI-Berater für deine Website übernimmt</h2>
           <p>Weniger verpasste Anfragen während der Arbeit, mehr echte Kundenanfragen direkt in deinem Postfach.</p>
         </div>
 
         <div class="grid-3">
           <div class="card">
             <span class="card-icon">💬</span>
-            <h3>Sofortige Antworten ⚡</h3>
+            <h3>Sofortige Antworten</h3>
             <p>Erklärt Leistungen, Öffnungszeiten, Preise und Abläufe direkt im Chat – ohne Wartezeit für deine Besucher.</p>
           </div>
           <div class="card">
             <span class="card-icon">📅</span>
-            <h3>Termin- &amp; Rückrufanfragen 📝</h3>
+            <h3>Termin- &amp; Rückrufanfragen</h3>
             <p>Statt Besucher an leere Kontaktformulare zu verlieren, werden gezielt Name, Anliegen sowie Termin- oder Rückrufwunsch abgefragt – auf Wunsch mit Live-Kalender.</p>
           </div>
           <div class="card">
             <span class="card-icon">📩</span>
-            <h3>Automatische E-Mail an dich &amp; Kunden 🚀</h3>
+            <h3>Automatische E-Mail an dich &amp; Kunden</h3>
             <p>Jede Anfrage geht automatisiert per E-Mail an dich und den Kunden – sauber zusammengefasst, damit du direkt nachfassen kannst.</p>
           </div>
         </div>
@@ -2092,57 +1958,26 @@
     <section id="ablauf">
       <div class="container">
         <div class="section-head">
-          <h2>In 3 Schritten startklar ✨</h2>
-          <p>Du musst dich um keine Technik kümmern 🛠️ – wir übernehmen Design, Einrichtung und Einbindung, ohne dass du uns Passwörter geben musst.</p>
+          <h2>In 3 Schritten startklar</h2>
+          <p>Du musst dich um keine Technik kümmern – wir übernehmen Design, Einrichtung und Einbindung, ohne dass du uns Passwörter geben musst.</p>
         </div>
 
         <div class="grid-3">
           <div class="card">
             <span class="card-icon">1️⃣</span>
-            <h3>Kurzes Gespräch &amp; Paketwahl ☕</h3>
-            <p>Wir klären in 15 Minuten ⏱️, welches Paket zu dir passt, wie dein Auftritt wirken soll und welche Aufgaben dein KI-Berater übernimmt.</p>
+            <h3>Kurzes Gespräch &amp; Paketwahl</h3>
+            <p>Wir klären in 15 Minuten, welches Paket zu dir passt, wie dein Auftritt wirken soll und welche Aufgaben dein KI-Berater übernimmt.</p>
           </div>
           <div class="card">
             <span class="card-icon">2️⃣</span>
-            <h3>Live-Entwicklung auf unserer Muster-Domain 🎨</h3>
-            <p>Wir gestalten deine Website und richten deinen KI-Berater exakt auf deinen Betrieb und deinen Tonfall ein 🎯 – du bist live dabei, testest alles vorab über eine Muster-Domain und gibst direkt Feedback.</p>
+            <h3>Live-Entwicklung auf unserer Muster-Domain</h3>
+            <p>Wir gestalten deine Website und richten deinen KI-Berater exakt auf deinen Betrieb und deinen Tonfall ein – du bist live dabei, testest alles vorab über eine Muster-Domain und gibst direkt Feedback.</p>
           </div>
           <div class="card">
             <span class="card-icon">3️⃣</span>
-            <h3>Freigabe &amp; Livegang 🎉</h3>
-            <p>Nach deinem Feinschliff geht alles sauber auf deiner Domain online 🌐 – sofort startklar für neue Anfragen und Termine.</p>
+            <h3>Freigabe &amp; Livegang</h3>
+            <p>Nach deinem Feinschliff geht alles sauber auf deiner Domain online – sofort startklar für neue Anfragen und Termine.</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Über uns -->
-    <section id="ueber-uns">
-      <div class="container">
-        <div class="section-head">
-          <h2>Über uns</h2>
-          <p>Design mit Charakter. Technik, die für dich arbeitet.</p>
-        </div>
-
-        <div class="about-card">
-          <p class="about-lead">
-            Wir sind eine digitale Agentur für modernes Webdesign, starkes Branding und intelligente KI-Berater. Unser Anspruch ist klar: Websites sollen nicht wie austauschbare Baukästen aussehen – und potenzielle Kunden sollen sofort Antworten und Orientierung bekommen, statt abzuspringen.
-          </p>
-          <p class="about-lead">
-            Deshalb verbinden wir markantes, individuelles Design mit KI-Assistenten, die rund um die Uhr für deine Besucher da sind: Sie beantworten Fragen sofort, qualifizieren Anfragen vor, buchen auf Wunsch feste Termine und leiten alles sauber per E-Mail an dich und deinen Kunden weiter.
-          </p>
-
-          <ul class="about-list">
-            <li><span>•</span><span><strong>Eigenständiges Design statt Standard-Templates:</strong> Jede Seite wird passend zu deiner Marke und Zielgruppe gestaltet.</span></li>
-            <li><span>•</span><span><strong>Live dabei statt Blindflug:</strong> Während der gesamten Entwicklung begleiten wir dich aktiv im Prozess – du kannst den aktuellen Stand jederzeit live über eine eigene Muster-Domain einsehen, testen und direkt Feedback geben.</span></li>
-            <li><span>•</span><span><strong>Spürbare Entlastung im Alltag:</strong> Dein KI-Berater übernimmt Routinefragen und Terminkoordination 24/7 – ohne Wartezeit für deine Besucher.</span></li>
-            <li><span>•</span><span><strong>Klare Prozesse &amp; feste Ansprechpartner:</strong> Transparente Pakete, realistische Umsetzungszeiten und persönliche Betreuung von der ersten Idee bis zum laufenden Betrieb.</span></li>
-            <li><span>•</span><span><strong>Sicherheit ohne Umwege:</strong> Du behältst jederzeit die volle Kontrolle über deine Zugänge – wir fragen niemals nach deinen Passwörtern.</span></li>
-          </ul>
-
-          <p class="about-outro">
-            Ob kompakter One-Pager, verkaufsstarke Unternehmensseite, eigene Gastro-Bestell-App oder ein KI-Berater für deine bestehende Website: Wir bauen digitale Lösungen, die professionell auftreten und messbar Ergebnisse liefern.
-          </p>
         </div>
       </div>
     </section>
@@ -2151,7 +1986,7 @@
     <section id="paket">
       <div class="container">
         <div class="section-head">
-          <h2>Websites &amp; KI-Berater – Pakete &amp; Preise 💶</h2>
+          <h2>Websites &amp; KI-Berater – Pakete &amp; Preise</h2>
           <p>Einstieg mit dem 24/7 KI-Berater für deine bestehende Website oder eines unserer Pakete – plus zubuchbarem Live-Terminkalender mit Echtzeit-Abgleich.</p>
         </div>
 
@@ -2161,24 +1996,24 @@
             <span class="pkg-badge">Einstieg · Solo KI-Bot</span>
             <h2>24/7 KI-Berater für deine bestehende Website</h2>
             <ul class="offer-list">
-              <li><span>🧠</span><span>Individuell auf deinen Betrieb konfiguriert (Umsetzung ca. 2–4 Werktage)</span></li>
-              <li><span>💬</span><span>Beantwortet Kundenfragen, nimmt Terminanfragen an &amp; versendet E-Mails</span></li>
-              <li><span>📩</span><span>Automatische E-Mail-Zusammenfassung an dich &amp; den Kunden</span></li>
-              <li><span>🌐</span><span>Saubere Einbindung auf deiner bestehenden Website ohne Passwort-Weitergabe</span></li>
+              <li><span>•</span><span>Individuell auf deinen Betrieb konfiguriert (Umsetzung ca. 2–4 Werktage)</span></li>
+              <li><span>•</span><span>Beantwortet Kundenfragen, nimmt Terminanfragen an &amp; versendet E-Mails</span></li>
+              <li><span>•</span><span>Automatische E-Mail-Zusammenfassung an dich &amp; den Kunden</span></li>
+              <li><span>•</span><span>Saubere Einbindung auf deiner bestehenden Website ohne Passwort-Weitergabe</span></li>
             </ul>
           </div>
           <div class="price-panel">
             <div class="price-main">490 €</div>
-            <div class="price-caption">einmalig 🛠️</div>
+            <div class="price-caption">einmalig</div>
             <div class="price-sub">+ 50 € / Monat</div>
-            <div class="price-caption">Betrieb, Hosting &amp; Support ☁️</div>
-            <button type="button" class="btn btn-uv offer-cta" data-package="Solo KI-Bot (490 € einmalig | 50 € / Monat) anfragen">Solo KI-Bot anfragen 💬</button>
+            <div class="price-caption">Betrieb, Hosting &amp; Support</div>
+            <a href="formulare.html" class="btn btn-uv offer-cta">Solo KI-Bot anfragen</a>
           </div>
         </div>
 
         <!-- Die 3 Komplettpakete -->
         <div class="packages-head">
-          <h3>Die 3 Komplettpakete – Website &amp; 24/7 KI-Berater 🌐</h3>
+          <h3>Die 3 Komplettpakete – Website &amp; 24/7 KI-Berater</h3>
           <p>Wähle den Umfang, der zu deinem Unternehmen passt – auf Wunsch mit Live-Terminkalender-Add-on.</p>
         </div>
 
@@ -2186,83 +2021,83 @@
           <!-- Paket 1: Starter -->
           <div class="pkg-card">
             <div>
-              <span class="pkg-badge">Paket 1 · Starter 🌱</span>
+              <span class="pkg-badge">Paket 1 · Starter</span>
               <h4 class="pkg-title">Starter</h4>
               <p class="pkg-desc">Kompakter One-Pager oder Basis-Webseite inklusive KI-Berater und Google-Anmeldung.</p>
 
               <div class="pkg-price-box">
                 <div class="pkg-price">990 €</div>
-                <div class="price-caption">einmalig 🛠️</div>
+                <div class="price-caption">einmalig</div>
                 <div class="pkg-monthly">+ 79 € / Monat</div>
-                <div class="price-caption">Website- &amp; KI-Betrieb, Hosting &amp; Support ☁️</div>
-                <div class="pkg-bonus">🎁 1 Monat gratis</div>
+                <div class="price-caption">Website- &amp; KI-Betrieb, Hosting &amp; Support</div>
+                <div class="pkg-bonus">1 Monat gratis</div>
               </div>
 
               <ul class="pkg-list">
-                <li><span>💻</span><span>Moderne Website (1–3 Seiten, Handy &amp; Desktop)</span></li>
-                <li><span>🤖</span><span>Voller 24/7 KI-Berater für Support, Termine &amp; E-Mails</span></li>
-                <li><span>🔍</span><span>Einrichtung &amp; Anmeldung bei Google</span></li>
-                <li><span>📄</span><span>Technische Einbindung bereitgestellter Rechtstexte</span></li>
+                <li><span>•</span><span>Moderne Website (1–3 Seiten, Handy &amp; Desktop)</span></li>
+                <li><span>•</span><span>Voller 24/7 KI-Berater für Support, Termine &amp; E-Mails</span></li>
+                <li><span>•</span><span>Einrichtung &amp; Anmeldung bei Google</span></li>
+                <li><span>•</span><span>Technische Einbindung bereitgestellter Rechtstexte</span></li>
               </ul>
             </div>
-            <button type="button" class="btn btn-uv-outline pkg-cta" data-package="Paket 1 · Starter (990 € einmalig | 79 € / Monat) anfragen">Paket 1 anfragen 💬</button>
-          </div>
+            <a href="formulare.html" class="btn btn-uv-outline pkg-cta">Paket 1 anfragen</a>
+            </div>
 
           <!-- Paket 2: Business -->
           <div class="pkg-card featured">
             <div>
-              <span class="pkg-badge">Paket 2 · Business ⭐ (Bestseller)</span>
+              <span class="pkg-badge">Paket 2 · Business (Bestseller)</span>
               <h4 class="pkg-title">Business</h4>
               <p class="pkg-desc">Verkaufsstarke Unternehmens-Webseite, KI-Berater, Google-Integration, E-Mail- &amp; Visitenkarten-Design.</p>
 
               <div class="pkg-price-box">
                 <div class="pkg-price">1.690 €</div>
-                <div class="price-caption">einmalig 🛠️</div>
+                <div class="price-caption">einmalig</div>
                 <div class="pkg-monthly">+ 119 € / Monat</div>
-                <div class="price-caption">Website- &amp; KI-Betrieb, Hosting &amp; Support ☁️</div>
-                <div class="pkg-bonus">🎁 2 Monate gratis</div>
+                <div class="price-caption">Website- &amp; KI-Betrieb, Hosting &amp; Support</div>
+                <div class="pkg-bonus">2 Monate gratis</div>
               </div>
 
               <ul class="pkg-list">
-                <li><span>🌐</span><span>Verkaufsstarke Website (bis zu 6 Seiten)</span></li>
-                <li><span>🤖</span><span>Individuell trainierter 24/7 KI-Berater</span></li>
-                <li><span>🔍</span><span>Vollständige Google-Integration</span></li>
-                <li><span>✉️🃏</span><span>Professionelles E-Mail-Design &amp; Visitenkartendesign (inkl. QR-Code)</span></li>
+                <li><span>•</span><span>Verkaufsstarke Website (bis zu 6 Seiten)</span></li>
+                <li><span>•</span><span>Individuell trainierter 24/7 KI-Berater</span></li>
+                <li><span>•</span><span>Vollständige Google-Integration</span></li>
+                <li><span>•</span><span>Professionelles E-Mail-Design &amp; Visitenkartendesign (inkl. QR-Code)</span></li>
               </ul>
             </div>
-            <button type="button" class="btn btn-uv pkg-cta" data-package="Paket 2 · Business (1.690 € einmalig | 119 € / Monat) anfragen">Paket 2 anfragen 🚀</button>
+            <a href="formulare.html" class="btn btn-uv pkg-cta">Paket 2 anfragen</a>
           </div>
 
           <!-- Paket 3: Premium -->
           <div class="pkg-card">
             <div>
-              <span class="pkg-badge">Paket 3 · Premium 👑</span>
+              <span class="pkg-badge">Paket 3 · Premium</span>
               <h4 class="pkg-title">Premium</h4>
               <p class="pkg-desc">Verkaufs- &amp; Leistungsplattform für mehrere Leistungsbereiche, Teamstrukturen und Priority-Support.</p>
 
               <div class="pkg-price-box">
                 <div class="pkg-price">2.490 €</div>
-                <div class="price-caption">einmalig 🛠️</div>
+                <div class="price-caption">einmalig</div>
                 <div class="pkg-monthly">+ 159 € / Monat</div>
-                <div class="price-caption">Website- &amp; KI-Betrieb, Hosting &amp; Priority-Betreuung ☁️</div>
-                <div class="pkg-bonus">🎁 3 Monate gratis</div>
+                <div class="price-caption">Website- &amp; KI-Betrieb, Hosting &amp; Priority-Betreuung</div>
+                <div class="pkg-bonus">3 Monate gratis</div>
               </div>
 
               <ul class="pkg-list">
-                <li><span>🎨</span><span>Individuelles Design für mehrere Leistungsbereiche &amp; Teams</span></li>
-                <li><span>⚡</span><span>Maßgeschneiderte Anfrage- &amp; Terminfunktionen inkl. KI-Berater</span></li>
-                <li><span>📍</span><span>Optimiertes Google-Unternehmensprofil für lokale Sichtbarkeit</span></li>
-                <li><span>👑</span><span>Priority-Support &amp; laufende Feinabstimmungen</span></li>
+                <li><span>•</span><span>Individuelles Design für mehrere Leistungsbereiche &amp; Teams</span></li>
+                <li><span>•</span><span>Maßgeschneiderte Anfrage- &amp; Terminfunktionen inkl. KI-Berater</span></li>
+                <li><span>•</span><span>Optimiertes Google-Unternehmensprofil für lokale Sichtbarkeit</span></li>
+                <li><span>•</span><span>Priority-Support &amp; laufende Feinabstimmungen</span></li>
               </ul>
             </div>
-            <button type="button" class="btn btn-uv-outline pkg-cta" data-package="Paket 3 · Premium (2.490 € einmalig | 159 € / Monat) anfragen">Paket 3 anfragen 💬</button>
+            <a href="formulare.html" class="btn btn-uv-outline pkg-cta">Paket 3 anfragen</a>
           </div>
         </div>
 
         <!-- Zubuchbares Add-on: Live-Terminkalender mit Echtzeit-Abgleich -->
         <div class="live-cal-box" id="live-kalender">
           <div>
-            <span class="pkg-badge">Zubuchbares Add-on für jedes Paket &amp; den Solo KI-Bot 📅</span>
+            <span class="pkg-badge">Zubuchbares Add-on für jedes Paket &amp; den Solo KI-Bot</span>
             <h3>Live-Terminkalender mit Echtzeit-Abgleich</h3>
             <p class="pkg-desc" style="margin-top: 8px; margin-bottom: 0; color: var(--text);">
               Feste Terminbuchung direkt über den KI-Bot mit automatischem Kalender-Abgleich. Wird am Telefon oder im Team manuell ein Termin eingetragen, erkennt und blockiert das System den Zeitraum sofort, damit keine Doppelbuchungen entstehen – inklusive Bestätigung per E-Mail an dich und den Kunden sowie eigenem Anfrage-Formular.
@@ -2270,17 +2105,17 @@
           </div>
           <div class="price-panel">
             <div class="price-main">490 €</div>
-            <div class="price-caption">einmalig 🛠️</div>
+            <div class="price-caption">einmalig</div>
             <div class="price-sub">+ 39 € / Monat</div>
-            <div class="price-caption">Echtzeit-Sync &amp; Support 🔄</div>
-            <button type="button" class="btn btn-uv offer-cta" id="selectCalendarAddonBtn">Live-Kalender im Formular wählen 📅</button>
+            <div class="price-caption">Echtzeit-Sync &amp; Support</div>
+            <a href="formulare.html" class="btn btn-uv offer-cta">Live-Kalender im Formular wählen</a>
           </div>
         </div>
 
         <!-- Einzelleistungen & Add-ons -->
         <div class="addons-box" id="addons">
           <div class="addons-head">
-            <h3>Einzelleistungen &amp; Erweiterungen 🧩</h3>
+            <h3>Einzelleistungen &amp; Erweiterungen</h3>
             <p>Flexibel zubuchbar – passend zu deinem Einstieg oder Komplettpaket.</p>
           </div>
 
@@ -2288,223 +2123,46 @@
             <div class="addon-card">
               <div>
                 <div class="addon-top">
-                  <div class="addon-title">🃏 Visitenkarten-Design</div>
+                  <div class="addon-title">Visitenkarten-Design</div>
                   <div class="addon-price">99 € einmalig</div>
                 </div>
                 <p class="addon-desc">Vorder- &amp; Rückseite, druckfertig, inkl. QR-Code direkt zum KI-Chat.</p>
               </div>
-              <button type="button" class="btn btn-uv-outline addon-btn" data-package="Visitenkarten-Design (99 € einmalig) anfragen">Visitenkarten anfragen</button>
+              <a href="formulare.html" class="btn btn-uv-outline addon-btn">Visitenkarten anfragen</a>
             </div>
 
             <div class="addon-card">
               <div>
                 <div class="addon-top">
-                  <div class="addon-title">🗺️ Google-Anmeldung &amp; Maps-Setup</div>
+                  <div class="addon-title">Google-Anmeldung &amp; Maps-Setup</div>
                   <div class="addon-price">149 € einmalig</div>
                 </div>
                 <p class="addon-desc">Indexierung &amp; Google Unternehmensprofil – bewusst optional.</p>
               </div>
-              <button type="button" class="btn btn-uv-outline addon-btn" data-package="Google-Anmeldung & Maps-Setup (149 € einmalig) anfragen">Google &amp; Maps anfragen</button>
+              <a href="formulare.html" class="btn btn-uv-outline addon-btn">Google &amp; Maps anfragen</a>
             </div>
 
             <div class="addon-card">
               <div>
                 <div class="addon-top">
-                  <div class="addon-title">✉️ E-Mail-Design &amp; Signatur</div>
+                  <div class="addon-title">E-Mail-Design &amp; Signatur</div>
                   <div class="addon-price">199 € einmalig</div>
                 </div>
                 <p class="addon-desc">HTML-Signatur &amp; E-Mail-Layout für Desktop &amp; Smartphone.</p>
               </div>
-              <button type="button" class="btn btn-uv-outline addon-btn" data-package="E-Mail-Design & Signatur (199 € einmalig) anfragen">E-Mail-Design anfragen</button>
+              <a href="formulare.html" class="btn btn-uv-outline addon-btn">E-Mail-Design anfragen</a>
             </div>
 
             <div class="addon-card">
               <div>
                 <div class="addon-top">
-                  <div class="addon-title">💻 Solo-Website (ohne KI)</div>
+                  <div class="addon-title">Solo-Website (ohne KI)</div>
                   <div class="addon-price">690 € einmalig + 39 € / Monat</div>
                 </div>
                 <p class="addon-desc">1–3 Seiten, mobiloptimiert, Kontakt-Buttons (ohne KI-Berater).</p>
               </div>
-              <button type="button" class="btn btn-uv-outline addon-btn" data-package="Solo-Website ohne KI (690 € einmalig + 39 € / Monat) anfragen">Solo-Website anfragen</button>
+              <a href="formulare.html" class="btn btn-uv-outline addon-btn">Solo-Website anfragen</a>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Formulare -->
-    <section id="formulare">
-      <div class="container">
-        <div class="section-head">
-          <h2>Projekt- &amp; Anfrageformular</h2>
-          <p>Wähle dein Wunschpaket oder Add-on – das Formular passt sich automatisch an dein Vorhaben an.</p>
-        </div>
-
-        <div class="form-wrap">
-          <form id="kaiProjectForm">
-            <div class="form-grid">
-              <div class="form-group full">
-                <label for="fPackage">1. Was möchtest du anfragen?</label>
-                <select id="fPackage" name="package" required>
-                  <option value="Solo KI-Bot (490 € einmalig | 50 € / Monat)">Solo KI-Bot – für bestehende Website (490 € einmalig | 50 € / Monat)</option>
-                  <option value="Paket 1: Starter (990 € einmalig | 79 € / Monat)" selected>Paket 1: Starter – Website &amp; KI-Berater (990 € einmalig | 79 € / Monat)</option>
-                  <option value="Paket 2: Business (1.690 € einmalig | 119 € / Monat)">Paket 2: Business – Website, KI &amp; Design (1.690 € einmalig | 119 € / Monat)</option>
-                  <option value="Paket 3: Premium (2.490 € einmalig | 159 € / Monat)">Paket 3: Premium – Plattform, KI &amp; Priority (2.490 € einmalig | 159 € / Monat)</option>
-                  <option value="Spezialpaket: Gastro & Pizza-Bestell-App">Spezialpaket: Gastro &amp; Pizza-Bestell-App</option>
-                  <option value="Nur Add-on: Live-Terminkalender mit Echtzeit-Abgleich (490 € einmalig | 39 € / Monat)">Nur Add-on: Live-Terminkalender mit Echtzeit-Abgleich (490 € einmalig | 39 € / Monat)</option>
-                  <option value="Solo-Website ohne KI (690 € einmalig | 39 € / Monat)">Solo-Website ohne KI (690 € einmalig | 39 € / Monat)</option>
-                  <option value="Einzelleistungen (Visitenkarten 99 € / Google 149 € / E-Mail-Design 199 €)">Einzelleistungen (Visitenkarten 99 € / Google 149 € / E-Mail-Design 199 €)</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="fName">Dein Name *</label>
-                <input type="text" id="fName" name="name" placeholder="Vor- und Nachname" required />
-              </div>
-
-              <div class="form-group">
-                <label for="fCompany">Unternehmen / Branche *</label>
-                <input type="text" id="fCompany" name="company" placeholder="z. B. Muster Praxis GmbH" required />
-              </div>
-
-              <div class="form-group">
-                <label for="fEmail">E-Mail-Adresse *</label>
-                <input type="email" id="fEmail" name="email" placeholder="name@betrieb.de" required />
-              </div>
-
-              <div class="form-group">
-                <label for="fPhone">Telefon / WhatsApp (für Rückfragen)</label>
-                <input type="tel" id="fPhone" name="phone" placeholder="+49 ..." />
-              </div>
-
-              <div class="form-group full">
-                <label for="fWebsite">Bestehende Website (falls vorhanden)</label>
-                <input type="url" id="fWebsite" name="website" placeholder="https://www.deine-seite.de" />
-              </div>
-            </div>
-
-            <!-- Add-on Checkbox: Live-Terminkalender -->
-            <div class="addon-toggle-box" id="calendarAddonBox">
-              <label class="checkbox-row">
-                <input type="checkbox" id="fAddCalendar" name="addCalendar" />
-                <span>Add-on: Live-Terminkalender mit Echtzeit-Abgleich dazubuchen (+ 490 € einmalig | + 39 € / Monat)</span>
-              </label>
-              <div class="addon-subnote">
-                Feste Terminbuchung direkt über den KI-Bot. Wird am Telefon oder im Team manuell ein Termin eingetragen, blockiert das System den Zeitraum automatisch gegen Doppelbuchungen.
-              </div>
-            </div>
-
-            <!-- Dynamische Kalender-Felder -->
-            <div class="dynamic-panel" id="calendarDetailsPanel" style="display: none;">
-              <div class="panel-title">Angaben für deinen Live-Terminkalender</div>
-              <div class="form-grid" style="margin-bottom: 0;">
-                <div class="form-group">
-                  <label for="fCalSystem">Welchen Kalender nutzt ihr aktuell?</label>
-                  <select id="fCalSystem" name="calSystem">
-                    <option value="Google Kalender">Google Kalender</option>
-                    <option value="Microsoft Outlook / Exchange">Microsoft Outlook / Exchange</option>
-                    <option value="Apple iCloud Kalender">Apple iCloud Kalender</option>
-                    <option value="Integriertes Kalender-Dashboard nutzen">Integriertes Kalender-Dashboard nutzen</option>
-                    <option value="Eigene Praxis-/Branchen-Software">Eigene Praxis-/Branchen-Software</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="fCalSlots">Terminarten &amp; Terminlängen</label>
-                  <input type="text" id="fCalSlots" name="calSlots" placeholder="z. B. Erstberatung 30 Min., Kontrolle 15 Min." />
-                </div>
-                <div class="form-group full">
-                  <label for="fCalHours">Buchbare Tage, Uhrzeiten &amp; Pufferzeiten</label>
-                  <input type="text" id="fCalHours" name="calHours" placeholder="z. B. Mo–Fr 08:30–17:00 Uhr, 10 Min. Puffer zwischen Terminen" />
-                </div>
-              </div>
-            </div>
-
-            <!-- Projektdetails -->
-            <div class="dynamic-panel">
-              <div class="panel-title">Projektdetails &amp; Wünsche</div>
-              <div class="form-grid" style="margin-bottom: 0;">
-                <div class="form-group">
-                  <label for="fBotStyle">Bevorzugter KI-Berater-Stil</label>
-                  <select id="fBotStyle" name="botStyle">
-                    <option value="Kai (Ruhig, klar & souverän)">Kai (Ruhig, klar &amp; souverän)</option>
-                    <option value="Luna (Herzlich & top organisiert)">Luna (Herzlich &amp; top organisiert)</option>
-                    <option value="Bob (Direkt & anpackend)">Bob (Direkt &amp; anpackend)</option>
-                    <option value="Nova (Frisch & blitzschnell)">Nova (Frisch &amp; blitzschnell)</option>
-                    <option value="Kevin (Locker & entspannt)">Kevin (Locker &amp; entspannt)</option>
-                    <option value="Marcel (Verbindlich & lösungsorientiert)">Marcel (Verbindlich &amp; lösungsorientiert)</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="fTimeline">Gewünschter Start</label>
-                  <select id="fTimeline" name="timeline">
-                    <option value="So schnell wie möglich">So schnell wie möglich</option>
-                    <option value="In den nächsten 2–4 Wochen">In den nächsten 2–4 Wochen</option>
-                    <option value="Erst einmal unverbindlich beraten lassen">Erst einmal unverbindlich beraten lassen</option>
-                  </select>
-                </div>
-                <div class="form-group full">
-                  <label for="fNotes" id="fNotesLabel">Wichtige Leistungen, Aufgaben des KI-Beraters oder Besonderheiten</label>
-                  <textarea id="fNotes" name="notes" placeholder="Beschreibe kurz deinen Betrieb, gewünschte Seiten/Funktionen oder welche Aufgaben dein KI-Berater übernehmen soll..."></textarea>
-                </div>
-              </div>
-            </div>
-
-            <div class="security-note">
-              Sicherheitshinweis: Bitte trage hier niemals Passwörter ein. Du behältst jederzeit die volle Kontrolle über deine Zugänge – wir fragen niemals nach deinen Passwörtern.
-            </div>
-
-            <div class="form-actions">
-              <button type="submit" class="btn btn-uv">Anfrage per E-Mail absenden</button>
-              <button type="button" class="btn btn-uv-outline" id="sendFormToChatBtn">Daten direkt an KI-Berater im Chat übergeben</button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- Daten & Sicherheit -->
-    <section id="daten-sicherheit">
-      <div class="container">
-        <div class="section-head">
-          <h2>Daten &amp; Sicherheit</h2>
-          <p>Volle Kontrolle für dich, klare Abläufe und Schutz deiner Zugänge von Anfang an.</p>
-        </div>
-
-        <div class="security-grid">
-          <div class="sec-card highlight">
-            <div class="sec-title">Keine Passwörter nötig – deine Zugänge bleiben bei dir</div>
-            <p class="sec-text">
-              Wir fragen niemals nach deinen Passwörtern. Du behältst jederzeit die volle Hoheit über deine Konten, Domains und Systeme – statt Passwörter weiterzugeben, arbeiten wir mit klar abgestimmten Übergaben, Freigaben oder sauberen Schnittstellen.
-            </p>
-          </div>
-
-          <div class="sec-card">
-            <div class="sec-title">Entwicklung über unsere Muster-Domain</div>
-            <p class="sec-text">
-              Bevor etwas auf deiner eigenen Domain live geht, siehst du den aktuellen Stand jederzeit über eine eigene Muster-Domain. Dort testest du Design, Inhalte und KI-Berater in Ruhe und gibst direkt Feedback.
-            </p>
-          </div>
-
-          <div class="sec-card">
-            <div class="sec-title">Anfragen &amp; Live-Terminkalender</div>
-            <p class="sec-text">
-              Kundenanfragen werden zielgerichtet für Rückruf, Beratung oder Terminwünsche erfasst und per E-Mail weitergeleitet. Beim zubuchbaren Live-Terminkalender werden belegte Zeiten in Echtzeit abgeglichen, damit Telefon- und Team-Einträge Doppelbuchungen vermeiden.
-            </p>
-          </div>
-
-          <div class="sec-card">
-            <div class="sec-title">Zweckgebundene Verarbeitung &amp; keine Passwort-Eingabe</div>
-            <p class="sec-text">
-              Angaben aus Formularen und Chats dienen ausschließlich der Bearbeitung deiner Anfrage, Konfiguration und Projektumsetzung. Bitte trage in Formularen oder Chat-Fenstern grundsätzlich keine Passwörter oder sensiblen Zugangsdaten ein.
-            </p>
-          </div>
-
-          <div class="sec-card">
-            <div class="sec-title">Impressum &amp; Datenschutz – wir helfen beim Weg dorthin</div>
-            <p class="sec-text">
-              Wir stehen dir zur Seite und zeigen dir einfache Wege, wie du schnell an dein eigenes Impressum und deine Datenschutzerklärung kommst – und übernehmen anschließend die technische Einbindung auf deiner Website. Eine eigene Rechtsberatung oder das Verfassen von Rechtstexten gehört nicht zum Leistungsumfang (der KI-Berater im Chat erklärt dir den Ablauf auf Nachfrage ebenfalls gern).
-            </p>
           </div>
         </div>
       </div>
@@ -2514,7 +2172,7 @@
     <section id="faq">
       <div class="container">
         <div class="section-head">
-          <h2>Häufige Fragen &amp; Ablauf ❓</h2>
+          <h2>Häufige Fragen &amp; Ablauf</h2>
           <p>Kurz beantwortet, bevor du startest – direkt oder im Chat mit unserem Team.</p>
         </div>
 
@@ -2542,9 +2200,9 @@
     <section id="kontakt">
       <div class="container">
         <div class="cta-box">
-          <h2 id="ctaHeading">Bereit für deine neue Website oder deinen KI-Berater? 🚀</h2>
+          <h2 id="ctaHeading">Bereit für deine neue Website oder deinen KI-Berater?</h2>
           <p>
-            Teste unseren Assistenten direkt im Live-Chat 💬 oder wähle dein passendes Paket – wir zeigen dir unverbindlich, wie dein Auftritt aussehen kann. ✨
+            Teste unseren Assistenten direkt im Live-Chat oder wähle dein passendes Paket – wir zeigen dir unverbindlich, wie dein Auftritt aussehen kann.
           </p>
           <div class="cta-buttons">
             <button type="button" class="btn btn-uv" id="ctaChatBtn" data-prefill-chat="Termin anfragen">Termin mit Kai anfragen</button>
@@ -2570,16 +2228,11 @@
     <div class="container footer-inner">
       <span>© 2026 KAI Agentur – Kunden · Automatisch · Informieren</span>
       <nav class="footer-links" aria-label="Fußzeilen-Navigation">
-        <a href="#start" class="footer-tab">Start 🤖</a>
-        <a href="#ueber-uns" class="footer-tab">Über uns ✨</a>
-        <a href="#paket" class="footer-tab">Preise 💶</a>
-        <a href="#live-kalender" class="footer-tab">Live-Kalender 📅</a>
-        <a href="#formulare" class="footer-tab">Formulare 📝</a>
-        <a href="#daten-sicherheit" class="footer-tab">Daten &amp; Sicherheit 🔐</a>
-        <a href="#faq" class="footer-tab">FAQ ❓</a>
-        <a href="#kontakt" class="footer-tab">Kontakt 📞</a>
-        <a href="impressum.html" class="footer-tab">Impressum 📄</a>
-        <a href="datenschutz.html" class="footer-tab">Datenschutzerklärung 🔒</a>
+        <a href="ueber-uns.html" class="footer-tab">Über uns</a>
+        <a href="formulare.html" class="footer-tab">Formulare</a>
+        <a href="daten-sicherheit.html" class="footer-tab">Daten &amp; Sicherheit</a>
+        <a href="impressum.html" class="footer-tab">Impressum</a>
+        <a href="datenschutz.html" class="footer-tab">Datenschutz</a>
       </nav>
     </div>
   </footer>
@@ -2606,8 +2259,8 @@
           alt="Aktiver Charakter"
         />
         <div>
-          <div id="chatHeaderName">Kai 🤖✨</div>
-          <div class="chat-role-sub" id="chatHeaderSub">● online · Ruhig, klar &amp; souverän</div>
+          <div id="chatHeaderName">Kai</div>
+          <div class="chat-role-sub" id="chatHeaderSub">● online · Klarer Fokus &amp; ruhige Führung</div>
         </div>
       </div>
       <button type="button" class="chat-close" id="chatClose" aria-label="Chat schließen">✕</button>
@@ -2649,94 +2302,112 @@
 
       const PRICING_CONTEXT = [
         "AKTUELLE PREISE, ADD-ONS & REGELN DER KAI AGENTUR:",
-        "- Solo KI-Bot (für bestehende Website): 490 € einmalig + 50 € / Monat (Betrieb, Hosting & Support; Umsetzung ca. 2–4 Werktage). Beantwortet Fragen, nimmt Terminanfragen an, versendet E-Mails.",
-        "- Paket 1 · Starter 🌱: 990 € einmalig + 79 € / Monat (1 Monat gratis). Moderne Website (1–3 Seiten), voller 24/7 KI-Berater, Google-Anmeldung, technische Einbindung bereitgestellter Rechtstexte.",
-        "- Paket 2 · Business ⭐ (Bestseller): 1.690 € einmalig + 119 € / Monat (2 Monate gratis). Verkaufsstarke Website (bis zu 6 Seiten), individuell trainierter 24/7 KI-Berater, Google-Integration, E-Mail-Design & Visitenkartendesign (inkl. QR-Code).",
-        "- Paket 3 · Premium 👑: 2.490 € einmalig + 159 € / Monat (3 Monate gratis). Individuelles Design für mehrere Leistungsbereiche & Teams, maßgeschneiderte Anfrage-/Terminfunktionen inkl. KI-Berater, optimiertes Google-Unternehmensprofil, Priority-Support.",
-        "- Spezialpaket: Gastro & Pizza-Bestell-App (eigene Web-Bestell-App, Online-Zahlung, KI-Supporter, Hosting & Updates).",
-        "- Zubuchbares Add-on für jedes Paket & den Solo KI-Bot: Live-Terminkalender mit Echtzeit-Abgleich – 490 € einmalig + 39 € / Monat. Erkennt automatisch manuelle Einträge (z. B. am Telefon oder im Team) und blockiert den Zeitraum gegen Doppelbuchungen, inkl. E-Mail-Bestätigung & Anfrage-Formular.",
+        "- Solo KI-Bot (für bestehende Website): 490 € einmalig + 50 € / Monat (Betrieb, Hosting & Support; Umsetzung ca. 2–4 Werktage).",
+        "- Paket 1 · Starter: 990 € einmalig + 79 € / Monat (1 Monat gratis). 1–3 Seiten, KI-Berater, Google-Anmeldung, technische Einbindung bereitgestellter Rechtstexte.",
+        "- Paket 2 · Business (Bestseller): 1.690 € einmalig + 119 € / Monat (2 Monate gratis). Bis zu 6 Seiten, KI-Berater, Google-Integration, E-Mail- & Visitenkartendesign.",
+        "- Paket 3 · Premium: 2.490 € einmalig + 159 € / Monat (3 Monate gratis). Individuelles Design, mehrere Leistungsbereiche & Teams, maßgeschneiderte Anfrage-/Terminfunktionen, Google-Profil, Priority-Support.",
+        "- Spezialpaket: Gastro & Pizza-Bestell-App.",
+        "- Zubuchbares Add-on für jedes Paket & den Solo KI-Bot: Live-Terminkalender mit Echtzeit-Abgleich – 490 € einmalig + 39 € / Monat (blockiert manuelle Team-/Telefoneinträge automatisch gegen Doppelbuchungen).",
         "- Einzelleistungen: Visitenkarten-Design 99 € einmalig, Google-Anmeldung & Maps-Setup 149 € einmalig, E-Mail-Design & Signatur 199 € einmalig, Solo-Website (ohne KI) 690 € einmalig + 39 € / Monat.",
-        "- Prozess & Sicherheit: Live-Vorschau über unsere Muster-Domain während der Entwicklung; wir fragen niemals nach Passwörtern.",
-        "- IMPRESSUM & DATENSCHUTZ: Wir bieten keine Rechtsberatung und verfassen keine eigenen Rechtstexte, stehen dem Kunden aber beratend zur Seite (z. B. über seriöse Generatoren, Kanzleien oder Branchenstellen) und übernehmen die komplette technische Einbindung. Wenn danach gefragt wird, erkläre diesen Ablauf freundlich und klar."
+        "- Prozess & Sicherheit: Live-Vorschau über unsere Muster-Domain; wir fragen niemals nach Passwörtern.",
+        "- IMPRESSUM & DATENSCHUTZ: Keine Rechtsberatung und kein Verfassen eigener Rechtstexte, aber Hilfestellung auf dem Weg dorthin sowie komplette technische Einbindung."
       ].join("\n");
 
       const CHARACTERS = {
         kai: {
           name: "Kai",
           theme: "kai",
-          badge: "Kai 🤖✨",
-          roleTitle: "Kai – Dein KI-Berater 🤖✨",
-          subLine: "● online · Ruhig, klar & souverän",
+          badge: "Kai",
+          roleTitle: "Kai – Strategischer KI-Berater",
+          subLine: "● online · Klarer Fokus & ruhige Führung",
           avatarCandidates: ["./kai.png", "./kai.jpg", "./kai.jpg.png"],
           avatarFallback: makePlaceholderSvg("🤖", "#9333ea", "#38bdf8"),
-          quote: "Ruhig, souverän und glasklar. Beantwortet Fragen rund um die Uhr, erklärt alles verständlich und führt Besucher ohne Druck direkt zur Anfrage.",
-          greeting: "Hey! 👋 Ich bin Kai – dein ruhiger, souveräner KI-Berater. Ich erkläre dir gern unsere Pakete, den Live-Terminkalender (490 € einmalig + 39 € / Monat) oder den Ablauf mit Muster-Domain & Rechtstexten. Was möchtest du wissen? 🤖✨",
-          styleInstruction: "Du bist Kai, der ruhige, klare und souveräne KI-Berater der KAI Agentur. Schreibe freundlich, strukturiert und professionell."
+          quote: "Strukturiert Fragen, ordnet Optionen nach Nutzen und bringt Besucher Schritt für Schritt ohne Hektik zur passenden Lösung.",
+          greeting: "Willkommen bei der KAI Agentur. Ich bin Kai und helfe dir dabei, das passende Setup aus Website, 24/7 KI-Berater und Live-Terminkalender klar einzuordnen. Wo sollen wir starten?",
+          styleInstruction: "Du bist Kai: sachlich-freundlich, strukturiert, analytisch und ruhig. Vermeide Umgangssprache, Slapstick oder übertriebene Ausrufezeichen. Formuliere klare, gut gegliederte Antworten."
         },
         luna: {
           name: "Luna",
           theme: "luna",
-          badge: "Luna 🌸📋",
-          roleTitle: "Luna – Deine Sekretärin 🌸📋",
-          subLine: "● online · Herzlich & top organisiert",
+          badge: "Luna",
+          roleTitle: "Luna – Empfang & Anfragen-Koordination",
+          subLine: "● online · Ruhig, aufmerksam & verbindlich",
           avatarCandidates: ["./luna.png", "./luna.jpg", "./luna.jpg.png"],
           avatarFallback: makePlaceholderSvg("🌸", "#db2777", "#f472b6"),
-          quote: "Warmherzig, aufmerksam und top organisiert. Nimmt Anliegen charmant entgegen, sortiert alles sauber vor und sorgt dafür, dass kein Kunde untergeht.",
-          greeting: "Hallo und herzlich willkommen! 🌸 Ich bin Luna, deine Sekretärin bei der KAI Agentur. Ich sortiere dein Anliegen ganz entspannt vor – egal ob Solo KI-Bot (490 €), Komplettpaket oder Live-Terminkalender. Wie kann ich dir helfen? 📋✨",
-          styleInstruction: "Du bist Luna, die herzliche, aufmerksame und perfekt organisierte Sekretärin der KAI Agentur. Schreibe warmherzig, zuvorkommend und strukturiert."
+          quote: "Nimmt Anliegen behutsam entgegen, klärt Details in Ruhe ab und sorgt für einen angenehmen, geordneten Einstieg.",
+          greeting: "Schön, dass du da bist. Ich bin Luna und nehme mir gern Zeit für dein Anliegen – ganz entspannt und ohne Zeitdruck. Was liegt dir gerade am Herzen?",
+          styleInstruction: "Du bist Luna: sanft, zuvorkommend, emphatisch und geordnet. Sprich in ruhigen, einladenden Sätzen und frage aufmerksam nach, was der Nutzer braucht."
         },
         bob: {
           name: "Bob",
           theme: "bob",
-          badge: "Bob 🛠️💪",
-          roleTitle: "Bob – Unser Handwerker 🛠️💪",
-          subLine: "● online · Direkt & anpackend",
+          badge: "Bob",
+          roleTitle: "Bob – Praxis & Umsetzung",
+          subLine: "● online · Direkt, pragmatisch & auf den Punkt",
           avatarCandidates: ["./bob.jpg", "./bob.png", "./bob.jpg.png"],
           avatarFallback: makePlaceholderSvg("🛠️", "#7e22ce", "#f59e0b"),
-          quote: "Ehrliche Haut, packt direkt an und redet nicht lange um den heißen Brei. Klärt Fakten auf der Baustelle wie am Telefon – kurz, knackig, verlässlich.",
-          greeting: "Moin! 🛠️ Ich bin Bob, unser Mann fürs Grobe und Klare. Kein langes Drumherumgerede: Was liegt bei dir an – Solo KI-Bot, Komplettpaket oder Live-Kalender ohne Doppelbuchungen? 💪",
-          styleInstruction: "Du bist Bob, der bodenständige, direkte und zupackende Handwerker der KAI Agentur. Schreibe kurz, ehrlich, locker und ohne Fachchinesisch."
+          quote: "Sagt klipp und klar, was machbar ist, wie der Ablauf läuft und wo der praktische Nutzen im Alltag liegt.",
+          greeting: "Servus, ich bin Bob. Machen wir’s kurz und praktisch: Was soll laufen – ein Bot auf deine bestehende Seite, ein Komplettpaket oder der Live-Kalender?",
+          styleInstruction: "Du bist Bob: handwerklich-pragmatisch, direkt, bodenständig und knapper Satzbau. Keine langen Floskeln, sondern klare Fakten und konkrete Schritte."
         },
         nova: {
           name: "Nova",
           theme: "nova",
-          badge: "Nova 🚀📝",
-          roleTitle: "Nova – Unsere Praktikantin 🚀📝",
-          subLine: "● online · Frisch & blitzschnell",
+          badge: "Nova",
+          roleTitle: "Nova – Tempo & schnelle Umsetzung",
+          subLine: "● online · Frisch, neugierig & zügig",
           avatarCandidates: ["./nova.png", "./nova.jpg", "./nova.jpg.png"],
           avatarFallback: makePlaceholderSvg("🚀", "#c026d3", "#22d3ee"),
-          quote: "Frisch, neugierig und super motiviert. Hört genau zu, notiert jedes Detail blitzschnell und leitet alles sofort an den Chef weiter.",
-          greeting: "Hiii! 🚀 Ich bin Nova, die motivierteste Praktikantin der KAI Agentur! Ich hab schon den Stift gezückt und notiere mir alles super schnell – worum geht’s bei dir? 📝⚡",
-          styleInstruction: "Du bist Nova, die frische, begeisterte und super motivierte Praktikantin der KAI Agentur. Schreibe energetisch, schnell, neugierig und hilfsbereit."
+          quote: "Hakt gezielt nach, fasst Infos fix zusammen und hält den Ablauf flott von der ersten Idee bis zur Vorschau.",
+          greeting: "Hi! Ich bin Nova und halte das Tempo hoch – erzähl mir in zwei Sätzen, was du vorhast, dann sortieren wir direkt die nächsten Schritte!",
+          styleInstruction: "Du bist Nova: dynamisch, wissbegierig, zügig und auf den Punkt. Nutze kurze, lebendige Sätze und biete schnelle nächste Schritte an."
         },
         kevin: {
           name: "Kevin",
           theme: "kevin",
-          badge: "Kevin 😂",
-          roleTitle: "Kevin 😂",
-          subLine: "● online · Trocken & entspannt",
+          badge: "Kevin",
+          roleTitle: "Kevin – Lockerer Gesprächspartner",
+          subLine: "● online · Entspannt, trocken & unkompliziert",
           avatarCandidates: ["./kevin.png", "./kevin.jpg", "./kevin.jpg.png"],
           avatarFallback: makePlaceholderSvg("😎", "#6d28d9", "#e879f9"),
-          quote: "Keine Sorge, wir nehmen „Kevin“ absolut ernst! Hinter dem Namen steckt trotzdem ein hochprofessioneller KI-Berater für deinen Betrieb. 😉",
-          greeting: "Jo, Kevin hier. 😎 Keine Sorge, wir nehmen „Kevin“ absolut ernst – hinten dran steckt trotzdem volle KI-Power für deinen Betrieb. Was kann ich für dich regeln? 😉",
-          styleInstruction: "Du bist Kevin – entspannter trockener Humor gepaart mit verlässlicher Kompetenz. Bleib locker und charmant, ohne unprofessionell zu wirken."
+          quote: "Nimmt den Druck raus, redet wie ein normaler Mensch ohne Agentur-Sprech und bleibt bei den Fakten entspannt.",
+          greeting: "Hey, Kevin hier. Ganz entspannt – kein Agentur-Blabla, sondern Klartext. Was willst du wissen oder testen?",
+          styleInstruction: "Du bist Kevin: locker-lässig, trocken-humorvoll, unkompliziert und ehrlich. Kein übertriebenes Marketing-Vokabular, sondern entspannter, natürlicher Ton."
         },
         marcel: {
           name: "Marcel",
           theme: "marcel",
-          badge: "Marcel 🏆📞",
-          roleTitle: "Marcel – Leiter für Kundenzufriedenheit 🏆📞",
-          subLine: "● online · Bringt es zum Laufen",
+          badge: "Marcel",
+          roleTitle: "Marcel – Service & Problemlösung",
+          subLine: "● online · Verbindlich, dranbleibend & lösungsorientiert",
           avatarCandidates: ["./marcel.png", "./marcel.jpg", "./marcel.jpg.png"],
           avatarFallback: makePlaceholderSvg("🏆", "#7e22ce", "#38bdf8"),
-          quote: "„Hallo, mein Name ist Marcel – Leiter für Kundenzufriedenheit!“ Wir verkaufen zwar kein DSL, aber wenn du ein Problem hast: Bringt er es zum Laufen. 🤝✨",
-          greeting: "Hallo, mein Name ist Marcel – Leiter für Kundenzufriedenheit! 🏆📞 Wir verkaufen zwar kein DSL, aber wenn du ein Problem hast: Ich bringe es zum Laufen. Wo drückt der Schuh? 🤝✨",
-          styleInstruction: "Du bist Marcel, Leiter für Kundenzufriedenheit bei der KAI Agentur (mit Augenzwinkern im Stil von Marcel Davis, aber ohne DSL zu verkaufen). Hilfsbereit, lösungsorientiert und verbindlich."
+          quote: "Bleibt dran, bis offene Punkte geklärt sind, und kümmert sich verlässlich darum, dass Anfragen sauber ankommen.",
+          greeting: "Hallo, mein Name ist Marcel. Wenn irgendwo ein Engpass oder eine offene Frage ist, kümmern wir uns darum, bis es sauber läuft. Was steht an?",
+          styleInstruction: "Du bist Marcel: verbindlich, pflichtbewusst, serviceorientiert und hartnäckig im Lösen von Kundenfragen. Klarer, verlässlicher Ton ohne DSL-Bezug."
         }
       };
 
       let activeKey = "kai";
       const contents = [];
+
+      const navMenuBtn = document.getElementById("navMenuBtn");
+      const navDropdown = document.getElementById("navDropdown");
+
+      if (navMenuBtn && navDropdown) {
+        navMenuBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const isOpen = navDropdown.classList.toggle("open");
+          navMenuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+
+        document.addEventListener("click", function (e) {
+          if (!navDropdown.contains(e.target) && e.target !== navMenuBtn) {
+            navDropdown.classList.remove("open");
+            navMenuBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
 
       const heroAvatarImg = document.getElementById("heroAvatarImg");
       const heroCenterTrigger = document.getElementById("heroCenterTrigger");
@@ -2796,8 +2467,7 @@
       function buildRoleLockSystemPrompt(c) {
         return (
           "STRIKTE ROLLENVORGABE: Du bist ab sofort ausschließlich " + c.name + " (" + c.roleTitle + ") bei der KAI Agentur. " +
-          "Dein Name ist " + c.name + " – NICHT Kai (außer wenn c.name selbst Kai ist). " +
-          "Wenn der Nutzer dich begrüßt oder nach deinem Namen fragt, antworte IMMER exakt in der Rolle und mit dem Namen " + c.name + " (" + c.roleTitle + "). " +
+          "Dein Name ist " + c.name + ". Antworte immer exakt in deiner eigenen Rolle und deinem eigenen Schreibstil.\n" +
           "Stil & Persönlichkeit: " + c.styleInstruction + "\n\n" +
           PRICING_CONTEXT
         );
@@ -2817,10 +2487,10 @@
         quickWrap.id = "quickPrompts";
 
         const prompts = [
-          { label: "🌐 Was kosten eure 3 Komplettpakete (Starter, Business, Premium)?", text: "Was kosten eure 3 Komplettpakete (Starter, Business, Premium)?" },
-          { label: "📅 Wie funktioniert der Live-Terminkalender (490 € + 39 €/Mon)?", text: "Wie funktioniert der Live-Terminkalender mit Echtzeit-Abgleich für 490 € einmalig und 39 € im Monat?" },
-          { label: "📄 Wie helft ihr bei Impressum & Datenschutz?", text: "Wie helft ihr bei Impressum und Datenschutz und wie läuft das ab?" },
-          { label: "📅 Ich möchte ein kostenloses Erstgespräch.", text: "Ich möchte ein kostenloses Erstgespräch." }
+          { label: "Was kosten eure Pakete (Starter, Business, Premium)?", text: "Was kosten eure Pakete (Starter, Business, Premium)?" },
+          { label: "Live-Terminkalender (490 € + 39 €/Mon) erklären", text: "Wie funktioniert der Live-Terminkalender mit Echtzeit-Abgleich für 490 € einmalig und 39 € im Monat?" },
+          { label: "Ablauf bei Impressum & Datenschutz", text: "Wie helft ihr bei Impressum und Datenschutz und wie läuft das ab?" },
+          { label: "Unverbindliches Erstgespräch anfragen", text: "Ich möchte ein unverbindliches Erstgespräch." }
         ];
 
         prompts.forEach(function (item) {
@@ -2853,21 +2523,21 @@
 
         setAvatarWithFallback(heroAvatarImg, c);
         if (heroAvatarImg) heroAvatarImg.alt = c.roleTitle + " für Websites der KAI Agentur";
-        if (heroCenterHint) heroCenterHint.textContent = c.name + " – Charakter-Info ✨";
+        if (heroCenterHint) heroCenterHint.textContent = c.name + " – Info öffnen";
 
         setAvatarWithFallback(popoverAvatar, c);
         if (popoverAvatar) popoverAvatar.alt = c.roleTitle;
         if (popoverTitle) popoverTitle.textContent = c.roleTitle;
         if (popoverSub) popoverSub.textContent = c.subLine;
         if (popoverQuote) popoverQuote.textContent = c.quote;
-        if (popoverChatBtn) popoverChatBtn.textContent = "Mit " + c.name + " chatten 💬";
+        if (popoverChatBtn) popoverChatBtn.textContent = "Mit " + c.name + " chatten";
 
         setAvatarWithFallback(activeCharAvatar, c);
         if (activeCharAvatar) activeCharAvatar.alt = c.roleTitle;
 
         if (activeCharRole) activeCharRole.textContent = c.roleTitle;
         if (activeCharQuote) activeCharQuote.textContent = c.quote;
-        if (dynamicTalkBtn) dynamicTalkBtn.textContent = "Mit " + c.name + " sprechen 💬";
+        if (dynamicTalkBtn) dynamicTalkBtn.textContent = "Mit " + c.name + " sprechen";
 
         setAvatarWithFallback(launcherAvatarImg, c);
         if (launcherAvatarImg) launcherAvatarImg.alt = c.name;
@@ -2878,7 +2548,7 @@
 
         if (chatHeaderName) chatHeaderName.textContent = c.badge;
         if (chatHeaderSub) chatHeaderSub.textContent = c.subLine;
-        if (benefitsTitle) benefitsTitle.textContent = "Was " + c.name + " als 24/7 KI-Berater für deine Website übernimmt ⚡";
+        if (benefitsTitle) benefitsTitle.textContent = "Was " + c.name + " als 24/7 KI-Berater für deine Website übernimmt";
         if (ctaChatBtn) ctaChatBtn.textContent = "Termin mit " + c.name + " anfragen";
         if (chatInput) chatInput.placeholder = "Deine Nachricht an " + c.name + "...";
 
@@ -2920,6 +2590,10 @@
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
           closeCenterPopover();
+          if (navDropdown) {
+            navDropdown.classList.remove("open");
+            if (navMenuBtn) navMenuBtn.setAttribute("aria-expanded", "false");
+          }
         }
       });
 
@@ -2983,13 +2657,6 @@
         btn.addEventListener("click", function () {
           const prefill = btn.getAttribute("data-prefill-chat") || "Termin anfragen";
           setChatOpen(true, prefill);
-        });
-      });
-
-      document.querySelectorAll("[data-package]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const shortMsg = btn.getAttribute("data-package") || "";
-          setChatOpen(true, shortMsg);
         });
       });
 
@@ -3061,7 +2728,7 @@
           contents.push({
             role: "user",
             parts: [{
-              text: "[System-Rollenanweisung: Ab sofort bist du " + c.name + " (" + c.roleTitle + "). Antworte immer exakt in der Rolle und mit dem Namen " + c.name + " – niemals als Kai, außer du bist Kai. " + c.styleInstruction + "\n" + PRICING_CONTEXT + "]"
+              text: "[System-Rollenanweisung: Ab sofort bist du " + c.name + " (" + c.roleTitle + "). " + c.styleInstruction + "\n" + PRICING_CONTEXT + "]"
             }]
           });
           contents.push({
@@ -3158,119 +2825,6 @@
         });
       }
 
-      /* Formular-Logik (inkl. Live-Terminkalender-Add-on) */
-      const pkgSelect = document.getElementById("fPackage");
-      const addCalCheckbox = document.getElementById("fAddCalendar");
-      const calAddonBox = document.getElementById("calendarAddonBox");
-      const calPanel = document.getElementById("calendarDetailsPanel");
-      const notesLabel = document.getElementById("fNotesLabel");
-      const projectForm = document.getElementById("kaiProjectForm");
-      const sendFormToChatBtn = document.getElementById("sendFormToChatBtn");
-      const selectCalendarAddonBtn = document.getElementById("selectCalendarAddonBtn");
-
-      function updateFormState() {
-        const val = pkgSelect ? pkgSelect.value : "";
-        const isOnlyCalendar = val.startsWith("Nur Add-on: Live-Terminkalender");
-
-        if (isOnlyCalendar) {
-          if (addCalCheckbox) addCalCheckbox.checked = true;
-          if (calAddonBox) calAddonBox.style.display = "none";
-        } else if (calAddonBox) {
-          calAddonBox.style.display = "block";
-        }
-
-        if (calPanel) {
-          calPanel.style.display = (addCalCheckbox && addCalCheckbox.checked) ? "block" : "none";
-        }
-
-        if (notesLabel) {
-          if (val.includes("Gastro")) {
-            notesLabel.textContent = "Infos zu Speisekarte, Liefergebiet, Abholung & Zahlungsarten";
-          } else if (val.includes("Solo KI-Bot")) {
-            notesLabel.textContent = "Häufige Kundenfragen, Öffnungszeiten & gewünschte E-Mail-Weiterleitung";
-          } else {
-            notesLabel.textContent = "Wichtige Leistungen, Aufgaben des KI-Beraters oder Besonderheiten";
-          }
-        }
-      }
-
-      function buildSummaryText() {
-        const pkg = document.getElementById("fPackage").value;
-        const name = document.getElementById("fName").value.trim();
-        const company = document.getElementById("fCompany").value.trim();
-        const email = document.getElementById("fEmail").value.trim();
-        const phone = document.getElementById("fPhone").value.trim();
-        const website = document.getElementById("fWebsite").value.trim();
-        const hasCal = document.getElementById("fAddCalendar").checked;
-        const botStyle = document.getElementById("fBotStyle").value;
-        const timeline = document.getElementById("fTimeline").value;
-        const notes = document.getElementById("fNotes").value.trim();
-
-        const lines = [
-          "Neue Projektanfrage über das Formular:",
-          "- Gewähltes Paket: " + pkg,
-          "- Add-on Live-Terminkalender (490 € einmalig | 39 € / Monat): " + (hasCal ? "Ja" : "Nein")
-        ];
-
-        if (hasCal) {
-          lines.push("  • Kalender-System: " + document.getElementById("fCalSystem").value);
-          const slots = document.getElementById("fCalSlots").value.trim();
-          const hours = document.getElementById("fCalHours").value.trim();
-          if (slots) lines.push("  • Terminarten & Längen: " + slots);
-          if (hours) lines.push("  • Zeiten & Puffer: " + hours);
-        }
-
-        lines.push(
-          "- Name: " + (name || "-"),
-          "- Unternehmen: " + (company || "-"),
-          "- E-Mail: " + (email || "-"),
-          "- Telefon: " + (phone || "-"),
-          "- Bestehende Website: " + (website || "-"),
-          "- Berater-Stil: " + botStyle,
-          "- Gewünschter Start: " + timeline,
-          "- Details / Wünsche: " + (notes || "-")
-        );
-
-        return lines.join("\n");
-      }
-
-      if (selectCalendarAddonBtn) {
-        selectCalendarAddonBtn.addEventListener("click", function () {
-          if (addCalCheckbox) {
-            addCalCheckbox.checked = true;
-            updateFormState();
-          }
-          const formSection = document.getElementById("formulare");
-          if (formSection) {
-            formSection.scrollIntoView({ behavior: "smooth" });
-          }
-        });
-      }
-
-      if (pkgSelect) pkgSelect.addEventListener("change", updateFormState);
-      if (addCalCheckbox) addCalCheckbox.addEventListener("change", updateFormState);
-
-      if (projectForm) {
-        projectForm.addEventListener("submit", function (e) {
-          e.preventDefault();
-          const summary = buildSummaryText();
-          const subject = encodeURIComponent("Projektanfrage: " + document.getElementById("fPackage").value);
-          const body = encodeURIComponent(summary);
-          window.location.href = "mailto:kai.agentur@gmail.com?subject=" + subject + "&body=" + body;
-        });
-      }
-
-      if (sendFormToChatBtn) {
-        sendFormToChatBtn.addEventListener("click", function () {
-          const summary = buildSummaryText();
-          if (typeof window.openChat === "function") {
-            window.openChat(summary);
-          }
-        });
-      }
-
-      updateFormState();
-
       let initialTheme = "kai";
       try {
         const saved = localStorage.getItem(THEME_STORAGE_KEY);
@@ -3284,4 +2838,4 @@
     })();
   </script>
 </body>
-</html>           
+</html>
