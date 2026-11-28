@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="kai">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Über uns – KAI Agentur</title>
+  <meta name="description" content="Erfahre mehr über die KAI Agentur: individuelles Webdesign, 24/7 KI-Berater, Live-Vorschau über unsere Muster-Domain und volle Zugangskontrolle." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.kai-agentur.de/ueber-uns.html" />
+  <link rel="icon" type="image/jpeg" href="https://www.kai-agentur.de/bob.jpg" />
+
+  <style>
+    /* 1. KAI (Original UV / Agentur) */
+    :root,
+    html[data-theme="kai"] {
+      --bg: #060210;
+      --bg-soft: #120829;
+      --card: rgba(24, 11, 54, 0.84);
+      --card-border: rgba(192, 132, 252, 0.26);
+      --text: #faf5ff;
+      --muted: #c4b5fd;
+      --accent: #9333ea;
+      --accent-bright: #c084fc;
+      --accent-pink: #e879f9;
+      --accent-dark: #6b21a8;
+      --btn-grad-1: #a855f7;
+      --btn-grad-2: #7e22ce;
+      --btn-grad-3: #c026d3;
+      --btn-hover-1: #c084fc;
+      --btn-hover-2: #9333ea;
+      --btn-hover-3: #d946ef;
+      --glow: 0 0 24px rgba(168, 85, 247, 0.55), 0 0 54px rgba(192, 132, 252, 0.25);
+      --glow-strong: 0 0 30px rgba(192, 132, 252, 0.72), 0 0 64px rgba(217, 70, 239, 0.35);
+      --ring-color: rgba(192, 132, 252, 0.42);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #e9d5ff 35%, #c084fc 70%, #e879f9 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 18%, rgba(147, 51, 234, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 82% 8%, rgba(217, 70, 239, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 15% 75%, rgba(109, 40, 217, 0.28) 0%, transparent 45%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(35, 14, 78, 0.88), rgba(14, 6, 34, 0.94));
+      --radius: 22px;
+      --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    /* 2. LUNA */
+    html[data-theme="luna"] {
+      --bg: #071312;
+      --bg-soft: #0e2422;
+      --card: rgba(15, 38, 36, 0.86);
+      --card-border: rgba(110, 231, 183, 0.28);
+      --text: #f0fdf9;
+      --muted: #99f6e4;
+      --accent: #0d9488;
+      --accent-bright: #5eead4;
+      --accent-pink: #f472b6;
+      --accent-dark: #115e59;
+      --btn-grad-1: #14b8a6;
+      --btn-grad-2: #0f766e;
+      --btn-grad-3: #ec4899;
+      --btn-hover-1: #2dd4bf;
+      --btn-hover-2: #0d9488;
+      --btn-hover-3: #f472b6;
+      --glow: 0 0 24px rgba(45, 212, 191, 0.45), 0 0 50px rgba(244, 114, 182, 0.18);
+      --glow-strong: 0 0 30px rgba(94, 234, 212, 0.65), 0 0 60px rgba(244, 114, 182, 0.28);
+      --ring-color: rgba(94, 234, 212, 0.42);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #ccfbf1 38%, #5eead4 72%, #f9a8d4 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 18%, rgba(20, 184, 166, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 84% 10%, rgba(244, 114, 182, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 16% 78%, rgba(13, 148, 136, 0.22) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(17, 45, 43, 0.9), rgba(8, 22, 21, 0.95));
+      --radius: 28px;
+      --font-display: Georgia, "Times New Roman", serif;
+    }
+
+    /* 3. BOB (scharfe Sans-Display-Schrift) */
+    html[data-theme="bob"] {
+      --bg: #110f0d;
+      --bg-soft: #1f1a16;
+      --card: rgba(34, 27, 22, 0.9);
+      --card-border: rgba(245, 158, 11, 0.34);
+      --text: #fffbeb;
+      --muted: #fcd34d;
+      --accent: #ea580c;
+      --accent-bright: #fb923c;
+      --accent-pink: #f59e0b;
+      --accent-dark: #9a3412;
+      --btn-grad-1: #ea580c;
+      --btn-grad-2: #c2410c;
+      --btn-grad-3: #d97706;
+      --btn-hover-1: #fb923c;
+      --btn-hover-2: #ea580c;
+      --btn-hover-3: #fbbf24;
+      --glow: 0 0 22px rgba(234, 88, 12, 0.48), 0 0 46px rgba(245, 158, 11, 0.22);
+      --glow-strong: 0 0 28px rgba(251, 146, 60, 0.68), 0 0 56px rgba(251, 191, 36, 0.3);
+      --ring-color: rgba(245, 158, 11, 0.46);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #fed7aa 38%, #fb923c 70%, #fbbf24 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 18%, rgba(234, 88, 12, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 84% 10%, rgba(245, 158, 11, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 16% 78%, rgba(154, 52, 18, 0.25) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(44, 33, 25, 0.92), rgba(20, 16, 13, 0.96));
+      --radius: 10px;
+      --font-display: "Arial Black", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+    }
+
+    /* 4. NOVA */
+    html[data-theme="nova"] {
+      --bg: #050a0e;
+      --bg-soft: #0b161e;
+      --card: rgba(11, 24, 34, 0.88);
+      --card-border: rgba(163, 230, 53, 0.34);
+      --text: #f7fee7;
+      --muted: #bef264;
+      --accent: #65a30d;
+      --accent-bright: #a3e635;
+      --accent-pink: #22d3ee;
+      --accent-dark: #3f6212;
+      --btn-grad-1: #84cc16;
+      --btn-grad-2: #4d7c0f;
+      --btn-grad-3: #06b6d4;
+      --btn-hover-1: #a3e635;
+      --btn-hover-2: #65a30d;
+      --btn-hover-3: #22d3ee;
+      --glow: 0 0 24px rgba(163, 230, 53, 0.45), 0 0 50px rgba(34, 211, 238, 0.24);
+      --glow-strong: 0 0 30px rgba(163, 230, 53, 0.68), 0 0 60px rgba(34, 211, 238, 0.36);
+      --ring-color: rgba(163, 230, 53, 0.45);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #ecfccb 35%, #a3e635 68%, #22d3ee 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 18%, rgba(132, 204, 22, 0.2) 0%, transparent 48%),
+        radial-gradient(circle at 84% 10%, rgba(34, 211, 238, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 16% 78%, rgba(77, 124, 15, 0.22) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(13, 29, 41, 0.92), rgba(6, 13, 19, 0.96));
+      --radius: 14px;
+      --font-display: "Courier New", Courier, monospace;
+    }
+
+    /* 5. KEVIN */
+    html[data-theme="kevin"] {
+      --bg: #12041c;
+      --bg-soft: #220834;
+      --card: rgba(42, 11, 64, 0.88);
+      --card-border: rgba(251, 113, 133, 0.36);
+      --text: #fff1f2;
+      --muted: #fda4af;
+      --accent: #e11d48;
+      --accent-bright: #fb7185;
+      --accent-pink: #facc15;
+      --accent-dark: #9f1239;
+      --btn-grad-1: #f43f5e;
+      --btn-grad-2: #be123c;
+      --btn-grad-3: #eab308;
+      --btn-hover-1: #fb7185;
+      --btn-hover-2: #e11d48;
+      --btn-hover-3: #facc15;
+      --glow: 0 0 24px rgba(244, 63, 94, 0.5), 0 0 50px rgba(250, 204, 21, 0.22);
+      --glow-strong: 0 0 30px rgba(251, 113, 133, 0.72), 0 0 60px rgba(250, 204, 21, 0.34);
+      --ring-color: rgba(251, 113, 133, 0.45);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #ffe4e6 35%, #fb7185 68%, #facc15 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 18%, rgba(244, 63, 94, 0.26) 0%, transparent 48%),
+        radial-gradient(circle at 84% 10%, rgba(250, 204, 21, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 16% 78%, rgba(147, 51, 234, 0.24) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(54, 14, 82, 0.92), rgba(22, 5, 34, 0.96));
+      --radius: 26px;
+    }
+
+    /* 6. MARCEL */
+    html[data-theme="marcel"] {
+      --bg: #06111f;
+      --bg-soft: #0c213b;
+      --card: rgba(13, 35, 62, 0.88);
+      --card-border: rgba(56, 189, 248, 0.34);
+      --text: #f0f9ff;
+      --muted: #bae6fd;
+      --accent: #0284c7;
+      --accent-bright: #38bdf8;
+      --accent-pink: #fbbf24;
+      --accent-dark: #075985;
+      --btn-grad-1: #0ea5e9;
+      --btn-grad-2: #0369a1;
+      --btn-grad-3: #f59e0b;
+      --btn-hover-1: #38bdf8;
+      --btn-hover-2: #0284c7;
+      --btn-hover-3: #fbbf24;
+      --glow: 0 0 24px rgba(14, 165, 233, 0.48), 0 0 50px rgba(251, 191, 36, 0.22);
+      --glow-strong: 0 0 30px rgba(56, 189, 248, 0.68), 0 0 60px rgba(251, 191, 36, 0.32);
+      --ring-color: rgba(56, 189, 248, 0.44);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #e0f2fe 36%, #38bdf8 68%, #fde68a 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 18%, rgba(14, 165, 233, 0.26) 0%, transparent 48%),
+        radial-gradient(circle at 84% 10%, rgba(251, 191, 36, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 16% 78%, rgba(3, 105, 161, 0.26) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(15, 42, 74, 0.92), rgba(7, 20, 36, 0.96));
+      --radius: 22px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--body-bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    html[data-theme="bob"] h1,
+    html[data-theme="bob"] h2 {
+      letter-spacing: -0.01em;
+      font-weight: 850;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 62px;
+      padding: 8px 0;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .brand-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 1.2rem;
+      line-height: 1.1;
+    }
+
+    .brand-kai {
+      background: var(--title-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .brand-sub strong {
+      color: var(--accent-bright);
+      font-weight: 800;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-home-link {
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .nav-menu-wrap {
+      position: relative;
+    }
+
+    .nav-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 11px;
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 225px;
+      background: var(--bg-soft);
+      border: 1px solid var(--accent-pink);
+      border-radius: min(16px, var(--radius));
+      padding: 8px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.7), var(--glow);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 55;
+    }
+
+    .nav-dropdown.open {
+      display: flex;
+    }
+
+    .nav-dropdown a {
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .nav-dropdown a:hover {
+      background: color-mix(in srgb, var(--accent) 25%, transparent);
+      color: var(--accent-bright);
+    }
+
+    main {
+      padding: 54px 0 64px;
+    }
+
+    .page-head {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 34px;
+    }
+
+    .page-head h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4.4vw, 3rem);
+      font-weight: 900;
+      background: var(--title-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .page-head p {
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .about-card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--box-grad);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 34px 28px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), var(--glow);
+    }
+
+    .about-lead {
+      font-size: clamp(1.04rem, 1.85vw, 1.18rem);
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.68;
+    }
+
+    .about-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin: 24px 0;
+      color: var(--text);
+      font-size: 0.98rem;
+    }
+
+    .about-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .about-outro {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.68;
+      padding-top: 16px;
+      border-top: 1px solid var(--card-border);
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: min(14px, var(--radius));
+      font-weight: 800;
+      font-size: 0.96rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-uv {
+      background: linear-gradient(135deg, var(--btn-grad-1) 0%, var(--btn-grad-2) 55%, var(--btn-grad-3) 100%);
+      color: #ffffff;
+      border-color: var(--accent-pink);
+      box-shadow: var(--glow);
+    }
+
+    .btn-uv-outline {
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      color: var(--text);
+      border-color: var(--card-border);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-tab {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 650;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="brand-main">
+          <span class="brand-kai">KAI</span>
+          <span>Agentur</span>
+        </span>
+        <span class="brand-sub"><strong>K</strong>unden · <strong>A</strong>utomatisch · <strong>I</strong>nformieren</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="index.html" class="nav-home-link">Startseite</a>
+        <div class="nav-menu-wrap">
+          <button type="button" class="nav-menu-btn" id="navMenuBtn" aria-expanded="false" aria-controls="navDropdown">
+            <span>Seiten &amp; Info</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dropdown" id="navDropdown" role="menu">
+            <a href="ueber-uns.html" role="menuitem">Über uns</a>
+            <a href="formulare.html" role="menuitem">Formulare</a>
+            <a href="daten-sicherheit.html" role="menuitem">Daten &amp; Sicherheit</a>
+            <a href="impressum.html" role="menuitem">Impressum</a>
+            <a href="datenschutz.html" role="menuitem">Datenschutz</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-head">
+        <h1>Über uns</h1>
+        <p>Design mit Charakter. Technik, die für dich arbeitet.</p>
+      </div>
+
+      <div class="about-card">
+        <p class="about-lead">
+          Wir sind eine digitale Agentur für modernes Webdesign, starkes Branding und intelligente KI-Berater. Unser Anspruch ist klar: Websites sollen nicht wie austauschbare Baukästen aussehen – und potenzielle Kunden sollen sofort Antworten und Orientierung bekommen, statt abzuspringen.
+        </p>
+        <p class="about-lead">
+          Deshalb verbinden wir markantes, individuelles Design mit KI-Assistenten, die rund um die Uhr für deine Besucher da sind: Sie beantworten Fragen sofort, qualifizieren Anfragen vor, buchen auf Wunsch feste Termine und leiten alles sauber per E-Mail an dich und deinen Kunden weiter.
+        </p>
+
+        <ul class="about-list">
+          <li><span>•</span><span><strong>Eigenständiges Design statt Standard-Templates:</strong> Jede Seite wird passend zu deiner Marke und Zielgruppe gestaltet.</span></li>
+          <li><span>•</span><span><strong>Live dabei statt Blindflug:</strong> Während der gesamten Entwicklung begleiten wir dich aktiv im Prozess – du kannst den aktuellen Stand jederzeit live über eine eigene Muster-Domain einsehen, testen und direkt Feedback geben.</span></li>
+          <li><span>•</span><span><strong>Spürbare Entlastung im Alltag:</strong> Dein KI-Berater übernimmt Routinefragen und Terminkoordination 24/7 – ohne Wartezeit für deine Besucher.</span></li>
+          <li><span>•</span><span><strong>Klare Prozesse &amp; feste Ansprechpartner:</strong> Transparente Pakete, realistische Umsetzungszeiten und persönliche Betreuung von der ersten Idee bis zum laufenden Betrieb.</span></li>
+          <li><span>•</span><span><strong>Sicherheit ohne Umwege:</strong> Du behältst jederzeit die volle Kontrolle über deine Zugänge – wir fragen niemals nach deinen Passwörtern.</span></li>
+        </ul>
+
+        <p class="about-outro">
+          Ob kompakter One-Pager, verkaufsstarke Unternehmensseite, eigene Gastro-Bestell-App oder ein KI-Berater für deine bestehende Website: Wir bauen digitale Lösungen, die professionell auftreten und messbar Ergebnisse liefern.
+        </p>
+
+        <div class="actions-row">
+          <a href="formulare.html" class="btn btn-uv">Jetzt Anfrage starten</a>
+          <a href="daten-sicherheit.html" class="btn btn-uv-outline">Daten &amp; Sicherheit ansehen</a>
+          <a href="index.html" class="btn btn-uv-outline">Zurück zur Startseite</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 KAI Agentur – Kunden · Automatisch · Informieren</span>
+      <nav class="footer-links" aria-label="Fußzeilen-Navigation">
+        <a href="ueber-uns.html" class="footer-tab">Über uns</a>
+        <a href="formulare.html" class="footer-tab">Formulare</a>
+        <a href="daten-sicherheit.html" class="footer-tab">Daten &amp; Sicherheit</a>
+        <a href="impressum.html" class="footer-tab">Impressum</a>
+        <a href="datenschutz.html" class="footer-tab">Datenschutz</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const THEME_STORAGE_KEY = "kaiSelectedTheme";
+      const validThemes = ["kai", "luna", "bob", "nova", "kevin", "marcel"];
+      try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        if (saved && validThemes.includes(saved)) {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+
+      const navMenuBtn = document.getElementById("navMenuBtn");
+      const navDropdown = document.getElementById("navDropdown");
+      if (navMenuBtn && navDropdown) {
+        navMenuBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const isOpen = navDropdown.classList.toggle("open");
+          navMenuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+        document.addEventListener("click", function (e) {
+          if (!navDropdown.contains(e.target) && e.target !== navMenuBtn) {
+            navDropdown.classList.remove("open");
+            navMenuBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
