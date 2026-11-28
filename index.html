@@ -71,7 +71,7 @@
   </script>
 
   <style>
-    /* 1. KAI (Original UV / Agentur) */
+    /* 1. KAI (Original UV / Agentur – bleibt unverändert beim System-Sans) */
     :root,
     html[data-theme="kai"] {
       --bg: #060210;
@@ -113,7 +113,7 @@
       --whatsapp: #25d366;
     }
 
-    /* 2. LUNA (Praxis / Clean & Beruhigend – Salbei, Rose & Reinheit) */
+    /* 2. LUNA (Klassische Serif-Display-Schrift) */
     html[data-theme="luna"] {
       --bg: #071312;
       --bg-soft: #0e2422;
@@ -152,7 +152,7 @@
       --font-display: Georgia, "Times New Roman", serif;
     }
 
-    /* 3. BOB (Dachdecker / Handwerk & Bau – scharfe Sans-Display-Schrift) */
+    /* 3. BOB (Scharfe kräftige Werk-/Display-Schrift) */
     html[data-theme="bob"] {
       --bg: #110f0d;
       --bg-soft: #1f1a16;
@@ -188,10 +188,10 @@
       --playground-grad: linear-gradient(165deg, rgba(41, 31, 24, 0.94), rgba(17, 14, 12, 0.98));
       --featured-grad: linear-gradient(165deg, rgba(64, 42, 26, 0.95), rgba(24, 18, 14, 0.98));
       --radius: 10px;
-      --font-display: "Arial Black", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+      --font-display: "Arial Black", "Trebuchet MS", system-ui, sans-serif;
     }
 
-    /* 4. NOVA (Sneaker / High-Tech & Cyber – Dunkelgrau, Cyber-Lime & Cyan) */
+    /* 4. NOVA (Tech / Monospace-Display) */
     html[data-theme="nova"] {
       --bg: #050a0e;
       --bg-soft: #0b161e;
@@ -230,7 +230,7 @@
       --font-display: "Courier New", Courier, monospace;
     }
 
-    /* 5. KEVIN (Locker / Bold & Verspielt – Violett, Hot-Pink & Gold) */
+    /* 5. KEVIN (Locker / Trebuchet-Display) */
     html[data-theme="kevin"] {
       --bg: #12041c;
       --bg-soft: #220834;
@@ -266,9 +266,10 @@
       --playground-grad: linear-gradient(165deg, rgba(49, 13, 75, 0.94), rgba(18, 4, 28, 0.98));
       --featured-grad: linear-gradient(165deg, rgba(76, 19, 108, 0.95), rgba(26, 6, 40, 0.98));
       --radius: 26px;
+      --font-display: "Trebuchet MS", "Segoe UI", sans-serif;
     }
 
-    /* 6. MARCEL (Reisen & Service / Warm & Verbindlich – Ozeanblau, Sand & Gold) */
+    /* 6. MARCEL (Service / Palatino-Display) */
     html[data-theme="marcel"] {
       --bg: #06111f;
       --bg-soft: #0c213b;
@@ -304,6 +305,7 @@
       --playground-grad: linear-gradient(165deg, rgba(14, 38, 68, 0.94), rgba(6, 17, 31, 0.98));
       --featured-grad: linear-gradient(165deg, rgba(21, 58, 98, 0.95), rgba(8, 22, 40, 0.98));
       --radius: 22px;
+      --font-display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
     }
 
     *, *::before, *::after {
@@ -369,7 +371,7 @@
       justify-content: space-between;
       min-height: 62px;
       padding: 8px 0;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
@@ -377,16 +379,16 @@
       flex-direction: column;
       gap: 1px;
       min-width: 0;
-      flex-shrink: 0;
+      flex-shrink: 1;
     }
 
     .brand-main {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       font-weight: 900;
-      font-size: 1.2rem;
-      letter-spacing: 0.4px;
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
       line-height: 1.1;
     }
 
@@ -398,7 +400,7 @@
     }
 
     .brand-sub {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--muted);
       letter-spacing: 0.2px;
       font-weight: 500;
@@ -417,30 +419,63 @@
       flex-shrink: 0;
     }
 
-    /* Neuer Header-Menü-Button für alle 5 Unterseiten */
+    .nav-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .nav-icon-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .nav-icon-email {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+    }
+
+    .nav-icon-whatsapp {
+      background: rgba(37, 211, 102, 0.16);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+    }
+
+    /* 3-Striche-Menü-Button rechts neben WhatsApp */
     .nav-menu-wrap {
       position: relative;
     }
 
-    .nav-menu-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .nav-burger-btn {
+      width: 38px;
       height: 38px;
-      padding: 0 13px;
       border-radius: 11px;
       background: color-mix(in srgb, var(--accent) 18%, transparent);
       border: 1px solid var(--card-border);
       color: var(--text);
-      font-size: 0.88rem;
-      font-weight: 750;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
       cursor: pointer;
       transition: border-color 0.16s ease, background 0.16s ease;
-      white-space: nowrap;
     }
 
-    .nav-menu-btn:hover,
-    .nav-menu-btn[aria-expanded="true"] {
+    .nav-burger-btn span {
+      display: block;
+      width: 17px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+    }
+
+    .nav-burger-btn:hover,
+    .nav-burger-btn[aria-expanded="true"] {
       border-color: var(--accent-pink);
       background: color-mix(in srgb, var(--accent) 28%, transparent);
     }
@@ -449,7 +484,7 @@
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      min-width: 225px;
+      min-width: 230px;
       background: var(--bg-soft);
       border: 1px solid var(--accent-pink);
       border-radius: min(16px, var(--radius));
@@ -471,37 +506,11 @@
       font-size: 0.9rem;
       font-weight: 700;
       color: var(--text);
-      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .nav-dropdown a:hover {
       background: color-mix(in srgb, var(--accent) 25%, transparent);
       color: var(--accent-bright);
-    }
-
-    .nav-icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      transition: transform 0.15s ease;
-      flex-shrink: 0;
-    }
-
-    .nav-icon-btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .nav-icon-email {
-      background: #ffffff;
-      border: 1px solid var(--card-border);
-    }
-
-    .nav-icon-whatsapp {
-      background: rgba(37, 211, 102, 0.16);
-      border: 1px solid rgba(37, 211, 102, 0.45);
     }
 
     /* Buttons */
@@ -720,7 +729,6 @@
       box-shadow: var(--glow);
     }
 
-    /* Großer mittlerer Kreis als interaktiver Popover-Auslöser */
     .hero-center-btn {
       position: relative;
       display: flex;
@@ -947,13 +955,13 @@
 
     /* SCREEN 2 */
     .sales-punch-section {
-      padding: 54px 0 42px;
+      padding: 54px 0 36px;
       background: transparent;
     }
 
     .sales-copy-box {
       max-width: 860px;
-      margin: 0 auto 28px;
+      margin: 0 auto;
       background: var(--box-grad);
       border: 1px solid var(--card-border);
       border-radius: var(--radius);
@@ -975,100 +983,6 @@
       line-height: 1.65;
       color: var(--text);
       font-weight: 500;
-    }
-
-    .uv-cta-stack {
-      max-width: 860px;
-      margin: 0 auto 40px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    /* 6er Namens-Playground */
-    .playground-box {
-      max-width: 860px;
-      margin: 0 auto;
-      background: var(--playground-grad);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 28px 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), var(--glow);
-    }
-
-    .playground-top-label {
-      text-align: center;
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--accent-bright);
-      margin-bottom: 16px;
-    }
-
-    .team-selector-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-
-    .team-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--card-border);
-      color: var(--text);
-      padding: 11px 8px;
-      border-radius: min(14px, var(--radius));
-      font-size: 0.9rem;
-      font-weight: 750;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      text-align: center;
-    }
-
-    .team-btn:hover {
-      background: color-mix(in srgb, var(--accent) 26%, transparent);
-      border-color: var(--accent-pink);
-    }
-
-    .team-btn.active {
-      background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-3));
-      border-color: var(--accent-pink);
-      color: #ffffff;
-      box-shadow: var(--glow);
-    }
-
-    .active-char-card {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      background: radial-gradient(circle at 14% 50%, color-mix(in srgb, var(--accent) 24%, transparent), color-mix(in srgb, var(--bg) 88%, transparent) 70%);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-
-    .playground-avatar-wrap {
-      position: relative;
-      width: 152px;
-      height: 152px;
-      flex-shrink: 0;
-    }
-
-    .playground-avatar-wrap .seamless-avatar-img {
-      width: 100%;
-      height: 100%;
-    }
-
-    .active-char-role {
-      font-size: 1.15rem;
-      font-weight: 850;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .active-char-quote {
-      font-size: 0.99rem;
-      color: var(--text);
-      line-height: 1.55;
     }
 
     /* Sections & Cards */
@@ -1380,28 +1294,30 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+      min-width: 0;
     }
 
     .addon-top {
       display: flex;
-      align-items: flex-start;
+      flex-wrap: wrap;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px 12px;
+      margin-bottom: 6px;
     }
 
     .addon-title {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 850;
       color: #ffffff;
-      margin-bottom: 4px;
+      line-height: 1.3;
     }
 
     .addon-price {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 900;
       color: var(--accent-bright);
-      white-space: nowrap;
-      text-align: right;
+      line-height: 1.3;
     }
 
     .addon-desc {
@@ -1690,13 +1606,8 @@
       .packages-grid,
       .addons-grid,
       .offer-box,
-      .live-cal-box,
-      .uv-cta-stack {
+      .live-cal-box {
         grid-template-columns: 1fr;
-      }
-
-      .team-selector-grid {
-        grid-template-columns: repeat(3, 1fr);
       }
 
       .hero-stage {
@@ -1716,17 +1627,12 @@
         padding: 1px 7px;
       }
 
-      .active-char-card {
-        flex-direction: column;
-        text-align: center;
-      }
-
       .cta-buttons .btn {
         width: 100%;
       }
 
       .brand-sub {
-        font-size: 0.66rem;
+        font-size: 0.64rem;
       }
     }
   </style>
@@ -1743,20 +1649,6 @@
       </a>
 
       <div class="nav-actions">
-        <div class="nav-menu-wrap" id="navMenuWrap">
-          <button type="button" class="nav-menu-btn" id="navMenuBtn" aria-expanded="false" aria-controls="navDropdown">
-            <span>Seiten &amp; Info</span>
-            <span aria-hidden="true">▾</span>
-          </button>
-          <div class="nav-dropdown" id="navDropdown" role="menu">
-            <a href="ueber-uns.html" role="menuitem">Über uns</a>
-            <a href="formulare.html" role="menuitem">Formulare</a>
-            <a href="daten-sicherheit.html" role="menuitem">Daten &amp; Sicherheit</a>
-            <a href="impressum.html" role="menuitem">Impressum</a>
-            <a href="datenschutz.html" role="menuitem">Datenschutz</a>
-          </div>
-        </div>
-
         <a href="mailto:kai.agentur@gmail.com?subject=Anfrage%20KAI%20Agentur" class="nav-icon-btn nav-icon-email" aria-label="E-Mail senden" title="E-Mail senden">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--accent-dark);">
             <rect x="2" y="4" width="20" height="16" rx="3"></rect>
@@ -1768,6 +1660,22 @@
             <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.89-9.88 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
           </svg>
         </a>
+
+        <div class="nav-menu-wrap" id="navMenuWrap">
+          <button type="button" class="nav-burger-btn" id="navMenuBtn" aria-expanded="false" aria-controls="navDropdown" aria-label="Menü öffnen">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div class="nav-dropdown" id="navDropdown" role="menu">
+            <a href="ueber-uns.html" role="menuitem">✨ Über uns</a>
+            <a href="ablauf.html" role="menuitem">🧭 Ablauf</a>
+            <a href="formulare.html" role="menuitem">📝 Formulare</a>
+            <a href="sicherheit-vertrauen.html" role="menuitem">🛡️ Sicherheit &amp; Vertrauen</a>
+            <a href="impressum.html" role="menuitem">📄 Impressum</a>
+            <a href="datenschutz.html" role="menuitem">🔒 Datenschutzerklärung</a>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -1794,7 +1702,7 @@
               alt="Kai – 24/7 KI-Berater für Websites von der KAI Agentur"
             />
           </div>
-          <span class="hero-center-hint" id="heroCenterHint">Kai – Charakter-Info</span>
+          <span class="hero-center-hint" id="heroCenterHint">Kai – Info öffnen</span>
         </button>
 
         <!-- Entlang des Kreises -->
@@ -1873,55 +1781,20 @@
         </div>
 
         <div class="popover-actions">
-          <button type="button" class="btn btn-uv" id="popoverChatBtn">Im Chat direkt testen</button>
+          <button type="button" class="btn btn-uv" id="popoverChatBtn">Im Chat testen</button>
           <a href="formulare.html" class="btn btn-uv-outline">Zum Formular</a>
         </div>
       </div>
     </div>
 
-    <!-- SCREEN 2 -->
+    <!-- SCREEN 2: Nur Headline + Absatz (Buttons & Playground entfernt) -->
     <section id="verkauf" class="sales-punch-section">
       <div class="container">
         <div class="sales-copy-box">
-          <h2 class="sales-headline">Starkes Design. Schnelle Antworten. Mehr Anfragen.</h2>
+          <h2 class="sales-headline">Starkes Design. Schnelle Antworten. Mehr Anfragen. 🎨 ⚡ 📈</h2>
           <p class="sales-body">
-            Schluss mit unbeantworteten Anfragen und austauschbaren Seiten: Wir machen dein Unternehmen online stark sichtbar und richten dir deinen eigenen KI-Berater ein, der rund um die Uhr für deine Besucher da ist. Freundlich, blitzschnell und genau nach deinem Stil.
+            Schluss mit unbeantworteten Anfragen und austauschbaren Seiten: Wir machen dein Unternehmen online stark sichtbar 💬 und richten dir deinen eigenen KI-Berater ein 🤖, der rund um die Uhr für deine Besucher da ist. Freundlich, blitzschnell ⚡ und genau nach deinem Stil.
           </p>
-        </div>
-
-        <div class="uv-cta-stack">
-          <button type="button" class="btn btn-uv" id="dynamicTalkBtn" data-open-chat>Mit Kai sprechen</button>
-          <a href="#paket" class="btn btn-uv-outline">Pakete &amp; Preise ansehen</a>
-          <a href="formulare.html" class="btn btn-uv-outline">Formulare öffnen</a>
-        </div>
-
-        <!-- Interaktiver 6er-Playground -->
-        <div class="playground-box" id="playground">
-          <div class="playground-top-label">Wähle deinen Charakter – Name, Bild, Buttons, Design &amp; Chat-Stil ändern sich live:</div>
-
-          <div class="team-selector-grid" id="teamSelectorGrid">
-            <button type="button" class="team-btn active" data-char="kai">Kai</button>
-            <button type="button" class="team-btn" data-char="luna">Luna</button>
-            <button type="button" class="team-btn" data-char="bob">Bob</button>
-            <button type="button" class="team-btn" data-char="nova">Nova</button>
-            <button type="button" class="team-btn" data-char="kevin">Kevin</button>
-            <button type="button" class="team-btn" data-char="marcel">Marcel</button>
-          </div>
-
-          <div class="active-char-card">
-            <div class="playground-avatar-wrap">
-              <img
-                id="activeCharAvatar"
-                class="seamless-avatar-img"
-                src="./kai.png"
-                alt="Kai – KI-Berater Avatar"
-              />
-            </div>
-            <div>
-              <div class="active-char-role" id="activeCharRole">Kai – Strategischer KI-Berater</div>
-              <p class="active-char-quote" id="activeCharQuote"></p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -1964,18 +1837,18 @@
 
         <div class="grid-3">
           <div class="card">
-            <span class="card-icon">1️⃣</span>
-            <h3>Kurzes Gespräch &amp; Paketwahl</h3>
+            <span class="card-icon">☕</span>
+            <h3>1. Kurzes Gespräch &amp; Paketwahl</h3>
             <p>Wir klären in 15 Minuten, welches Paket zu dir passt, wie dein Auftritt wirken soll und welche Aufgaben dein KI-Berater übernimmt.</p>
           </div>
           <div class="card">
-            <span class="card-icon">2️⃣</span>
-            <h3>Live-Entwicklung auf unserer Muster-Domain</h3>
+            <span class="card-icon">🎨</span>
+            <h3>2. Live-Entwicklung auf unserer Muster-Domain</h3>
             <p>Wir gestalten deine Website und richten deinen KI-Berater exakt auf deinen Betrieb und deinen Tonfall ein – du bist live dabei, testest alles vorab über eine Muster-Domain und gibst direkt Feedback.</p>
           </div>
           <div class="card">
-            <span class="card-icon">3️⃣</span>
-            <h3>Freigabe &amp; Livegang</h3>
+            <span class="card-icon">🚀</span>
+            <h3>3. Freigabe &amp; Livegang</h3>
             <p>Nach deinem Feinschliff geht alles sauber auf deiner Domain online – sofort startklar für neue Anfragen und Termine.</p>
           </div>
         </div>
@@ -2041,7 +1914,7 @@
               </ul>
             </div>
             <a href="formulare.html" class="btn btn-uv-outline pkg-cta">Paket 1 anfragen</a>
-            </div>
+          </div>
 
           <!-- Paket 2: Business -->
           <div class="pkg-card featured">
@@ -2228,11 +2101,12 @@
     <div class="container footer-inner">
       <span>© 2026 KAI Agentur – Kunden · Automatisch · Informieren</span>
       <nav class="footer-links" aria-label="Fußzeilen-Navigation">
-        <a href="ueber-uns.html" class="footer-tab">Über uns</a>
-        <a href="formulare.html" class="footer-tab">Formulare</a>
-        <a href="daten-sicherheit.html" class="footer-tab">Daten &amp; Sicherheit</a>
-        <a href="impressum.html" class="footer-tab">Impressum</a>
-        <a href="datenschutz.html" class="footer-tab">Datenschutz</a>
+        <a href="ueber-uns.html" class="footer-tab">✨ Über uns</a>
+        <a href="ablauf.html" class="footer-tab">🧭 Ablauf</a>
+        <a href="formulare.html" class="footer-tab">📝 Formulare</a>
+        <a href="sicherheit-vertrauen.html" class="footer-tab">🛡️ Sicherheit &amp; Vertrauen</a>
+        <a href="impressum.html" class="footer-tab">📄 Impressum</a>
+        <a href="datenschutz.html" class="footer-tab">🔒 Datenschutzerklärung</a>
       </nav>
     </div>
   </footer>
@@ -2420,10 +2294,6 @@
       const popoverQuote = document.getElementById("popoverQuote");
       const popoverChatBtn = document.getElementById("popoverChatBtn");
 
-      const activeCharAvatar = document.getElementById("activeCharAvatar");
-      const activeCharRole = document.getElementById("activeCharRole");
-      const activeCharQuote = document.getElementById("activeCharQuote");
-      const dynamicTalkBtn = document.getElementById("dynamicTalkBtn");
       const launcherAvatarImg = document.getElementById("launcherAvatarImg");
       const launcherLabel = document.getElementById("launcherLabel");
       const chatHeaderAvatar = document.getElementById("chatHeaderAvatar");
@@ -2489,7 +2359,7 @@
         const prompts = [
           { label: "Was kosten eure Pakete (Starter, Business, Premium)?", text: "Was kosten eure Pakete (Starter, Business, Premium)?" },
           { label: "Live-Terminkalender (490 € + 39 €/Mon) erklären", text: "Wie funktioniert der Live-Terminkalender mit Echtzeit-Abgleich für 490 € einmalig und 39 € im Monat?" },
-          { label: "Ablauf bei Impressum & Datenschutz", text: "Wie helft ihr bei Impressum und Datenschutz und wie läuft das ab?" },
+          { label: "Ablauf bei Impressum & Datenschutzerklärung", text: "Wie helft ihr bei Impressum und Datenschutzerklärung und wie läuft das ab?" },
           { label: "Unverbindliches Erstgespräch anfragen", text: "Ich möchte ein unverbindliches Erstgespräch." }
         ];
 
@@ -2531,13 +2401,6 @@
         if (popoverSub) popoverSub.textContent = c.subLine;
         if (popoverQuote) popoverQuote.textContent = c.quote;
         if (popoverChatBtn) popoverChatBtn.textContent = "Mit " + c.name + " chatten";
-
-        setAvatarWithFallback(activeCharAvatar, c);
-        if (activeCharAvatar) activeCharAvatar.alt = c.roleTitle;
-
-        if (activeCharRole) activeCharRole.textContent = c.roleTitle;
-        if (activeCharQuote) activeCharQuote.textContent = c.quote;
-        if (dynamicTalkBtn) dynamicTalkBtn.textContent = "Mit " + c.name + " sprechen";
 
         setAvatarWithFallback(launcherAvatarImg, c);
         if (launcherAvatarImg) launcherAvatarImg.alt = c.name;
