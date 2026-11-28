@@ -66,7 +66,7 @@
       --font-display: Georgia, "Times New Roman", serif;
     }
 
-    /* 3. BOB (scharfe Sans-Display-Schrift) */
+    /* 3. BOB */
     html[data-theme="bob"] {
       --bg: #110f0d;
       --bg-soft: #1f1a16;
@@ -90,7 +90,7 @@
         var(--bg);
       --box-grad: linear-gradient(160deg, rgba(44, 33, 25, 0.92), rgba(20, 16, 13, 0.96));
       --radius: 10px;
-      --font-display: "Arial Black", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+      --font-display: "Arial Black", "Trebuchet MS", system-ui, sans-serif;
     }
 
     /* 4. NOVA */
@@ -144,6 +144,7 @@
         var(--bg);
       --box-grad: linear-gradient(160deg, rgba(54, 14, 82, 0.92), rgba(22, 5, 34, 0.96));
       --radius: 26px;
+      --font-display: "Trebuchet MS", "Segoe UI", sans-serif;
     }
 
     /* 6. MARCEL */
@@ -170,6 +171,7 @@
         var(--bg);
       --box-grad: linear-gradient(160deg, rgba(15, 42, 74, 0.92), rgba(7, 20, 36, 0.96));
       --radius: 22px;
+      --font-display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
     }
 
     *, *::before, *::after {
@@ -224,21 +226,23 @@
       justify-content: space-between;
       min-height: 62px;
       padding: 8px 0;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
       display: flex;
       flex-direction: column;
       gap: 1px;
+      min-width: 0;
+      flex-shrink: 1;
     }
 
     .brand-main {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       font-weight: 900;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       line-height: 1.1;
     }
 
@@ -250,9 +254,10 @@
     }
 
     .brand-sub {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--muted);
       font-weight: 500;
+      white-space: nowrap;
     }
 
     .brand-sub strong {
@@ -264,45 +269,66 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
-    .nav-home-link {
+    .nav-icon-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      width: 38px;
       height: 38px;
-      padding: 0 12px;
       border-radius: 11px;
-      background: rgba(255, 255, 255, 0.06);
+      transition: transform 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .nav-icon-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .nav-icon-email {
+      background: #ffffff;
       border: 1px solid var(--card-border);
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text);
+    }
+
+    .nav-icon-whatsapp {
+      background: rgba(37, 211, 102, 0.16);
+      border: 1px solid rgba(37, 211, 102, 0.45);
     }
 
     .nav-menu-wrap {
       position: relative;
     }
 
-    .nav-menu-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .nav-burger-btn {
+      width: 38px;
       height: 38px;
-      padding: 0 13px;
       border-radius: 11px;
       background: color-mix(in srgb, var(--accent) 18%, transparent);
       border: 1px solid var(--card-border);
       color: var(--text);
-      font-size: 0.88rem;
-      font-weight: 750;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
       cursor: pointer;
+    }
+
+    .nav-burger-btn span {
+      display: block;
+      width: 17px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
     }
 
     .nav-dropdown {
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      min-width: 225px;
+      min-width: 230px;
       background: var(--bg-soft);
       border: 1px solid var(--accent-pink);
       border-radius: min(16px, var(--radius));
@@ -470,6 +496,7 @@
     .footer-tab {
       display: inline-flex;
       align-items: center;
+      gap: 6px;
       padding: 7px 13px;
       border-radius: 999px;
       background: color-mix(in srgb, var(--accent) 16%, transparent);
@@ -482,6 +509,9 @@
     @media (max-width: 600px) {
       .step-card {
         grid-template-columns: 1fr;
+      }
+      .brand-sub {
+        font-size: 0.64rem;
       }
     }
   </style>
@@ -498,19 +528,32 @@
       </a>
 
       <div class="nav-actions">
-        <a href="index.html" class="nav-home-link">Startseite</a>
+        <a href="mailto:kai.agentur@gmail.com?subject=Anfrage%20KAI%20Agentur" class="nav-icon-btn nav-icon-email" aria-label="E-Mail senden" title="E-Mail senden">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--accent-dark);">
+            <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+        </a>
+        <a href="https://wa.me/491784919319?text=Hey%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eure%20Websites%20%26%20KI-Berater%21" target="_blank" rel="noopener noreferrer" class="nav-icon-btn nav-icon-whatsapp" aria-label="Per WhatsApp schreiben" title="Per WhatsApp schreiben">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="#25d366" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.89-9.88 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+          </svg>
+        </a>
+
         <div class="nav-menu-wrap">
-          <button type="button" class="nav-menu-btn" id="navMenuBtn" aria-expanded="false" aria-controls="navDropdown">
-            <span>Seiten &amp; Info</span>
-            <span aria-hidden="true">▾</span>
+          <button type="button" class="nav-burger-btn" id="navMenuBtn" aria-expanded="false" aria-controls="navDropdown" aria-label="Menü öffnen">
+            <span></span>
+            <span></span>
+            <span></span>
           </button>
           <div class="nav-dropdown" id="navDropdown" role="menu">
-            <a href="ueber-uns.html" role="menuitem">Über uns</a>
-            <a href="ablauf.html" role="menuitem">Ablauf</a>
-            <a href="formulare.html" role="menuitem">Formulare</a>
-            <a href="sicherheit-vertrauen.html" role="menuitem">Sicherheit &amp; Vertrauen</a>
-            <a href="impressum.html" role="menuitem">Impressum</a>
-            <a href="datenschutz.html" role="menuitem">Datenschutz</a>
+            <a href="index.html" role="menuitem">🏠 Startseite</a>
+            <a href="ueber-uns.html" role="menuitem">✨ Über uns</a>
+            <a href="ablauf.html" role="menuitem">🧭 Ablauf</a>
+            <a href="formulare.html" role="menuitem">📝 Formulare</a>
+            <a href="sicherheit-vertrauen.html" role="menuitem">🛡️ Sicherheit &amp; Vertrauen</a>
+            <a href="impressum.html" role="menuitem">📄 Impressum</a>
+            <a href="datenschutz.html" role="menuitem">🔒 Datenschutzerklärung</a>
           </div>
         </div>
       </div>
@@ -520,7 +563,7 @@
   <main>
     <div class="container">
       <div class="page-head">
-        <h1>So läuft dein Projekt ab</h1>
+        <h1>🧭 So läuft dein Projekt ab</h1>
         <p>Transparent, schnell und ohne technischen Aufwand für dich – inklusive Live-Vorschau über unsere Muster-Domain.</p>
       </div>
 
@@ -528,18 +571,18 @@
         <div class="step-card">
           <div class="step-num">1</div>
           <div>
-            <h2 class="step-title">Kurzes Gespräch &amp; Paketwahl (ca. 15 Minuten)</h2>
+            <h2 class="step-title">☕ Kurzes Gespräch &amp; Paketwahl (ca. 15 Minuten)</h2>
             <p class="step-text">
               Wir klären gemeinsam, welches Paket zu deinem Betrieb passt, wie dein Auftritt wirken soll und welche Aufgaben dein KI-Berater übernimmt – von Kundenfragen bis zur Terminabstimmung.
             </p>
-            <div class="step-meta">Unverbindlich &amp; ohne Fachchinesisch</div>
+            <div class="step-meta">Unverbindlich &amp; auf den Punkt</div>
           </div>
         </div>
 
         <div class="step-card">
           <div class="step-num">2</div>
           <div>
-            <h2 class="step-title">Inhalte sammeln &amp; Hilfe bei Impressum &amp; Datenschutz</h2>
+            <h2 class="step-title">📄 Inhalte sammeln &amp; Hilfe bei Impressum &amp; Datenschutzerklärung</h2>
             <p class="step-text">
               Du schickst uns deine wichtigsten Infos, Leistungen oder Wünsche. Falls dir noch Impressum oder Datenschutzerklärung fehlen, stehen wir dir zur Seite und zeigen dir einfache Wege, wie du schnell an deine Rechtstexte kommst – die technische Einbindung übernehmen wir komplett.
             </p>
@@ -550,7 +593,7 @@
         <div class="step-card">
           <div class="step-num">3</div>
           <div>
-            <h2 class="step-title">Live-Entwicklung auf unserer Muster-Domain</h2>
+            <h2 class="step-title">🎨 Live-Entwicklung auf unserer Muster-Domain</h2>
             <p class="step-text">
               Wir gestalten deine Website und richten deinen KI-Berater (sowie auf Wunsch den Live-Terminkalender mit Echtzeit-Abgleich) exakt auf deinen Betrieb und Tonfall ein. Du verfolgst den Fortschritt jederzeit live auf einer eigenen Muster-Domain, testest alles auf Handy und Desktop und gibst direkt Feedback.
             </p>
@@ -561,7 +604,7 @@
         <div class="step-card">
           <div class="step-num">4</div>
           <div>
-            <h2 class="step-title">Feinschliff, Freigabe &amp; Livegang ohne Passwort-Weitergabe</h2>
+            <h2 class="step-title">🚀 Feinschliff, Freigabe &amp; Livegang ohne Passwort-Weitergabe</h2>
             <p class="step-text">
               Nach deiner Freigabe geht deine Website oder dein KI-Berater sauber auf deiner eigenen Domain online. Du behältst jederzeit die volle Kontrolle über deine Zugänge – wir fragen niemals nach deinen Passwörtern.
             </p>
@@ -571,9 +614,9 @@
       </div>
 
       <div class="actions-row">
-        <a href="formulare.html" class="btn btn-uv">Projekt anfragen</a>
-        <a href="sicherheit-vertrauen.html" class="btn btn-uv-outline">Sicherheit &amp; Vertrauen</a>
-        <a href="index.html" class="btn btn-uv-outline">Zurück zur Startseite</a>
+        <a href="formulare.html" class="btn btn-uv">📝 Projekt anfragen</a>
+        <a href="sicherheit-vertrauen.html" class="btn btn-uv-outline">🛡️ Sicherheit &amp; Vertrauen</a>
+        <a href="index.html" class="btn btn-uv-outline">🏠 Zurück zur Startseite</a>
       </div>
     </div>
   </main>
@@ -582,12 +625,12 @@
     <div class="container footer-inner">
       <span>© 2026 KAI Agentur – Kunden · Automatisch · Informieren</span>
       <nav class="footer-links" aria-label="Fußzeilen-Navigation">
-        <a href="ueber-uns.html" class="footer-tab">Über uns</a>
-        <a href="ablauf.html" class="footer-tab">Ablauf</a>
-        <a href="formulare.html" class="footer-tab">Formulare</a>
-        <a href="sicherheit-vertrauen.html" class="footer-tab">Sicherheit &amp; Vertrauen</a>
-        <a href="impressum.html" class="footer-tab">Impressum</a>
-        <a href="datenschutz.html" class="footer-tab">Datenschutz</a>
+        <a href="ueber-uns.html" class="footer-tab">✨ Über uns</a>
+        <a href="ablauf.html" class="footer-tab">🧭 Ablauf</a>
+        <a href="formulare.html" class="footer-tab">📝 Formulare</a>
+        <a href="sicherheit-vertrauen.html" class="footer-tab">🛡️ Sicherheit &amp; Vertrauen</a>
+        <a href="impressum.html" class="footer-tab">📄 Impressum</a>
+        <a href="datenschutz.html" class="footer-tab">🔒 Datenschutzerklärung</a>
       </nav>
     </div>
   </footer>
