@@ -1,21 +1,163 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="kai">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Impressum | KAI Agentur</title>
+  <script>
+    (function () {
+      const ALLOWED_THEMES = ["kai", "luna", "bob", "nova", "kevin", "marcel"];
+      try {
+        const savedTheme = localStorage.getItem("kaiSelectedTheme");
+        if (savedTheme && ALLOWED_THEMES.includes(savedTheme)) {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
-    :root {
+    /* 1. KAI (Original UV / Agentur) */
+    :root,
+    html[data-theme="kai"] {
       --bg: #060210;
       --card: rgba(24, 11, 54, 0.88);
       --card-border: rgba(192, 132, 252, 0.3);
       --text: #faf5ff;
       --muted: #e9d5ff;
       --sub-muted: #c4b5fd;
-      --uv: #9333ea;
-      --uv-bright: #c084fc;
-      --uv-pink: #e879f9;
-      --uv-glow: 0 0 24px rgba(168, 85, 247, 0.45), 0 0 54px rgba(192, 132, 252, 0.2);
+      --accent: #9333ea;
+      --accent-bright: #c084fc;
+      --accent-pink: #e879f9;
+      --ring-color: rgba(192, 132, 252, 0.42);
+      --glow: 0 0 24px rgba(168, 85, 247, 0.45), 0 0 54px rgba(192, 132, 252, 0.2);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #e9d5ff 40%, #c084fc 75%, #e879f9 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 14%, rgba(147, 51, 234, 0.34) 0%, transparent 48%),
+        radial-gradient(circle at 82% 8%, rgba(217, 70, 239, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 15% 80%, rgba(109, 40, 217, 0.26) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(35, 14, 78, 0.9), rgba(14, 6, 34, 0.96));
+      --radius: 24px;
+      --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    /* 2. LUNA (Praxis / Clean & Beruhigend) */
+    html[data-theme="luna"] {
+      --bg: #071312;
+      --card: rgba(15, 38, 36, 0.88);
+      --card-border: rgba(110, 231, 183, 0.3);
+      --text: #f0fdf9;
+      --muted: #ccfbf1;
+      --sub-muted: #99f6e4;
+      --accent: #0d9488;
+      --accent-bright: #5eead4;
+      --accent-pink: #f472b6;
+      --ring-color: rgba(94, 234, 212, 0.42);
+      --glow: 0 0 24px rgba(45, 212, 191, 0.45), 0 0 50px rgba(244, 114, 182, 0.18);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #ccfbf1 38%, #5eead4 72%, #f9a8d4 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 14%, rgba(20, 184, 166, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 84% 8%, rgba(244, 114, 182, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 16% 80%, rgba(13, 148, 136, 0.22) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(17, 45, 43, 0.92), rgba(8, 22, 21, 0.96));
+      --radius: 28px;
+      --font-display: Georgia, "Times New Roman", serif;
+    }
+
+    /* 3. BOB (Handwerk & Bau) */
+    html[data-theme="bob"] {
+      --bg: #110f0d;
+      --card: rgba(34, 27, 22, 0.92);
+      --card-border: rgba(245, 158, 11, 0.36);
+      --text: #fffbeb;
+      --muted: #fed7aa;
+      --sub-muted: #fcd34d;
+      --accent: #ea580c;
+      --accent-bright: #fb923c;
+      --accent-pink: #f59e0b;
+      --ring-color: rgba(245, 158, 11, 0.46);
+      --glow: 0 0 22px rgba(234, 88, 12, 0.48), 0 0 46px rgba(245, 158, 11, 0.22);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #fed7aa 38%, #fb923c 70%, #fbbf24 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 14%, rgba(234, 88, 12, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 84% 8%, rgba(245, 158, 11, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 16% 80%, rgba(154, 52, 18, 0.25) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(44, 33, 25, 0.94), rgba(20, 16, 13, 0.97));
+      --radius: 12px;
+      --font-display: Impact, "Arial Black", Haettenschweiler, sans-serif;
+    }
+
+    /* 4. NOVA (High-Tech & Cyber) */
+    html[data-theme="nova"] {
+      --bg: #050a0e;
+      --card: rgba(11, 24, 34, 0.9);
+      --card-border: rgba(163, 230, 53, 0.36);
+      --text: #f7fee7;
+      --muted: #ecfccb;
+      --sub-muted: #bef264;
+      --accent: #65a30d;
+      --accent-bright: #a3e635;
+      --accent-pink: #22d3ee;
+      --ring-color: rgba(163, 230, 53, 0.45);
+      --glow: 0 0 24px rgba(163, 230, 53, 0.45), 0 0 50px rgba(34, 211, 238, 0.24);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #ecfccb 35%, #a3e635 68%, #22d3ee 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 14%, rgba(132, 204, 22, 0.2) 0%, transparent 48%),
+        radial-gradient(circle at 84% 8%, rgba(34, 211, 238, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 16% 80%, rgba(77, 124, 15, 0.22) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(13, 29, 41, 0.94), rgba(6, 13, 19, 0.97));
+      --radius: 14px;
+      --font-display: "Courier New", Courier, monospace;
+    }
+
+    /* 5. KEVIN (Locker / Bold & Verspielt) */
+    html[data-theme="kevin"] {
+      --bg: #12041c;
+      --card: rgba(42, 11, 64, 0.9);
+      --card-border: rgba(251, 113, 133, 0.38);
+      --text: #fff1f2;
+      --muted: #ffe4e6;
+      --sub-muted: #fda4af;
+      --accent: #e11d48;
+      --accent-bright: #fb7185;
+      --accent-pink: #facc15;
+      --ring-color: rgba(251, 113, 133, 0.45);
+      --glow: 0 0 24px rgba(244, 63, 94, 0.5), 0 0 50px rgba(250, 204, 21, 0.22);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #ffe4e6 35%, #fb7185 68%, #facc15 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 14%, rgba(244, 63, 94, 0.26) 0%, transparent 48%),
+        radial-gradient(circle at 84% 8%, rgba(250, 204, 21, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 16% 80%, rgba(147, 51, 234, 0.24) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(54, 14, 82, 0.94), rgba(22, 5, 34, 0.97));
+      --radius: 26px;
+    }
+
+    /* 6. MARCEL (Reisen & Service / Warm & Verbindlich) */
+    html[data-theme="marcel"] {
+      --bg: #06111f;
+      --card: rgba(13, 35, 62, 0.9);
+      --card-border: rgba(56, 189, 248, 0.36);
+      --text: #f0f9ff;
+      --muted: #e0f2fe;
+      --sub-muted: #bae6fd;
+      --accent: #0284c7;
+      --accent-bright: #38bdf8;
+      --accent-pink: #fbbf24;
+      --ring-color: rgba(56, 189, 248, 0.44);
+      --glow: 0 0 24px rgba(14, 165, 233, 0.48), 0 0 50px rgba(251, 191, 36, 0.22);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #e0f2fe 36%, #38bdf8 68%, #fde68a 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 14%, rgba(14, 165, 233, 0.26) 0%, transparent 48%),
+        radial-gradient(circle at 84% 8%, rgba(251, 191, 36, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 16% 80%, rgba(3, 105, 161, 0.26) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(15, 42, 74, 0.94), rgba(7, 20, 36, 0.97));
+      --radius: 24px;
     }
 
     *, *::before, *::after {
@@ -25,12 +167,8 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 50% 14%, rgba(147, 51, 234, 0.34) 0%, transparent 48%),
-        radial-gradient(circle at 82% 8%, rgba(217, 70, 239, 0.22) 0%, transparent 42%),
-        radial-gradient(circle at 15% 80%, rgba(109, 40, 217, 0.26) 0%, transparent 46%),
-        var(--bg);
+      font-family: var(--font-body);
+      background: var(--body-bg);
       color: var(--text);
       line-height: 1.7;
       min-height: 100vh;
@@ -41,11 +179,11 @@
     .container {
       max-width: 780px;
       margin: 0 auto;
-      background: linear-gradient(160deg, rgba(35, 14, 78, 0.9), rgba(14, 6, 34, 0.96));
+      background: var(--box-grad);
       border: 1px solid var(--card-border);
-      border-radius: 24px;
+      border-radius: var(--radius);
       padding: 36px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 36px rgba(147, 51, 234, 0.2);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), var(--glow);
     }
 
     .back {
@@ -55,9 +193,9 @@
       margin-bottom: 24px;
       padding: 9px 16px;
       border-radius: 999px;
-      background: rgba(147, 51, 234, 0.2);
-      border: 1px solid rgba(192, 132, 252, 0.45);
-      color: #f5d0fe;
+      background: color-mix(in srgb, var(--accent) 22%, transparent);
+      border: 1px solid var(--card-border);
+      color: var(--text);
       font-size: 0.9rem;
       font-weight: 750;
       text-decoration: none;
@@ -66,28 +204,30 @@
 
     .back:hover {
       transform: translateY(-1px);
-      background: rgba(168, 85, 247, 0.32);
-      border-color: var(--uv-pink);
+      background: color-mix(in srgb, var(--accent-bright) 32%, transparent);
+      border-color: var(--accent-pink);
       color: #ffffff;
     }
 
     h1 {
+      font-family: var(--font-display);
       font-size: clamp(1.9rem, 4vw, 2.5rem);
       font-weight: 900;
       line-height: 1.15;
       margin-bottom: 24px;
-      background: linear-gradient(120deg, #ffffff 0%, #e9d5ff 40%, #c084fc 75%, #e879f9 100%);
+      background: var(--title-grad);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 18px rgba(192, 132, 252, 0.4));
+      filter: drop-shadow(0 0 18px var(--ring-color));
     }
 
     h2 {
+      font-family: var(--font-display);
       font-size: 1.12rem;
       font-weight: 800;
       margin: 26px 0 8px;
-      color: var(--uv-pink);
+      color: var(--accent-pink);
     }
 
     p {
@@ -102,16 +242,16 @@
     }
 
     a:not(.back) {
-      color: var(--uv-bright);
+      color: var(--accent-bright);
       text-decoration: none;
       font-weight: 650;
-      border-bottom: 1px solid rgba(192, 132, 252, 0.4);
+      border-bottom: 1px solid var(--card-border);
       transition: color 0.15s ease, border-color 0.15s ease;
     }
 
     a:not(.back):hover {
-      color: #f5d0fe;
-      border-bottom-color: var(--uv-pink);
+      color: #ffffff;
+      border-bottom-color: var(--accent-pink);
     }
 
     @media (max-width: 560px) {
@@ -121,7 +261,7 @@
 
       .container {
         padding: 24px 20px;
-        border-radius: 20px;
+        border-radius: min(20px, var(--radius));
       }
     }
   </style>
