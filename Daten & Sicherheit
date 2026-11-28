@@ -1,0 +1,89 @@
+<!-- Daten & Sicherheit -->
+    <section id="daten-sicherheit">
+      <style>
+        #daten-sicherheit .security-grid {
+          max-width: 960px;
+          margin: 0 auto;
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 18px;
+        }
+        #daten-sicherheit .sec-card {
+          background: var(--box-grad);
+          border: 1px solid var(--card-border);
+          border-radius: var(--radius);
+          padding: 24px 22px;
+          box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38), var(--glow);
+        }
+        #daten-sicherheit .sec-card.highlight {
+          grid-column: 1 / -1;
+          border-color: var(--accent-pink);
+        }
+        #daten-sicherheit .sec-title {
+          font-size: 1.15rem;
+          font-weight: 850;
+          color: #ffffff;
+          margin-bottom: 8px;
+        }
+        #daten-sicherheit .sec-text {
+          color: var(--text);
+          font-size: 0.96rem;
+          line-height: 1.62;
+        }
+        #daten-sicherheit .sec-sub {
+          color: var(--muted);
+          font-size: 0.92rem;
+          margin-top: 8px;
+          line-height: 1.55;
+        }
+        @media (max-width: 760px) {
+          #daten-sicherheit .security-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+      </style>
+
+      <div class="container">
+        <div class="section-head">
+          <h2>Daten &amp; Sicherheit</h2>
+          <p>Volle Kontrolle für dich, klare Abläufe und Schutz deiner Zugänge von Anfang an.</p>
+        </div>
+
+        <div class="security-grid">
+          <div class="sec-card highlight">
+            <div class="sec-title">Keine Passwörter nötig – deine Zugänge bleiben bei dir</div>
+            <p class="sec-text">
+              Wir fragen niemals nach deinen Passwörtern. Du behältst jederzeit die volle Hoheit über deine Konten, Domains und Systeme – statt Passwörter weiterzugeben, arbeiten wir mit klar abgestimmten Übergaben, Freigaben oder sauberen Schnittstellen.
+            </p>
+          </div>
+
+          <div class="sec-card">
+            <div class="sec-title">Entwicklung über unsere Muster-Domain</div>
+            <p class="sec-text">
+              Bevor etwas auf deiner eigenen Domain live geht, siehst du den aktuellen Stand jederzeit über eine eigene Muster-Domain. Dort testest du Design, Inhalte und KI-Berater in Ruhe und gibst direkt Feedback.
+            </p>
+          </div>
+
+          <div class="sec-card">
+            <div class="sec-title">Anfragen &amp; Live-Terminkalender</div>
+            <p class="sec-text">
+              Kundenanfragen werden zielgerichtet für Rückruf, Beratung oder Terminwünsche erfasst und per E-Mail weitergeleitet. Beim zubuchbaren Live-Terminkalender werden belegte Zeiten in Echtzeit abgeglichen, damit Telefon- und Team-Einträge Doppelbuchungen vermeiden.
+            </p>
+          </div>
+
+          <div class="sec-card">
+            <div class="sec-title">Zweckgebundene Verarbeitung &amp; keine Passwort-Eingabe</div>
+            <p class="sec-text">
+              Angaben aus Formularen und Chats dienen ausschließlich der Bearbeitung deiner Anfrage, Konfiguration und Projektumsetzung. Bitte trage in Formularen oder Chat-Fenstern grundsätzlich keine Passwörter oder sensiblen Zugangsdaten ein.
+            </p>
+          </div>
+
+          <div class="sec-card">
+            <div class="sec-title">Impressum &amp; Datenschutz – wir helfen beim Weg dorthin</div>
+            <p class="sec-text">
+              Wir stehen dir zur Seite und zeigen dir einfache Wege, wie du schnell an dein eigenes Impressum und deine Datenschutzerklärung kommst – und übernehmen anschließend die technische Einbindung auf deiner Website. Eine eigene Rechtsberatung oder das Verfassen von Rechtstexten gehört nicht zum Leistungsumfang (der KI-Berater im Chat erklärt dir den Ablauf auf Nachfrage ebenfalls gern).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
