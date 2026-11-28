@@ -1,0 +1,353 @@
+<!-- Formulare -->
+    <section id="formulare">
+      <style>
+        #formulare .form-wrap {
+          max-width: 920px;
+          margin: 0 auto;
+          background: var(--box-grad);
+          border: 1px solid var(--card-border);
+          border-radius: var(--radius);
+          padding: 32px 26px;
+          box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), var(--glow);
+        }
+        #formulare .form-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 16px;
+          margin-bottom: 18px;
+        }
+        #formulare .form-group {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+        #formulare .form-group.full {
+          grid-column: 1 / -1;
+        }
+        #formulare label {
+          font-size: 0.92rem;
+          font-weight: 750;
+          color: var(--text);
+        }
+        #formulare input[type="text"],
+        #formulare input[type="email"],
+        #formulare input[type="tel"],
+        #formulare input[type="url"],
+        #formulare select,
+        #formulare textarea {
+          width: 100%;
+          background: color-mix(in srgb, var(--bg) 82%, transparent);
+          border: 1px solid var(--card-border);
+          color: var(--text);
+          border-radius: min(14px, var(--radius));
+          padding: 12px 14px;
+          font-family: inherit;
+          font-size: 0.96rem;
+          outline: none;
+          transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        #formulare input:focus,
+        #formulare select:focus,
+        #formulare textarea:focus {
+          border-color: var(--accent-pink);
+          box-shadow: 0 0 14px var(--ring-color);
+        }
+        #formulare textarea {
+          min-height: 96px;
+          resize: vertical;
+        }
+        #formulare .addon-toggle-box {
+          background: color-mix(in srgb, var(--accent) 16%, transparent);
+          border: 1px solid var(--card-border);
+          border-radius: min(16px, var(--radius));
+          padding: 16px 18px;
+          margin-bottom: 18px;
+        }
+        #formulare .checkbox-row {
+          display: flex;
+          align-items: flex-start;
+          gap: 11px;
+          cursor: pointer;
+          font-weight: 750;
+          color: var(--text);
+        }
+        #formulare .checkbox-row input[type="checkbox"] {
+          width: 19px;
+          height: 19px;
+          margin-top: 2px;
+          accent-color: var(--accent-bright);
+          flex-shrink: 0;
+        }
+        #formulare .addon-subnote {
+          font-size: 0.88rem;
+          color: var(--muted);
+          margin-top: 6px;
+          padding-left: 30px;
+        }
+        #formulare .dynamic-panel {
+          background: color-mix(in srgb, var(--bg) 65%, transparent);
+          border: 1px solid var(--card-border);
+          border-radius: min(16px, var(--radius));
+          padding: 18px;
+          margin-bottom: 18px;
+        }
+        #formulare .panel-title {
+          font-size: 1rem;
+          font-weight: 850;
+          color: var(--accent-bright);
+          margin-bottom: 12px;
+        }
+        #formulare .security-note {
+          font-size: 0.88rem;
+          color: var(--muted);
+          margin-bottom: 18px;
+          padding: 10px 14px;
+          border-radius: 12px;
+          background: rgba(16, 185, 129, 0.12);
+          border: 1px solid rgba(16, 185, 129, 0.35);
+          color: #a7f3d0;
+        }
+        #formulare .form-actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+        #formulare .form-actions .btn {
+          flex: 1 1 240px;
+        }
+        @media (max-width: 720px) {
+          #formulare .form-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+      </style>
+
+      <div class="container">
+        <div class="section-head">
+          <h2>Projekt- &amp; Anfrageformular</h2>
+          <p>Wähle dein Wunschpaket oder Add-on – das Formular passt sich automatisch an dein Vorhaben an.</p>
+        </div>
+
+        <div class="form-wrap">
+          <form id="kaiProjectForm">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="fPackage">1. Was möchtest du anfragen?</label>
+                <select id="fPackage" name="package" required>
+                  <option value="Solo KI-Bot (490 € einmalig | 50 € / Monat)">Solo KI-Bot – für bestehende Website (490 € einmalig | 50 € / Monat)</option>
+                  <option value="Paket 1: Starter – One-Pager & KI-Berater (1.490 € einmalig | 69 € / Monat)" selected>Paket 1: Starter – One-Pager &amp; KI-Berater (1.490 € einmalig | 69 € / Monat)</option>
+                  <option value="Paket 2: Wachstum – Verkaufsstarke Website & Branding (2.490 € einmalig | 109 € / Monat)">Paket 2: Wachstum – Verkaufsstarke Website &amp; Branding (2.490 € einmalig | 109 € / Monat)</option>
+                  <option value="Paket 3: Premium – Verkaufs- & Leistungsplattform (3.890 € einmalig | 209 € / Monat)">Paket 3: Premium – Verkaufs- &amp; Leistungsplattform (3.890 € einmalig | 209 € / Monat)</option>
+                  <option value="Spezialpaket: Gastro & Pizza-Bestell-App (6.890 € einmalig | 269 € / Monat)">Spezialpaket: Gastro &amp; Pizza-Bestell-App (6.890 € einmalig | 269 € / Monat)</option>
+                  <option value="Nur Add-on: Live-Terminkalender mit Echtzeit-Abgleich (490 € einmalig | 39 € / Monat)">Nur Add-on: Live-Terminkalender mit Echtzeit-Abgleich (490 € einmalig | 39 € / Monat)</option>
+                  <option value="Reine Website ohne KI-Bot (One-Pager ab 1.190 € / mehrseitig ab 1.990 €)">Reine Website ohne KI-Bot (One-Pager ab 1.190 € / mehrseitig ab 1.990 €)</option>
+                  <option value="Einzelleistungen (Google-Profil 249 € / E-Mail-Design 199 € / Visitenkarten 99 €)">Einzelleistungen (Google-Profil 249 € / E-Mail-Design 199 € / Visitenkarten 99 €)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="fName">Dein Name *</label>
+                <input type="text" id="fName" name="name" placeholder="Vor- und Nachname" required />
+              </div>
+
+              <div class="form-group">
+                <label for="fCompany">Unternehmen / Branche *</label>
+                <input type="text" id="fCompany" name="company" placeholder="z. B. Muster Praxis GmbH" required />
+              </div>
+
+              <div class="form-group">
+                <label for="fEmail">E-Mail-Adresse *</label>
+                <input type="email" id="fEmail" name="email" placeholder="name@betrieb.de" required />
+              </div>
+
+              <div class="form-group">
+                <label for="fPhone">Telefon / WhatsApp (für Rückfragen)</label>
+                <input type="tel" id="fPhone" name="phone" placeholder="+49 ..." />
+              </div>
+
+              <div class="form-group full">
+                <label for="fWebsite">Bestehende Website (falls vorhanden)</label>
+                <input type="url" id="fWebsite" name="website" placeholder="https://www.deine-seite.de" />
+              </div>
+            </div>
+
+            <!-- Add-on Checkbox: Live-Terminkalender -->
+            <div class="addon-toggle-box" id="calendarAddonBox">
+              <label class="checkbox-row">
+                <input type="checkbox" id="fAddCalendar" name="addCalendar" />
+                <span>Add-on: Live-Terminkalender mit Echtzeit-Abgleich dazubuchen (+ 490 € einmalig | + 39 € / Monat)</span>
+              </label>
+              <div class="addon-subnote">
+                Feste Terminbuchung direkt über den KI-Bot. Wird am Telefon oder im Team manuell ein Termin eingetragen, blockiert das System den Zeitraum automatisch gegen Doppelbuchungen.
+              </div>
+            </div>
+
+            <!-- Dynamische Kalender-Felder (erscheinen automatisch bei Auswahl) -->
+            <div class="dynamic-panel" id="calendarDetailsPanel" style="display: none;">
+              <div class="panel-title">Angaben für deinen Live-Terminkalender</div>
+              <div class="form-grid" style="margin-bottom: 0;">
+                <div class="form-group">
+                  <label for="fCalSystem">Welchen Kalender nutzt ihr aktuell?</label>
+                  <select id="fCalSystem" name="calSystem">
+                    <option value="Google Kalender">Google Kalender</option>
+                    <option value="Microsoft Outlook / Exchange">Microsoft Outlook / Exchange</option>
+                    <option value="Apple iCloud Kalender">Apple iCloud Kalender</option>
+                    <option value="Integriertes Kalender-Dashboard nutzen">Integriertes Kalender-Dashboard nutzen</option>
+                    <option value="Eigene Praxis-/Branchen-Software">Eigene Praxis-/Branchen-Software</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="fCalSlots">Terminarten &amp; Terminlängen</label>
+                  <input type="text" id="fCalSlots" name="calSlots" placeholder="z. B. Erstberatung 30 Min., Kontrolle 15 Min." />
+                </div>
+                <div class="form-group full">
+                  <label for="fCalHours">Buchbare Tage, Uhrzeiten &amp; Pufferzeiten</label>
+                  <input type="text" id="fCalHours" name="calHours" placeholder="z. B. Mo–Fr 08:30–17:00 Uhr, 10 Min. Puffer zwischen Terminen" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Projektdetails -->
+            <div class="dynamic-panel">
+              <div class="panel-title" id="projectDetailsHeading">Projektdetails &amp; Wünsche</div>
+              <div class="form-grid" style="margin-bottom: 0;">
+                <div class="form-group">
+                  <label for="fBotStyle">Bevorzugter KI-Berater-Stil</label>
+                  <select id="fBotStyle" name="botStyle">
+                    <option value="Kai (Ruhig, klar & souverän)">Kai (Ruhig, klar &amp; souverän)</option>
+                    <option value="Luna (Herzlich & top organisiert)">Luna (Herzlich &amp; top organisiert)</option>
+                    <option value="Bob (Direkt & anpackend)">Bob (Direkt &amp; anpackend)</option>
+                    <option value="Nova (Frisch & blitzschnell)">Nova (Frisch &amp; blitzschnell)</option>
+                    <option value="Kevin (Locker & entspannt)">Kevin (Locker &amp; entspannt)</option>
+                    <option value="Marcel (Verbindlich & lösungsorientiert)">Marcel (Verbindlich &amp; lösungsorientiert)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="fTimeline">Gewünschter Start</label>
+                  <select id="fTimeline" name="timeline">
+                    <option value="So schnell wie möglich">So schnell wie möglich</option>
+                    <option value="In den nächsten 2–4 Wochen">In den nächsten 2–4 Wochen</option>
+                    <option value="Erst einmal unverbindlich beraten lassen">Erst einmal unverbindlich beraten lassen</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="fNotes" id="fNotesLabel">Wichtige Leistungen, Fragen deiner Kunden oder Besonderheiten</label>
+                  <textarea id="fNotes" name="notes" placeholder="Beschreibe kurz deinen Betrieb, gewünschte Seiten/Funktionen oder welche Aufgaben dein KI-Berater übernehmen soll..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="security-note">
+              Sicherheitshinweis: Bitte trage hier niemals Passwörter ein. Du behältst jederzeit die volle Kontrolle über deine Zugänge – wir fragen niemals nach deinen Passwörtern.
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-uv">Anfrage per E-Mail absenden</button>
+              <button type="button" class="btn btn-uv-outline" id="sendFormToChatBtn">Daten direkt an KI-Berater im Chat übergeben</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const pkgSelect = document.getElementById("fPackage");
+          const addCalCheckbox = document.getElementById("fAddCalendar");
+          const calAddonBox = document.getElementById("calendarAddonBox");
+          const calPanel = document.getElementById("calendarDetailsPanel");
+          const notesLabel = document.getElementById("fNotesLabel");
+          const form = document.getElementById("kaiProjectForm");
+          const sendToChatBtn = document.getElementById("sendFormToChatBtn");
+
+          function updateFormState() {
+            const val = pkgSelect ? pkgSelect.value : "";
+            const isOnlyCalendar = val.startsWith("Nur Add-on: Live-Terminkalender");
+
+            if (isOnlyCalendar) {
+              if (addCalCheckbox) addCalCheckbox.checked = true;
+              if (calAddonBox) calAddonBox.style.display = "none";
+            } else {
+              if (calAddonBox) calAddonBox.style.display = "block";
+            }
+
+            if (calPanel) {
+              calPanel.style.display = (addCalCheckbox && addCalCheckbox.checked) ? "block" : "none";
+            }
+
+            if (notesLabel) {
+              if (val.includes("Gastro")) {
+                notesLabel.textContent = "Infos zu Speisekarte, Liefergebiet, Abholung & Zahlungsarten";
+              } else if (val.includes("Solo KI-Bot")) {
+                notesLabel.textContent = "Häufige Kundenfragen, Öffnungszeiten & gewünschte E-Mail-Weiterleitung";
+              } else {
+                notesLabel.textContent = "Wichtige Leistungen, gewünschte Seiten oder Besonderheiten";
+              }
+            }
+          }
+
+          function buildSummaryText() {
+            const pkg = document.getElementById("fPackage").value;
+            const name = document.getElementById("fName").value.trim();
+            const company = document.getElementById("fCompany").value.trim();
+            const email = document.getElementById("fEmail").value.trim();
+            const phone = document.getElementById("fPhone").value.trim();
+            const website = document.getElementById("fWebsite").value.trim();
+            const hasCal = document.getElementById("fAddCalendar").checked;
+            const botStyle = document.getElementById("fBotStyle").value;
+            const timeline = document.getElementById("fTimeline").value;
+            const notes = document.getElementById("fNotes").value.trim();
+
+            const lines = [
+              "Neue Projektanfrage über das Formular:",
+              "- Gewähltes Paket: " + pkg,
+              "- Add-on Live-Terminkalender (490 € / 39 € mtl.): " + (hasCal ? "Ja" : "Nein")
+            ];
+
+            if (hasCal) {
+              lines.push("  • Kalender-System: " + document.getElementById("fCalSystem").value);
+              const slots = document.getElementById("fCalSlots").value.trim();
+              const hours = document.getElementById("fCalHours").value.trim();
+              if (slots) lines.push("  • Terminarten & Längen: " + slots);
+              if (hours) lines.push("  • Zeiten & Puffer: " + hours);
+            }
+
+            lines.push(
+              "- Name: " + (name || "-"),
+              "- Unternehmen: " + (company || "-"),
+              "- E-Mail: " + (email || "-"),
+              "- Telefon: " + (phone || "-"),
+              "- Bestehende Website: " + (website || "-"),
+              "- Berater-Stil: " + botStyle,
+              "- Gewünschter Start: " + timeline,
+              "- Details / Wünsche: " + (notes || "-")
+            );
+
+            return lines.join("\n");
+          }
+
+          if (pkgSelect) pkgSelect.addEventListener("change", updateFormState);
+          if (addCalCheckbox) addCalCheckbox.addEventListener("change", updateFormState);
+
+          if (form) {
+            form.addEventListener("submit", function (e) {
+              e.preventDefault();
+              const summary = buildSummaryText();
+              const subject = encodeURIComponent("Projektanfrage: " + document.getElementById("fPackage").value);
+              const body = encodeURIComponent(summary);
+              window.location.href = "mailto:kai.agentur@gmail.com?subject=" + subject + "&body=" + body;
+            });
+          }
+
+          if (sendToChatBtn) {
+            sendToChatBtn.addEventListener("click", function () {
+              const summary = buildSummaryText();
+              if (typeof window.openChat === "function") {
+                window.openChat(summary);
+              }
+            });
+          }
+
+          updateFormState();
+        })();
+      </script>
+    </section>
