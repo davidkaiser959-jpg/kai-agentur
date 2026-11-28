@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="kai">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ablauf – KAI Agentur</title>
+  <meta name="description" content="So läuft dein Projekt bei der KAI Agentur ab: 15-Minuten-Gespräch, Live-Vorschau auf unserer Muster-Domain, Hilfe bei Rechtstexten und Livegang ohne Passwörter." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.kai-agentur.de/ablauf.html" />
+  <link rel="icon" type="image/jpeg" href="https://www.kai-agentur.de/bob.jpg" />
+
+  <style>
+    /* 1. KAI (Original UV / Agentur) */
+    :root,
+    html[data-theme="kai"] {
+      --bg: #060210;
+      --bg-soft: #120829;
+      --card: rgba(24, 11, 54, 0.84);
+      --card-border: rgba(192, 132, 252, 0.26);
+      --text: #faf5ff;
+      --muted: #c4b5fd;
+      --accent: #9333ea;
+      --accent-bright: #c084fc;
+      --accent-pink: #e879f9;
+      --accent-dark: #6b21a8;
+      --btn-grad-1: #a855f7;
+      --btn-grad-2: #7e22ce;
+      --btn-grad-3: #c026d3;
+      --glow: 0 0 24px rgba(168, 85, 247, 0.55), 0 0 54px rgba(192, 132, 252, 0.25);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #e9d5ff 35%, #c084fc 70%, #e879f9 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 18%, rgba(147, 51, 234, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 82% 8%, rgba(217, 70, 239, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 15% 75%, rgba(109, 40, 217, 0.28) 0%, transparent 45%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(35, 14, 78, 0.88), rgba(14, 6, 34, 0.94));
+      --radius: 22px;
+      --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    /* 2. LUNA */
+    html[data-theme="luna"] {
+      --bg: #071312;
+      --bg-soft: #0e2422;
+      --card: rgba(15, 38, 36, 0.86);
+      --card-border: rgba(110, 231, 183, 0.28);
+      --text: #f0fdf9;
+      --muted: #99f6e4;
+      --accent: #0d9488;
+      --accent-bright: #5eead4;
+      --accent-pink: #f472b6;
+      --accent-dark: #115e59;
+      --btn-grad-1: #14b8a6;
+      --btn-grad-2: #0f766e;
+      --btn-grad-3: #ec4899;
+      --glow: 0 0 24px rgba(45, 212, 191, 0.45), 0 0 50px rgba(244, 114, 182, 0.18);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #ccfbf1 38%, #5eead4 72%, #f9a8d4 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 18%, rgba(20, 184, 166, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 84% 10%, rgba(244, 114, 182, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 16% 78%, rgba(13, 148, 136, 0.22) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(17, 45, 43, 0.9), rgba(8, 22, 21, 0.95));
+      --radius: 28px;
+      --font-display: Georgia, "Times New Roman", serif;
+    }
+
+    /* 3. BOB (scharfe Sans-Display-Schrift) */
+    html[data-theme="bob"] {
+      --bg: #110f0d;
+      --bg-soft: #1f1a16;
+      --card: rgba(34, 27, 22, 0.9);
+      --card-border: rgba(245, 158, 11, 0.34);
+      --text: #fffbeb;
+      --muted: #fcd34d;
+      --accent: #ea580c;
+      --accent-bright: #fb923c;
+      --accent-pink: #f59e0b;
+      --accent-dark: #9a3412;
+      --btn-grad-1: #ea580c;
+      --btn-grad-2: #c2410c;
+      --btn-grad-3: #d97706;
+      --glow: 0 0 22px rgba(234, 88, 12, 0.48), 0 0 46px rgba(245, 158, 11, 0.22);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #fed7aa 38%, #fb923c 70%, #fbbf24 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 18%, rgba(234, 88, 12, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 84% 10%, rgba(245, 158, 11, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 16% 78%, rgba(154, 52, 18, 0.25) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(44, 33, 25, 0.92), rgba(20, 16, 13, 0.96));
+      --radius: 10px;
+      --font-display: "Arial Black", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+    }
+
+    /* 4. NOVA */
+    html[data-theme="nova"] {
+      --bg: #050a0e;
+      --bg-soft: #0b161e;
+      --card: rgba(11, 24, 34, 0.88);
+      --card-border: rgba(163, 230, 53, 0.34);
+      --text: #f7fee7;
+      --muted: #bef264;
+      --accent: #65a30d;
+      --accent-bright: #a3e635;
+      --accent-pink: #22d3ee;
+      --accent-dark: #3f6212;
+      --btn-grad-1: #84cc16;
+      --btn-grad-2: #4d7c0f;
+      --btn-grad-3: #06b6d4;
+      --glow: 0 0 24px rgba(163, 230, 53, 0.45), 0 0 50px rgba(34, 211, 238, 0.24);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #ecfccb 35%, #a3e635 68%, #22d3ee 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 18%, rgba(132, 204, 22, 0.2) 0%, transparent 48%),
+        radial-gradient(circle at 84% 10%, rgba(34, 211, 238, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 16% 78%, rgba(77, 124, 15, 0.22) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(13, 29, 41, 0.92), rgba(6, 13, 19, 0.96));
+      --radius: 14px;
+      --font-display: "Courier New", Courier, monospace;
+    }
+
+    /* 5. KEVIN */
+    html[data-theme="kevin"] {
+      --bg: #12041c;
+      --bg-soft: #220834;
+      --card: rgba(42, 11, 64, 0.88);
+      --card-border: rgba(251, 113, 133, 0.36);
+      --text: #fff1f2;
+      --muted: #fda4af;
+      --accent: #e11d48;
+      --accent-bright: #fb7185;
+      --accent-pink: #facc15;
+      --accent-dark: #9f1239;
+      --btn-grad-1: #f43f5e;
+      --btn-grad-2: #be123c;
+      --btn-grad-3: #eab308;
+      --glow: 0 0 24px rgba(244, 63, 94, 0.5), 0 0 50px rgba(250, 204, 21, 0.22);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #ffe4e6 35%, #fb7185 68%, #facc15 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 18%, rgba(244, 63, 94, 0.26) 0%, transparent 48%),
+        radial-gradient(circle at 84% 10%, rgba(250, 204, 21, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 16% 78%, rgba(147, 51, 234, 0.24) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(54, 14, 82, 0.92), rgba(22, 5, 34, 0.96));
+      --radius: 26px;
+    }
+
+    /* 6. MARCEL */
+    html[data-theme="marcel"] {
+      --bg: #06111f;
+      --bg-soft: #0c213b;
+      --card: rgba(13, 35, 62, 0.88);
+      --card-border: rgba(56, 189, 248, 0.34);
+      --text: #f0f9ff;
+      --muted: #bae6fd;
+      --accent: #0284c7;
+      --accent-bright: #38bdf8;
+      --accent-pink: #fbbf24;
+      --accent-dark: #075985;
+      --btn-grad-1: #0ea5e9;
+      --btn-grad-2: #0369a1;
+      --btn-grad-3: #f59e0b;
+      --glow: 0 0 24px rgba(14, 165, 233, 0.48), 0 0 50px rgba(251, 191, 36, 0.22);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #e0f2fe 36%, #38bdf8 68%, #fde68a 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 18%, rgba(14, 165, 233, 0.26) 0%, transparent 48%),
+        radial-gradient(circle at 84% 10%, rgba(251, 191, 36, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 16% 78%, rgba(3, 105, 161, 0.26) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(15, 42, 74, 0.92), rgba(7, 20, 36, 0.96));
+      --radius: 22px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--body-bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    html[data-theme="bob"] h1,
+    html[data-theme="bob"] h2,
+    html[data-theme="bob"] h3 {
+      letter-spacing: -0.01em;
+      font-weight: 850;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 62px;
+      padding: 8px 0;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .brand-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 1.2rem;
+      line-height: 1.1;
+    }
+
+    .brand-kai {
+      background: var(--title-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .brand-sub strong {
+      color: var(--accent-bright);
+      font-weight: 800;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-home-link {
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .nav-menu-wrap {
+      position: relative;
+    }
+
+    .nav-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 11px;
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 225px;
+      background: var(--bg-soft);
+      border: 1px solid var(--accent-pink);
+      border-radius: min(16px, var(--radius));
+      padding: 8px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.7), var(--glow);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 55;
+    }
+
+    .nav-dropdown.open {
+      display: flex;
+    }
+
+    .nav-dropdown a {
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .nav-dropdown a:hover {
+      background: color-mix(in srgb, var(--accent) 25%, transparent);
+      color: var(--accent-bright);
+    }
+
+    main {
+      padding: 54px 0 64px;
+    }
+
+    .page-head {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 38px;
+    }
+
+    .page-head h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4.4vw, 3rem);
+      font-weight: 900;
+      background: var(--title-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .page-head p {
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .steps-timeline {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .step-card {
+      background: var(--box-grad);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38), var(--glow);
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-3));
+      border: 1px solid var(--accent-pink);
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 850;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .step-text {
+      color: var(--text);
+      font-size: 0.97rem;
+      line-height: 1.65;
+    }
+
+    .step-meta {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--accent-bright);
+      font-weight: 700;
+    }
+
+    .actions-row {
+      max-width: 900px;
+      margin: 28px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: min(14px, var(--radius));
+      font-weight: 800;
+      font-size: 0.96rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-uv {
+      background: linear-gradient(135deg, var(--btn-grad-1) 0%, var(--btn-grad-2) 55%, var(--btn-grad-3) 100%);
+      color: #ffffff;
+      border-color: var(--accent-pink);
+      box-shadow: var(--glow);
+    }
+
+    .btn-uv-outline {
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      color: var(--text);
+      border-color: var(--card-border);
+    }
+
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-tab {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 650;
+    }
+
+    @media (max-width: 600px) {
+      .step-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="brand-main">
+          <span class="brand-kai">KAI</span>
+          <span>Agentur</span>
+        </span>
+        <span class="brand-sub"><strong>K</strong>unden · <strong>A</strong>utomatisch · <strong>I</strong>nformieren</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="index.html" class="nav-home-link">Startseite</a>
+        <div class="nav-menu-wrap">
+          <button type="button" class="nav-menu-btn" id="navMenuBtn" aria-expanded="false" aria-controls="navDropdown">
+            <span>Seiten &amp; Info</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dropdown" id="navDropdown" role="menu">
+            <a href="ueber-uns.html" role="menuitem">Über uns</a>
+            <a href="ablauf.html" role="menuitem">Ablauf</a>
+            <a href="formulare.html" role="menuitem">Formulare</a>
+            <a href="sicherheit-vertrauen.html" role="menuitem">Sicherheit &amp; Vertrauen</a>
+            <a href="impressum.html" role="menuitem">Impressum</a>
+            <a href="datenschutz.html" role="menuitem">Datenschutz</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-head">
+        <h1>So läuft dein Projekt ab</h1>
+        <p>Transparent, schnell und ohne technischen Aufwand für dich – inklusive Live-Vorschau über unsere Muster-Domain.</p>
+      </div>
+
+      <div class="steps-timeline">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div>
+            <h2 class="step-title">Kurzes Gespräch &amp; Paketwahl (ca. 15 Minuten)</h2>
+            <p class="step-text">
+              Wir klären gemeinsam, welches Paket zu deinem Betrieb passt, wie dein Auftritt wirken soll und welche Aufgaben dein KI-Berater übernimmt – von Kundenfragen bis zur Terminabstimmung.
+            </p>
+            <div class="step-meta">Unverbindlich &amp; ohne Fachchinesisch</div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div>
+            <h2 class="step-title">Inhalte sammeln &amp; Hilfe bei Impressum &amp; Datenschutz</h2>
+            <p class="step-text">
+              Du schickst uns deine wichtigsten Infos, Leistungen oder Wünsche. Falls dir noch Impressum oder Datenschutzerklärung fehlen, stehen wir dir zur Seite und zeigen dir einfache Wege, wie du schnell an deine Rechtstexte kommst – die technische Einbindung übernehmen wir komplett.
+            </p>
+            <div class="step-meta">Keine Rechtsberatung, aber praktische Unterstützung beim Weg dorthin</div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div>
+            <h2 class="step-title">Live-Entwicklung auf unserer Muster-Domain</h2>
+            <p class="step-text">
+              Wir gestalten deine Website und richten deinen KI-Berater (sowie auf Wunsch den Live-Terminkalender mit Echtzeit-Abgleich) exakt auf deinen Betrieb und Tonfall ein. Du verfolgst den Fortschritt jederzeit live auf einer eigenen Muster-Domain, testest alles auf Handy und Desktop und gibst direkt Feedback.
+            </p>
+            <div class="step-meta">Kein Blindflug – du siehst jeden Schritt vorab</div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div>
+            <h2 class="step-title">Feinschliff, Freigabe &amp; Livegang ohne Passwort-Weitergabe</h2>
+            <p class="step-text">
+              Nach deiner Freigabe geht deine Website oder dein KI-Berater sauber auf deiner eigenen Domain online. Du behältst jederzeit die volle Kontrolle über deine Zugänge – wir fragen niemals nach deinen Passwörtern.
+            </p>
+            <div class="step-meta">Solo KI-Bot in ca. 2–4 Werktagen einsatzbereit</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <a href="formulare.html" class="btn btn-uv">Projekt anfragen</a>
+        <a href="sicherheit-vertrauen.html" class="btn btn-uv-outline">Sicherheit &amp; Vertrauen</a>
+        <a href="index.html" class="btn btn-uv-outline">Zurück zur Startseite</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 KAI Agentur – Kunden · Automatisch · Informieren</span>
+      <nav class="footer-links" aria-label="Fußzeilen-Navigation">
+        <a href="ueber-uns.html" class="footer-tab">Über uns</a>
+        <a href="ablauf.html" class="footer-tab">Ablauf</a>
+        <a href="formulare.html" class="footer-tab">Formulare</a>
+        <a href="sicherheit-vertrauen.html" class="footer-tab">Sicherheit &amp; Vertrauen</a>
+        <a href="impressum.html" class="footer-tab">Impressum</a>
+        <a href="datenschutz.html" class="footer-tab">Datenschutz</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const THEME_STORAGE_KEY = "kaiSelectedTheme";
+      const validThemes = ["kai", "luna", "bob", "nova", "kevin", "marcel"];
+      try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        if (saved && validThemes.includes(saved)) {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+
+      const navMenuBtn = document.getElementById("navMenuBtn");
+      const navDropdown = document.getElementById("navDropdown");
+      if (navMenuBtn && navDropdown) {
+        navMenuBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const isOpen = navDropdown.classList.toggle("open");
+          navMenuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+        document.addEventListener("click", function (e) {
+          if (!navDropdown.contains(e.target) && e.target !== navMenuBtn) {
+            navDropdown.classList.remove("open");
+            navMenuBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
