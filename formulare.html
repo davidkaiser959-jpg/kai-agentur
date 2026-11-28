@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Formulare &amp; Projektanfrage – KAI Agentur</title>
-  <meta name="description" content="Stelle deine Projektanfrage für Website, 24/7 KI-Berater oder das Live-Terminkalender-Add-on mit Echtzeit-Abgleich – ohne Passwort-Weitergabe." />
+  <title>Anfrageformular (Vor dem Kauf) – KAI Agentur</title>
+  <meta name="description" content="Unverbindliche Projektanfrage vor dem Kauf für Website, 24/7 KI-Berater oder das Live-Terminkalender-Add-on mit Echtzeit-Abgleich." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.kai-agentur.de/formulare.html" />
   <link rel="icon" type="image/jpeg" href="https://www.kai-agentur.de/bob.jpg" />
@@ -466,6 +466,7 @@
       cursor: pointer;
       font-weight: 750;
       color: var(--text);
+      font-size: 0.95rem;
     }
 
     .checkbox-row input[type="checkbox"] {
@@ -496,6 +497,12 @@
       font-weight: 850;
       color: var(--accent-bright);
       margin-bottom: 12px;
+    }
+
+    .legal-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .security-note {
@@ -643,50 +650,55 @@
   <main>
     <div class="container">
       <div class="page-head">
-        <h1>📝 Projekt- &amp; Anfrageformular</h1>
-        <p>Wähle dein Wunschpaket oder Add-on – das Formular passt sich automatisch an dein Vorhaben an.</p>
+        <h1>📝 Projektanfrage (Vor dem Kauf)</h1>
+        <p>Unverbindliche Bedarfs- &amp; Vorab-Klärung für deine Website, deinen 24/7 KI-Berater oder deinen Live-Terminkalender.</p>
       </div>
 
       <div class="form-wrap">
-        <form id="kaiProjectForm">
-          <div class="form-grid">
-            <div class="form-group full">
-              <label for="fPackage">1. Was möchtest du anfragen?</label>
-              <select id="fPackage" name="package" required>
-                <option value="Solo KI-Bot (490 € einmalig | 50 € / Monat)">Solo KI-Bot – für bestehende Website (490 € einmalig | 50 € / Monat)</option>
-                <option value="Paket 1: Starter (990 € einmalig | 79 € / Monat)" selected>Paket 1: Starter – Website &amp; KI-Berater (990 € einmalig | 79 € / Monat)</option>
-                <option value="Paket 2: Business (1.690 € einmalig | 119 € / Monat)">Paket 2: Business – Website, KI &amp; Design (1.690 € einmalig | 119 € / Monat)</option>
-                <option value="Paket 3: Premium (2.490 € einmalig | 159 € / Monat)">Paket 3: Premium – Plattform, KI &amp; Priority (2.490 € einmalig | 159 € / Monat)</option>
-                <option value="Spezialpaket: Gastro & Pizza-Bestell-App">Spezialpaket: Gastro &amp; Pizza-Bestell-App</option>
-                <option value="Nur Add-on: Live-Terminkalender mit Echtzeit-Abgleich (490 € einmalig | 39 € / Monat)">Nur Add-on: Live-Terminkalender mit Echtzeit-Abgleich (490 € einmalig | 39 € / Monat)</option>
-                <option value="Solo-Website ohne KI (690 € einmalig | 39 € / Monat)">Solo-Website ohne KI (690 € einmalig | 39 € / Monat)</option>
-                <option value="Einzelleistungen (Visitenkarten 99 € / Google 149 € / E-Mail-Design 199 €)">Einzelleistungen (Visitenkarten 99 € / Google 149 € / E-Mail-Design 199 €)</option>
-              </select>
-            </div>
+        <form id="kaiPrePurchaseForm">
+          <!-- 1. Paket & Kontakt -->
+          <div class="dynamic-panel">
+            <div class="panel-title">1. Paketauswahl &amp; Kontaktdaten</div>
+            <div class="form-grid" style="margin-bottom: 0;">
+              <div class="form-group full">
+                <label for="fPackage">Wofür interessierst du dich? *</label>
+                <select id="fPackage" name="package" required>
+                  <option value="Solo KI-Bot – für bestehende Website (490 € einmalig | 50 € / Monat)">Solo KI-Bot – für bestehende Website (490 € einmalig | 50 € / Monat)</option>
+                  <option value="Paket 1: Starter – Website & KI-Berater (990 € einmalig | 79 € / Monat)" selected>Paket 1: Starter – Website &amp; KI-Berater (990 € einmalig | 79 € / Monat)</option>
+                  <option value="Paket 2: Business – Website, KI & Design (1.690 € einmalig | 119 € / Monat)">Paket 2: Business – Website, KI &amp; Design (1.690 € einmalig | 119 € / Monat)</option>
+                  <option value="Paket 3: Premium – Plattform, KI & Priority (2.490 € einmalig | 159 € / Monat)">Paket 3: Premium – Plattform, KI &amp; Priority (2.490 € einmalig | 159 € / Monat)</option>
+                  <option value="Spezialpaket: Gastro & Pizza-Bestell-App">Spezialpaket: Gastro &amp; Pizza-Bestell-App</option>
+                  <option value="Add-on: Live-Terminkalender mit Echtzeit-Abgleich (490 € einmalig | 39 € / Monat)">Add-on: Live-Terminkalender mit Echtzeit-Abgleich (490 € einmalig | 39 € / Monat)</option>
+                  <option value="Solo-Website ohne KI (690 € einmalig | 39 € / Monat)">Solo-Website ohne KI (690 € einmalig | 39 € / Monat)</option>
+                  <option value="Einzelleistungen (Visitenkarten 99 € / Google & Maps 149 € / E-Mail-Design 199 €)">Einzelleistungen (Visitenkarten 99 € / Google &amp; Maps 149 € / E-Mail-Design 199 €)</option>
+                  <option value="Noch unsicher – bitte kurze Empfehlung">Noch unsicher – bitte kurze Empfehlung</option>
+                </select>
+              </div>
 
-            <div class="form-group">
-              <label for="fName">Dein Name *</label>
-              <input type="text" id="fName" name="name" placeholder="Vor- und Nachname" required />
-            </div>
+              <div class="form-group">
+                <label for="fName">Vor- und Nachname / Position *</label>
+                <input type="text" id="fName" name="name" placeholder="z. B. Max Mustermann, Inhaber" required />
+              </div>
 
-            <div class="form-group">
-              <label for="fCompany">Unternehmen / Branche *</label>
-              <input type="text" id="fCompany" name="company" placeholder="z. B. Muster Praxis GmbH" required />
-            </div>
+              <div class="form-group">
+                <label for="fCompany">Unternehmen &amp; Branche *</label>
+                <input type="text" id="fCompany" name="company" placeholder="z. B. Muster Praxis / Handwerksbetrieb" required />
+              </div>
 
-            <div class="form-group">
-              <label for="fEmail">E-Mail-Adresse *</label>
-              <input type="email" id="fEmail" name="email" placeholder="name@betrieb.de" required />
-            </div>
+              <div class="form-group">
+                <label for="fEmail">E-Mail-Adresse *</label>
+                <input type="email" id="fEmail" name="email" placeholder="name@betrieb.de" required />
+              </div>
 
-            <div class="form-group">
-              <label for="fPhone">Telefon / WhatsApp (für Rückfragen)</label>
-              <input type="tel" id="fPhone" name="phone" placeholder="+49 ..." />
-            </div>
+              <div class="form-group">
+                <label for="fPhone">Telefon / WhatsApp</label>
+                <input type="tel" id="fPhone" name="phone" placeholder="+49 ..." />
+              </div>
 
-            <div class="form-group full">
-              <label for="fWebsite">Bestehende Website (falls vorhanden)</label>
-              <input type="url" id="fWebsite" name="website" placeholder="https://www.deine-seite.de" />
+              <div class="form-group full">
+                <label for="fWebsite">Bestehende Website (falls vorhanden)</label>
+                <input type="url" id="fWebsite" name="website" placeholder="https://www.deine-seite.de" />
+              </div>
             </div>
           </div>
 
@@ -694,53 +706,27 @@
           <div class="addon-toggle-box" id="calendarAddonBox">
             <label class="checkbox-row">
               <input type="checkbox" id="fAddCalendar" name="addCalendar" />
-              <span>📅 Add-on: Live-Terminkalender mit Echtzeit-Abgleich dazubuchen (+ 490 € einmalig | + 39 € / Monat)</span>
+              <span>📅 Add-on „Live-Terminkalender mit Echtzeit-Abgleich“ direkt mit einplanen (+ 490 € einmalig | + 39 € / Monat)</span>
             </label>
             <div class="addon-subnote">
               Feste Terminbuchung direkt über den KI-Bot. Wird am Telefon oder im Team manuell ein Termin eingetragen, blockiert das System den Zeitraum automatisch gegen Doppelbuchungen.
             </div>
           </div>
 
-          <!-- Dynamische Kalender-Felder -->
-          <div class="dynamic-panel" id="calendarDetailsPanel" style="display: none;">
-            <div class="panel-title">📅 Angaben für deinen Live-Terminkalender</div>
-            <div class="form-grid" style="margin-bottom: 0;">
-              <div class="form-group">
-                <label for="fCalSystem">Welchen Kalender nutzt ihr aktuell?</label>
-                <select id="fCalSystem" name="calSystem">
-                  <option value="Google Kalender">Google Kalender</option>
-                  <option value="Microsoft Outlook / Exchange">Microsoft Outlook / Exchange</option>
-                  <option value="Apple iCloud Kalender">Apple iCloud Kalender</option>
-                  <option value="Integriertes Kalender-Dashboard nutzen">Integriertes Kalender-Dashboard nutzen</option>
-                  <option value="Eigene Praxis-/Branchen-Software">Eigene Praxis-/Branchen-Software</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="fCalSlots">Terminarten &amp; Terminlängen</label>
-                <input type="text" id="fCalSlots" name="calSlots" placeholder="z. B. Erstberatung 30 Min., Kontrolle 15 Min." />
-              </div>
-              <div class="form-group full">
-                <label for="fCalHours">Buchbare Tage, Uhrzeiten &amp; Pufferzeiten</label>
-                <input type="text" id="fCalHours" name="calHours" placeholder="z. B. Mo–Fr 08:30–17:00 Uhr, 10 Min. Puffer zwischen Terminen" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Projektdetails -->
+          <!-- 2. Ausgangslage & Ziele -->
           <div class="dynamic-panel">
-            <div class="panel-title">Projektdetails &amp; Wünsche</div>
+            <div class="panel-title">2. Ausgangslage &amp; Ziele</div>
             <div class="form-grid" style="margin-bottom: 0;">
               <div class="form-group">
-                <label for="fBotStyle">Bevorzugter KI-Berater-Stil</label>
-                <select id="fBotStyle" name="botStyle">
-                  <option value="Kai (Strategisch, ruhig & klar)">Kai (Strategisch, ruhig &amp; klar)</option>
-                  <option value="Luna (Aufmerksam, sanft & verbindlich)">Luna (Aufmerksam, sanft &amp; verbindlich)</option>
-                  <option value="Bob (Direkt, pragmatisch & auf den Punkt)">Bob (Direkt, pragmatisch &amp; auf den Punkt)</option>
-                  <option value="Nova (Frisch, neugierig & zügig)">Nova (Frisch, neugierig &amp; zügig)</option>
-                  <option value="Kevin (Locker, trocken & unkompliziert)">Kevin (Locker, trocken &amp; unkompliziert)</option>
-                  <option value="Marcel (Verbindlich & lösungsorientiert)">Marcel (Verbindlich &amp; lösungsorientiert)</option>
+                <label for="fDomainStatus">Bestehende Domain &amp; E-Mail-Postfach vorhanden?</label>
+                <select id="fDomainStatus" name="domainStatus">
+                  <option value="Ja, Domain & E-Mail sind vorhanden">Ja, Domain &amp; E-Mail sind vorhanden</option>
+                  <option value="Nur Domain vorhanden">Nur Domain vorhanden</option>
+                  <option value="Nein, wird noch benötigt">Nein, wird noch benötigt</option>
+                  <option value="Unsicher – bitte gemeinsam prüfen">Unsicher – bitte gemeinsam prüfen</option>
                 </select>
               </div>
+
               <div class="form-group">
                 <label for="fTimeline">Gewünschter Start</label>
                 <select id="fTimeline" name="timeline">
@@ -749,23 +735,61 @@
                   <option value="Erst einmal unverbindlich beraten lassen">Erst einmal unverbindlich beraten lassen</option>
                 </select>
               </div>
+
               <div class="form-group full">
-                <label for="fNotes" id="fNotesLabel">Wichtige Leistungen, Aufgaben des KI-Beraters oder Besonderheiten</label>
-                <textarea id="fNotes" name="notes" placeholder="Beschreibe kurz deinen Betrieb, gewünschte Seiten/Funktionen oder welche Aufgaben dein KI-Berater übernehmen soll..."></textarea>
+                <label for="fNotes">Aktuelles Ziel, Problem oder Fragen vorab</label>
+                <textarea id="fNotes" name="notes" placeholder="z. B. Weniger verpasste Anrufe, automatische Terminvorbereitung, moderne Website mit Live-Vorschau auf Muster-Domain..."></textarea>
               </div>
             </div>
           </div>
 
+          <!-- 3. Rechtliche Vorab-Abklärung -->
+          <div class="dynamic-panel">
+            <div class="panel-title">3. Rechtliche Vorab-Abklärung</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fLegalTexts">Status Impressum &amp; Datenschutzerklärung</label>
+                <select id="fLegalTexts" name="legalTexts">
+                  <option value="Bereits vorhanden (zur technischen Einbindung)">Bereits vorhanden (zur technischen Einbindung)</option>
+                  <option value="Unterstützung beim Weg dorthin gewünscht (ohne Rechtsberatung)">Unterstützung beim Weg dorthin gewünscht (ohne Rechtsberatung)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="fSectorRules">Branchenspezifische Pflichtangaben nötig?</label>
+                <select id="fSectorRules" name="sectorRules">
+                  <option value="Nein / Standard-Gewerbe">Nein / Standard-Gewerbe</option>
+                  <option value="Ja – Kammer / Aufsichtsbehörde / Berufshaftpflicht">Ja – Kammer / Aufsichtsbehörde / Berufshaftpflicht</option>
+                  <option value="Ja – Gastronomie / Allergene / Lieferbedingungen">Ja – Gastronomie / Allergene / Lieferbedingungen</option>
+                  <option value="Ja – Medizin / Gesundheit / Heilmittelwerbegesetz">Ja – Medizin / Gesundheit / Heilmittelwerbegesetz</option>
+                  <option value="Unsicher – bitte kurz abstimmen">Unsicher – bitte kurz abstimmen</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="legal-checks">
+              <label class="checkbox-row">
+                <input type="checkbox" id="fB2BConfirm" required />
+                <span>Ich handle als Unternehmer, Freiberufler oder Gewerbetreibender (§ 14 BGB) bzw. im Auftrag eines Unternehmens. *</span>
+              </label>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="fPrivacyConfirm" required />
+                <span>Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage und Kontaktaufnahme gemäß Datenschutzerklärung verarbeitet werden. *</span>
+              </label>
+            </div>
+          </div>
+
           <div class="security-note">
-            🔐 Sicherheitshinweis: Bitte trage hier niemals Passwörter ein. Du behältst jederzeit die volle Kontrolle über deine Zugänge – wir fragen niemals nach deinen Passwörtern.
+            🔐 Sicherheitshinweis: Bitte trage hier niemals Passwörter ein. Du behältst jederzeit die volle Kontrolle über deine Zugänge – wir fragen niemals nach deinen Passwörtern. Rechtlicher Hinweis: Wir leisten keine Rechtsberatung, unterstützen dich aber gern beim Weg zu Impressum &amp; Datenschutzerklärung und übernehmen die technische Einbindung.
           </div>
 
           <div class="form-actions">
-            <button type="submit" class="btn btn-uv">📩 Anfrage per E-Mail absenden</button>
+            <button type="submit" class="btn btn-uv">📩 Anfrage per E-Mail senden</button>
             <button type="button" class="btn btn-uv-outline" id="sendWhatsAppBtn">💬 Per WhatsApp senden</button>
-            <button type="button" class="btn btn-uv-outline" id="copySummaryBtn">📋 Zusammenfassung kopieren</button>
+            <button type="button" class="btn btn-uv-outline" id="copySummaryBtn">📋 Anfrage kopieren</button>
           </div>
-          <div class="copy-feedback" id="copyFeedback">✅ Zusammenfassung in die Zwischenablage kopiert.</div>
+          <div class="copy-feedback" id="copyFeedback">✅ Anfrage in die Zwischenablage kopiert.</div>
         </form>
       </div>
     </div>
@@ -815,36 +839,20 @@
       const pkgSelect = document.getElementById("fPackage");
       const addCalCheckbox = document.getElementById("fAddCalendar");
       const calAddonBox = document.getElementById("calendarAddonBox");
-      const calPanel = document.getElementById("calendarDetailsPanel");
-      const notesLabel = document.getElementById("fNotesLabel");
-      const form = document.getElementById("kaiProjectForm");
+      const form = document.getElementById("kaiPrePurchaseForm");
       const sendWhatsAppBtn = document.getElementById("sendWhatsAppBtn");
       const copySummaryBtn = document.getElementById("copySummaryBtn");
       const copyFeedback = document.getElementById("copyFeedback");
 
       function updateFormState() {
         const val = pkgSelect ? pkgSelect.value : "";
-        const isOnlyCalendar = val.startsWith("Nur Add-on: Live-Terminkalender");
+        const isOnlyCalendar = val.startsWith("Add-on: Live-Terminkalender");
 
         if (isOnlyCalendar) {
           if (addCalCheckbox) addCalCheckbox.checked = true;
           if (calAddonBox) calAddonBox.style.display = "none";
         } else if (calAddonBox) {
           calAddonBox.style.display = "block";
-        }
-
-        if (calPanel) {
-          calPanel.style.display = (addCalCheckbox && addCalCheckbox.checked) ? "block" : "none";
-        }
-
-        if (notesLabel) {
-          if (val.includes("Gastro")) {
-            notesLabel.textContent = "Infos zu Speisekarte, Liefergebiet, Abholung & Zahlungsarten";
-          } else if (val.includes("Solo KI-Bot")) {
-            notesLabel.textContent = "Häufige Kundenfragen, Öffnungszeiten & gewünschte E-Mail-Weiterleitung";
-          } else {
-            notesLabel.textContent = "Wichtige Leistungen, Aufgaben des KI-Beraters oder Besonderheiten";
-          }
         }
       }
 
@@ -856,46 +864,37 @@
         const phone = document.getElementById("fPhone").value.trim();
         const website = document.getElementById("fWebsite").value.trim();
         const hasCal = document.getElementById("fAddCalendar").checked;
-        const botStyle = document.getElementById("fBotStyle").value;
+        const domainStatus = document.getElementById("fDomainStatus").value;
         const timeline = document.getElementById("fTimeline").value;
+        const legalTexts = document.getElementById("fLegalTexts").value;
+        const sectorRules = document.getElementById("fSectorRules").value;
         const notes = document.getElementById("fNotes").value.trim();
 
-        const lines = [
-          "Neue Projektanfrage über KAI Agentur:",
-          "- Gewähltes Paket: " + pkg,
-          "- Add-on Live-Terminkalender (490 € einmalig | 39 € / Monat): " + (hasCal ? "Ja" : "Nein")
-        ];
-
-        if (hasCal) {
-          lines.push("  • Kalender-System: " + document.getElementById("fCalSystem").value);
-          const slots = document.getElementById("fCalSlots").value.trim();
-          const hours = document.getElementById("fCalHours").value.trim();
-          if (slots) lines.push("  • Terminarten & Längen: " + slots);
-          if (hours) lines.push("  • Zeiten & Puffer: " + hours);
-        }
-
-        lines.push(
-          "- Name: " + (name || "-"),
-          "- Unternehmen: " + (company || "-"),
+        return [
+          "Neue Vorab-Anfrage (Vor dem Kauf) – KAI Agentur:",
+          "- Gewünschtes Angebot: " + pkg,
+          "- Live-Terminkalender mit Echtzeit-Abgleich (+490 € einmalig | +39 € / Monat): " + (hasCal ? "Ja" : "Nein"),
+          "- Name / Position: " + (name || "-"),
+          "- Unternehmen & Branche: " + (company || "-"),
           "- E-Mail: " + (email || "-"),
-          "- Telefon: " + (phone || "-"),
+          "- Telefon / WhatsApp: " + (phone || "-"),
           "- Bestehende Website: " + (website || "-"),
-          "- Berater-Stil: " + botStyle,
+          "- Domain & E-Mail-Status: " + domainStatus,
           "- Gewünschter Start: " + timeline,
-          "- Details / Wünsche: " + (notes || "-")
-        );
-
-        return lines.join("\n");
+          "- Impressum & Datenschutzerklärung: " + legalTexts,
+          "- Branchenspezifische Pflichtangaben: " + sectorRules,
+          "- B2B & Datenschutz bestätigt: Ja",
+          "- Ziele / Fragen: " + (notes || "-")
+        ].join("\n");
       }
 
       if (pkgSelect) pkgSelect.addEventListener("change", updateFormState);
-      if (addCalCheckbox) addCalCheckbox.addEventListener("change", updateFormState);
 
       if (form) {
         form.addEventListener("submit", function (e) {
           e.preventDefault();
           const summary = buildSummaryText();
-          const subject = encodeURIComponent("Projektanfrage: " + document.getElementById("fPackage").value);
+          const subject = encodeURIComponent("Vorab-Anfrage: " + document.getElementById("fPackage").value);
           const body = encodeURIComponent(summary);
           window.location.href = "mailto:kai.agentur@gmail.com?subject=" + subject + "&body=" + body;
         });
@@ -903,6 +902,7 @@
 
       if (sendWhatsAppBtn) {
         sendWhatsAppBtn.addEventListener("click", function () {
+          if (!form.reportValidity()) return;
           const summary = buildSummaryText();
           window.open("https://wa.me/491784919319?text=" + encodeURIComponent(summary), "_blank", "noopener,noreferrer");
         });
