@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="kai">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Formulare &amp; Projektanfrage – KAI Agentur</title>
+  <meta name="description" content="Stelle deine Projektanfrage für Website, 24/7 KI-Berater oder das Live-Terminkalender-Add-on mit Echtzeit-Abgleich – ohne Passwort-Weitergabe." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.kai-agentur.de/formulare.html" />
+  <link rel="icon" type="image/jpeg" href="https://www.kai-agentur.de/bob.jpg" />
+
+  <style>
+    /* 1. KAI (Original UV / Agentur) */
+    :root,
+    html[data-theme="kai"] {
+      --bg: #060210;
+      --bg-soft: #120829;
+      --card: rgba(24, 11, 54, 0.84);
+      --card-border: rgba(192, 132, 252, 0.26);
+      --text: #faf5ff;
+      --muted: #c4b5fd;
+      --accent: #9333ea;
+      --accent-bright: #c084fc;
+      --accent-pink: #e879f9;
+      --accent-dark: #6b21a8;
+      --btn-grad-1: #a855f7;
+      --btn-grad-2: #7e22ce;
+      --btn-grad-3: #c026d3;
+      --btn-hover-1: #c084fc;
+      --btn-hover-2: #9333ea;
+      --btn-hover-3: #d946ef;
+      --glow: 0 0 24px rgba(168, 85, 247, 0.55), 0 0 54px rgba(192, 132, 252, 0.25);
+      --glow-strong: 0 0 30px rgba(192, 132, 252, 0.72), 0 0 64px rgba(217, 70, 239, 0.35);
+      --ring-color: rgba(192, 132, 252, 0.42);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #e9d5ff 35%, #c084fc 70%, #e879f9 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 18%, rgba(147, 51, 234, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 82% 8%, rgba(217, 70, 239, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 15% 75%, rgba(109, 40, 217, 0.28) 0%, transparent 45%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(35, 14, 78, 0.88), rgba(14, 6, 34, 0.94));
+      --radius: 22px;
+      --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    /* 2. LUNA */
+    html[data-theme="luna"] {
+      --bg: #071312;
+      --bg-soft: #0e2422;
+      --card: rgba(15, 38, 36, 0.86);
+      --card-border: rgba(110, 231, 183, 0.28);
+      --text: #f0fdf9;
+      --muted: #99f6e4;
+      --accent: #0d9488;
+      --accent-bright: #5eead4;
+      --accent-pink: #f472b6;
+      --accent-dark: #115e59;
+      --btn-grad-1: #14b8a6;
+      --btn-grad-2: #0f766e;
+      --btn-grad-3: #ec4899;
+      --btn-hover-1: #2dd4bf;
+      --btn-hover-2: #0d9488;
+      --btn-hover-3: #f472b6;
+      --glow: 0 0 24px rgba(45, 212, 191, 0.45), 0 0 50px rgba(244, 114, 182, 0.18);
+      --glow-strong: 0 0 30px rgba(94, 234, 212, 0.65), 0 0 60px rgba(244, 114, 182, 0.28);
+      --ring-color: rgba(94, 234, 212, 0.42);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #ccfbf1 38%, #5eead4 72%, #f9a8d4 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 18%, rgba(20, 184, 166, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 84% 10%, rgba(244, 114, 182, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 16% 78%, rgba(13, 148, 136, 0.22) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(17, 45, 43, 0.9), rgba(8, 22, 21, 0.95));
+      --radius: 28px;
+      --font-display: Georgia, "Times New Roman", serif;
+    }
+
+    /* 3. BOB (scharfe Sans-Display-Schrift) */
+    html[data-theme="bob"] {
+      --bg: #110f0d;
+      --bg-soft: #1f1a16;
+      --card: rgba(34, 27, 22, 0.9);
+      --card-border: rgba(245, 158, 11, 0.34);
+      --text: #fffbeb;
+      --muted: #fcd34d;
+      --accent: #ea580c;
+      --accent-bright: #fb923c;
+      --accent-pink: #f59e0b;
+      --accent-dark: #9a3412;
+      --btn-grad-1: #ea580c;
+      --btn-grad-2: #c2410c;
+      --btn-grad-3: #d97706;
+      --btn-hover-1: #fb923c;
+      --btn-hover-2: #ea580c;
+      --btn-hover-3: #fbbf24;
+      --glow: 0 0 22px rgba(234, 88, 12, 0.48), 0 0 46px rgba(245, 158, 11, 0.22);
+      --glow-strong: 0 0 28px rgba(251, 146, 60, 0.68), 0 0 56px rgba(251, 191, 36, 0.3);
+      --ring-color: rgba(245, 158, 11, 0.46);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #fed7aa 38%, #fb923c 70%, #fbbf24 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 18%, rgba(234, 88, 12, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 84% 10%, rgba(245, 158, 11, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 16% 78%, rgba(154, 52, 18, 0.25) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(44, 33, 25, 0.92), rgba(20, 16, 13, 0.96));
+      --radius: 10px;
+      --font-display: "Arial Black", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+    }
+
+    /* 4. NOVA */
+    html[data-theme="nova"] {
+      --bg: #050a0e;
+      --bg-soft: #0b161e;
+      --card: rgba(11, 24, 34, 0.88);
+      --card-border: rgba(163, 230, 53, 0.34);
+      --text: #f7fee7;
+      --muted: #bef264;
+      --accent: #65a30d;
+      --accent-bright: #a3e635;
+      --accent-pink: #22d3ee;
+      --accent-dark: #3f6212;
+      --btn-grad-1: #84cc16;
+      --btn-grad-2: #4d7c0f;
+      --btn-grad-3: #06b6d4;
+      --btn-hover-1: #a3e635;
+      --btn-hover-2: #65a30d;
+      --btn-hover-3: #22d3ee;
+      --glow: 0 0 24px rgba(163, 230, 53, 0.45), 0 0 50px rgba(34, 211, 238, 0.24);
+      --glow-strong: 0 0 30px rgba(163, 230, 53, 0.68), 0 0 60px rgba(34, 211, 238, 0.36);
+      --ring-color: rgba(163, 230, 53, 0.45);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #ecfccb 35%, #a3e635 68%, #22d3ee 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 18%, rgba(132, 204, 22, 0.2) 0%, transparent 48%),
+        radial-gradient(circle at 84% 10%, rgba(34, 211, 238, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 16% 78%, rgba(77, 124, 15, 0.22) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(13, 29, 41, 0.92), rgba(6, 13, 19, 0.96));
+      --radius: 14px;
+      --font-display: "Courier New", Courier, monospace;
+    }
+
+    /* 5. KEVIN */
+    html[data-theme="kevin"] {
+      --bg: #12041c;
+      --bg-soft: #220834;
+      --card: rgba(42, 11, 64, 0.88);
+      --card-border: rgba(251, 113, 133, 0.36);
+      --text: #fff1f2;
+      --muted: #fda4af;
+      --accent: #e11d48;
+      --accent-bright: #fb7185;
+      --accent-pink: #facc15;
+      --accent-dark: #9f1239;
+      --btn-grad-1: #f43f5e;
+      --btn-grad-2: #be123c;
+      --btn-grad-3: #eab308;
+      --btn-hover-1: #fb7185;
+      --btn-hover-2: #e11d48;
+      --btn-hover-3: #facc15;
+      --glow: 0 0 24px rgba(244, 63, 94, 0.5), 0 0 50px rgba(250, 204, 21, 0.22);
+      --glow-strong: 0 0 30px rgba(251, 113, 133, 0.72), 0 0 60px rgba(250, 204, 21, 0.34);
+      --ring-color: rgba(251, 113, 133, 0.45);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #ffe4e6 35%, #fb7185 68%, #facc15 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 18%, rgba(244, 63, 94, 0.26) 0%, transparent 48%),
+        radial-gradient(circle at 84% 10%, rgba(250, 204, 21, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 16% 78%, rgba(147, 51, 234, 0.24) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(54, 14, 82, 0.92), rgba(22, 5, 34, 0.96));
+      --radius: 26px;
+    }
+
+    /* 6. MARCEL */
+    html[data-theme="marcel"] {
+      --bg: #06111f;
+      --bg-soft: #0c213b;
+      --card: rgba(13, 35, 62, 0.88);
+      --card-border: rgba(56, 189, 248, 0.34);
+      --text: #f0f9ff;
+      --muted: #bae6fd;
+      --accent: #0284c7;
+      --accent-bright: #38bdf8;
+      --accent-pink: #fbbf24;
+      --accent-dark: #075985;
+      --btn-grad-1: #0ea5e9;
+      --btn-grad-2: #0369a1;
+      --btn-grad-3: #f59e0b;
+      --btn-hover-1: #38bdf8;
+      --btn-hover-2: #0284c7;
+      --btn-hover-3: #fbbf24;
+      --glow: 0 0 24px rgba(14, 165, 233, 0.48), 0 0 50px rgba(251, 191, 36, 0.22);
+      --glow-strong: 0 0 30px rgba(56, 189, 248, 0.68), 0 0 60px rgba(251, 191, 36, 0.32);
+      --ring-color: rgba(56, 189, 248, 0.44);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #e0f2fe 36%, #38bdf8 68%, #fde68a 100%);
+      --body-bg:
+        radial-gradient(circle at 50% 18%, rgba(14, 165, 233, 0.26) 0%, transparent 48%),
+        radial-gradient(circle at 84% 10%, rgba(251, 191, 36, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 16% 78%, rgba(3, 105, 161, 0.26) 0%, transparent 46%),
+        var(--bg);
+      --box-grad: linear-gradient(160deg, rgba(15, 42, 74, 0.92), rgba(7, 20, 36, 0.96));
+      --radius: 22px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--body-bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    html[data-theme="bob"] h1,
+    html[data-theme="bob"] h2 {
+      letter-spacing: -0.01em;
+      font-weight: 850;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 62px;
+      padding: 8px 0;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .brand-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 1.2rem;
+      line-height: 1.1;
+    }
+
+    .brand-kai {
+      background: var(--title-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .brand-sub strong {
+      color: var(--accent-bright);
+      font-weight: 800;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-home-link {
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .nav-menu-wrap {
+      position: relative;
+    }
+
+    .nav-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 11px;
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 225px;
+      background: var(--bg-soft);
+      border: 1px solid var(--accent-pink);
+      border-radius: min(16px, var(--radius));
+      padding: 8px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.7), var(--glow);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 55;
+    }
+
+    .nav-dropdown.open {
+      display: flex;
+    }
+
+    .nav-dropdown a {
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .nav-dropdown a:hover {
+      background: color-mix(in srgb, var(--accent) 25%, transparent);
+      color: var(--accent-bright);
+    }
+
+    main {
+      padding: 54px 0 64px;
+    }
+
+    .page-head {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 34px;
+    }
+
+    .page-head h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4.4vw, 3rem);
+      font-weight: 900;
+      background: var(--title-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .page-head p {
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .form-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--box-grad);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 32px 26px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), var(--glow);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.92rem;
+      font-weight: 750;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      border-radius: min(14px, var(--radius));
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent-pink);
+      box-shadow: 0 0 14px var(--ring-color);
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .addon-toggle-box {
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      border: 1px solid var(--card-border);
+      border-radius: min(16px, var(--radius));
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      cursor: pointer;
+      font-weight: 750;
+      color: var(--text);
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--accent-bright);
+      flex-shrink: 0;
+    }
+
+    .addon-subnote {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 6px;
+      padding-left: 30px;
+    }
+
+    .dynamic-panel {
+      background: color-mix(in srgb, var(--bg) 65%, transparent);
+      border: 1px solid var(--card-border);
+      border-radius: min(16px, var(--radius));
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 850;
+      color: var(--accent-bright);
+      margin-bottom: 12px;
+    }
+
+    .security-note {
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border-radius: min(14px, var(--radius));
+      font-weight: 800;
+      font-size: 0.96rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-uv {
+      background: linear-gradient(135deg, var(--btn-grad-1) 0%, var(--btn-grad-2) 55%, var(--btn-grad-3) 100%);
+      color: #ffffff;
+      border-color: var(--accent-pink);
+      box-shadow: var(--glow);
+    }
+
+    .btn-uv-outline {
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      color: var(--text);
+      border-color: var(--card-border);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .form-actions .btn {
+      flex: 1 1 220px;
+    }
+
+    .copy-feedback {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #6ee7b7;
+      font-weight: 700;
+      display: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-tab {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 650;
+    }
+
+    @media (max-width: 720px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="brand-main">
+          <span class="brand-kai">KAI</span>
+          <span>Agentur</span>
+        </span>
+        <span class="brand-sub"><strong>K</strong>unden · <strong>A</strong>utomatisch · <strong>I</strong>nformieren</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="index.html" class="nav-home-link">Startseite</a>
+        <div class="nav-menu-wrap">
+          <button type="button" class="nav-menu-btn" id="navMenuBtn" aria-expanded="false" aria-controls="navDropdown">
+            <span>Seiten &amp; Info</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dropdown" id="navDropdown" role="menu">
+            <a href="ueber-uns.html" role="menuitem">Über uns</a>
+            <a href="formulare.html" role="menuitem">Formulare</a>
+            <a href="daten-sicherheit.html" role="menuitem">Daten &amp; Sicherheit</a>
+            <a href="impressum.html" role="menuitem">Impressum</a>
+            <a href="datenschutz.html" role="menuitem">Datenschutz</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-head">
+        <h1>Projekt- &amp; Anfrageformular</h1>
+        <p>Wähle dein Wunschpaket oder Add-on – das Formular passt sich automatisch an dein Vorhaben an.</p>
+      </div>
+
+      <div class="form-wrap">
+        <form id="kaiProjectForm">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="fPackage">1. Was möchtest du anfragen?</label>
+              <select id="fPackage" name="package" required>
+                <option value="Solo KI-Bot (490 € einmalig | 50 € / Monat)">Solo KI-Bot – für bestehende Website (490 € einmalig | 50 € / Monat)</option>
+                <option value="Paket 1: Starter (990 € einmalig | 79 € / Monat)" selected>Paket 1: Starter – Website &amp; KI-Berater (990 € einmalig | 79 € / Monat)</option>
+                <option value="Paket 2: Business (1.690 € einmalig | 119 € / Monat)">Paket 2: Business – Website, KI &amp; Design (1.690 € einmalig | 119 € / Monat)</option>
+                <option value="Paket 3: Premium (2.490 € einmalig | 159 € / Monat)">Paket 3: Premium – Plattform, KI &amp; Priority (2.490 € einmalig | 159 € / Monat)</option>
+                <option value="Spezialpaket: Gastro & Pizza-Bestell-App">Spezialpaket: Gastro &amp; Pizza-Bestell-App</option>
+                <option value="Nur Add-on: Live-Terminkalender mit Echtzeit-Abgleich (490 € einmalig | 39 € / Monat)">Nur Add-on: Live-Terminkalender mit Echtzeit-Abgleich (490 € einmalig | 39 € / Monat)</option>
+                <option value="Solo-Website ohne KI (690 € einmalig | 39 € / Monat)">Solo-Website ohne KI (690 € einmalig | 39 € / Monat)</option>
+                <option value="Einzelleistungen (Visitenkarten 99 € / Google 149 € / E-Mail-Design 199 €)">Einzelleistungen (Visitenkarten 99 € / Google 149 € / E-Mail-Design 199 €)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="fName">Dein Name *</label>
+              <input type="text" id="fName" name="name" placeholder="Vor- und Nachname" required />
+            </div>
+
+            <div class="form-group">
+              <label for="fCompany">Unternehmen / Branche *</label>
+              <input type="text" id="fCompany" name="company" placeholder="z. B. Muster Praxis GmbH" required />
+            </div>
+
+            <div class="form-group">
+              <label for="fEmail">E-Mail-Adresse *</label>
+              <input type="email" id="fEmail" name="email" placeholder="name@betrieb.de" required />
+            </div>
+
+            <div class="form-group">
+              <label for="fPhone">Telefon / WhatsApp (für Rückfragen)</label>
+              <input type="tel" id="fPhone" name="phone" placeholder="+49 ..." />
+            </div>
+
+            <div class="form-group full">
+              <label for="fWebsite">Bestehende Website (falls vorhanden)</label>
+              <input type="url" id="fWebsite" name="website" placeholder="https://www.deine-seite.de" />
+            </div>
+          </div>
+
+          <!-- Add-on Checkbox: Live-Terminkalender -->
+          <div class="addon-toggle-box" id="calendarAddonBox">
+            <label class="checkbox-row">
+              <input type="checkbox" id="fAddCalendar" name="addCalendar" />
+              <span>Add-on: Live-Terminkalender mit Echtzeit-Abgleich dazubuchen (+ 490 € einmalig | + 39 € / Monat)</span>
+            </label>
+            <div class="addon-subnote">
+              Feste Terminbuchung direkt über den KI-Bot. Wird am Telefon oder im Team manuell ein Termin eingetragen, blockiert das System den Zeitraum automatisch gegen Doppelbuchungen.
+            </div>
+          </div>
+
+          <!-- Dynamische Kalender-Felder -->
+          <div class="dynamic-panel" id="calendarDetailsPanel" style="display: none;">
+            <div class="panel-title">Angaben für deinen Live-Terminkalender</div>
+            <div class="form-grid" style="margin-bottom: 0;">
+              <div class="form-group">
+                <label for="fCalSystem">Welchen Kalender nutzt ihr aktuell?</label>
+                <select id="fCalSystem" name="calSystem">
+                  <option value="Google Kalender">Google Kalender</option>
+                  <option value="Microsoft Outlook / Exchange">Microsoft Outlook / Exchange</option>
+                  <option value="Apple iCloud Kalender">Apple iCloud Kalender</option>
+                  <option value="Integriertes Kalender-Dashboard nutzen">Integriertes Kalender-Dashboard nutzen</option>
+                  <option value="Eigene Praxis-/Branchen-Software">Eigene Praxis-/Branchen-Software</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="fCalSlots">Terminarten &amp; Terminlängen</label>
+                <input type="text" id="fCalSlots" name="calSlots" placeholder="z. B. Erstberatung 30 Min., Kontrolle 15 Min." />
+              </div>
+              <div class="form-group full">
+                <label for="fCalHours">Buchbare Tage, Uhrzeiten &amp; Pufferzeiten</label>
+                <input type="text" id="fCalHours" name="calHours" placeholder="z. B. Mo–Fr 08:30–17:00 Uhr, 10 Min. Puffer zwischen Terminen" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Projektdetails -->
+          <div class="dynamic-panel">
+            <div class="panel-title">Projektdetails &amp; Wünsche</div>
+            <div class="form-grid" style="margin-bottom: 0;">
+              <div class="form-group">
+                <label for="fBotStyle">Bevorzugter KI-Berater-Stil</label>
+                <select id="fBotStyle" name="botStyle">
+                  <option value="Kai (Strategisch, ruhig & klar)">Kai (Strategisch, ruhig &amp; klar)</option>
+                  <option value="Luna (Aufmerksam, sanft & verbindlich)">Luna (Aufmerksam, sanft &amp; verbindlich)</option>
+                  <option value="Bob (Direkt, pragmatisch & auf den Punkt)">Bob (Direkt, pragmatisch &amp; auf den Punkt)</option>
+                  <option value="Nova (Frisch, neugierig & zügig)">Nova (Frisch, neugierig &amp; zügig)</option>
+                  <option value="Kevin (Locker, trocken & unkompliziert)">Kevin (Locker, trocken &amp; unkompliziert)</option>
+                  <option value="Marcel (Verbindlich & lösungsorientiert)">Marcel (Verbindlich &amp; lösungsorientiert)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="fTimeline">Gewünschter Start</label>
+                <select id="fTimeline" name="timeline">
+                  <option value="So schnell wie möglich">So schnell wie möglich</option>
+                  <option value="In den nächsten 2–4 Wochen">In den nächsten 2–4 Wochen</option>
+                  <option value="Erst einmal unverbindlich beraten lassen">Erst einmal unverbindlich beraten lassen</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="fNotes" id="fNotesLabel">Wichtige Leistungen, Aufgaben des KI-Beraters oder Besonderheiten</label>
+                <textarea id="fNotes" name="notes" placeholder="Beschreibe kurz deinen Betrieb, gewünschte Seiten/Funktionen oder welche Aufgaben dein KI-Berater übernehmen soll..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="security-note">
+            Sicherheitshinweis: Bitte trage hier niemals Passwörter ein. Du behältst jederzeit die volle Kontrolle über deine Zugänge – wir fragen niemals nach deinen Passwörtern.
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-uv">Anfrage per E-Mail absenden</button>
+            <button type="button" class="btn btn-uv-outline" id="sendWhatsAppBtn">Per WhatsApp senden</button>
+            <button type="button" class="btn btn-uv-outline" id="copySummaryBtn">Zusammenfassung kopieren</button>
+          </div>
+          <div class="copy-feedback" id="copyFeedback">Zusammenfassung in die Zwischenablage kopiert.</div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 KAI Agentur – Kunden · Automatisch · Informieren</span>
+      <nav class="footer-links" aria-label="Fußzeilen-Navigation">
+        <a href="ueber-uns.html" class="footer-tab">Über uns</a>
+        <a href="formulare.html" class="footer-tab">Formulare</a>
+        <a href="daten-sicherheit.html" class="footer-tab">Daten &amp; Sicherheit</a>
+        <a href="impressum.html" class="footer-tab">Impressum</a>
+        <a href="datenschutz.html" class="footer-tab">Datenschutz</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const THEME_STORAGE_KEY = "kaiSelectedTheme";
+      const validThemes = ["kai", "luna", "bob", "nova", "kevin", "marcel"];
+      try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        if (saved && validThemes.includes(saved)) {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+
+      const navMenuBtn = document.getElementById("navMenuBtn");
+      const navDropdown = document.getElementById("navDropdown");
+      if (navMenuBtn && navDropdown) {
+        navMenuBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const isOpen = navDropdown.classList.toggle("open");
+          navMenuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+        document.addEventListener("click", function (e) {
+          if (!navDropdown.contains(e.target) && e.target !== navMenuBtn) {
+            navDropdown.classList.remove("open");
+            navMenuBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      const pkgSelect = document.getElementById("fPackage");
+      const addCalCheckbox = document.getElementById("fAddCalendar");
+      const calAddonBox = document.getElementById("calendarAddonBox");
+      const calPanel = document.getElementById("calendarDetailsPanel");
+      const notesLabel = document.getElementById("fNotesLabel");
+      const form = document.getElementById("kaiProjectForm");
+      const sendWhatsAppBtn = document.getElementById("sendWhatsAppBtn");
+      const copySummaryBtn = document.getElementById("copySummaryBtn");
+      const copyFeedback = document.getElementById("copyFeedback");
+
+      function updateFormState() {
+        const val = pkgSelect ? pkgSelect.value : "";
+        const isOnlyCalendar = val.startsWith("Nur Add-on: Live-Terminkalender");
+
+        if (isOnlyCalendar) {
+          if (addCalCheckbox) addCalCheckbox.checked = true;
+          if (calAddonBox) calAddonBox.style.display = "none";
+        } else if (calAddonBox) {
+          calAddonBox.style.display = "block";
+        }
+
+        if (calPanel) {
+          calPanel.style.display = (addCalCheckbox && addCalCheckbox.checked) ? "block" : "none";
+        }
+
+        if (notesLabel) {
+          if (val.includes("Gastro")) {
+            notesLabel.textContent = "Infos zu Speisekarte, Liefergebiet, Abholung & Zahlungsarten";
+          } else if (val.includes("Solo KI-Bot")) {
+            notesLabel.textContent = "Häufige Kundenfragen, Öffnungszeiten & gewünschte E-Mail-Weiterleitung";
+          } else {
+            notesLabel.textContent = "Wichtige Leistungen, Aufgaben des KI-Beraters oder Besonderheiten";
+          }
+        }
+      }
+
+      function buildSummaryText() {
+        const pkg = document.getElementById("fPackage").value;
+        const name = document.getElementById("fName").value.trim();
+        const company = document.getElementById("fCompany").value.trim();
+        const email = document.getElementById("fEmail").value.trim();
+        const phone = document.getElementById("fPhone").value.trim();
+        const website = document.getElementById("fWebsite").value.trim();
+        const hasCal = document.getElementById("fAddCalendar").checked;
+        const botStyle = document.getElementById("fBotStyle").value;
+        const timeline = document.getElementById("fTimeline").value;
+        const notes = document.getElementById("fNotes").value.trim();
+
+        const lines = [
+          "Neue Projektanfrage über KAI Agentur:",
+          "- Gewähltes Paket: " + pkg,
+          "- Add-on Live-Terminkalender (490 € einmalig | 39 € / Monat): " + (hasCal ? "Ja" : "Nein")
+        ];
+
+        if (hasCal) {
+          lines.push("  • Kalender-System: " + document.getElementById("fCalSystem").value);
+          const slots = document.getElementById("fCalSlots").value.trim();
+          const hours = document.getElementById("fCalHours").value.trim();
+          if (slots) lines.push("  • Terminarten & Längen: " + slots);
+          if (hours) lines.push("  • Zeiten & Puffer: " + hours);
+        }
+
+        lines.push(
+          "- Name: " + (name || "-"),
+          "- Unternehmen: " + (company || "-"),
+          "- E-Mail: " + (email || "-"),
+          "- Telefon: " + (phone || "-"),
+          "- Bestehende Website: " + (website || "-"),
+          "- Berater-Stil: " + botStyle,
+          "- Gewünschter Start: " + timeline,
+          "- Details / Wünsche: " + (notes || "-")
+        );
+
+        return lines.join("\n");
+      }
+
+      if (pkgSelect) pkgSelect.addEventListener("change", updateFormState);
+      if (addCalCheckbox) addCalCheckbox.addEventListener("change", updateFormState);
+
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const summary = buildSummaryText();
+          const subject = encodeURIComponent("Projektanfrage: " + document.getElementById("fPackage").value);
+          const body = encodeURIComponent(summary);
+          window.location.href = "mailto:kai.agentur@gmail.com?subject=" + subject + "&body=" + body;
+        });
+      }
+
+      if (sendWhatsAppBtn) {
+        sendWhatsAppBtn.addEventListener("click", function () {
+          const summary = buildSummaryText();
+          window.open("https://wa.me/491784919319?text=" + encodeURIComponent(summary), "_blank", "noopener,noreferrer");
+        });
+      }
+
+      if (copySummaryBtn && navigator.clipboard) {
+        copySummaryBtn.addEventListener("click", function () {
+          navigator.clipboard.writeText(buildSummaryText()).then(function () {
+            if (copyFeedback) {
+              copyFeedback.style.display = "block";
+              setTimeout(function () {
+                copyFeedback.style.display = "none";
+              }, 3000);
+            }
+          });
+        });
+      }
+
+      updateFormState();
+    })();
+  </script>
+</body>
+</html>
