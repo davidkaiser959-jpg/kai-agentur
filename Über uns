@@ -1,1 +1,69 @@
-daf
+<!-- Über uns -->
+    <section id="ueber-uns">
+      <style>
+        #ueber-uns .about-card {
+          max-width: 920px;
+          margin: 0 auto;
+          background: var(--box-grad);
+          border: 1px solid var(--card-border);
+          border-radius: var(--radius);
+          padding: 32px 26px;
+          box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), var(--glow);
+        }
+        #ueber-uns .about-lead {
+          font-size: clamp(1.04rem, 1.85vw, 1.18rem);
+          color: var(--text);
+          margin-bottom: 14px;
+          line-height: 1.65;
+        }
+        #ueber-uns .about-list {
+          list-style: none;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          margin: 22px 0;
+          color: var(--text);
+          font-size: 0.98rem;
+        }
+        #ueber-uns .about-list li {
+          display: flex;
+          align-items: flex-start;
+          gap: 10px;
+        }
+        #ueber-uns .about-outro {
+          color: var(--muted);
+          font-size: 0.98rem;
+          line-height: 1.65;
+          padding-top: 14px;
+          border-top: 1px solid var(--card-border);
+        }
+      </style>
+
+      <div class="container">
+        <div class="section-head">
+          <h2>Über uns</h2>
+          <p>Design mit Charakter. Technik, die für dich arbeitet.</p>
+        </div>
+
+        <div class="about-card">
+          <p class="about-lead">
+            Wir sind eine digitale Agentur für modernes Webdesign, starkes Branding und intelligente KI-Berater. Unser Anspruch ist klar: Websites sollen nicht wie austauschbare Baukästen aussehen – und potenzielle Kunden sollen sofort Antworten und Orientierung bekommen, statt abzuspringen.
+          </p>
+          <p class="about-lead">
+            Deshalb verbinden wir markantes, individuelles Design mit KI-Assistenten, die rund um die Uhr für deine Besucher da sind: Sie beantworten Fragen sofort, qualifizieren Anfragen vor, buchen auf Wunsch feste Termine und leiten alles sauber per E-Mail an dich und deinen Kunden weiter.
+          </p>
+
+          <ul class="about-list">
+            <li><span>•</span><span><strong>Eigenständiges Design statt Standard-Templates:</strong> Jede Seite wird passend zu deiner Marke und Zielgruppe gestaltet.</span></li>
+            <li><span>•</span><span><strong>Live dabei statt Blindflug:</strong> Während der gesamten Entwicklung begleiten wir dich aktiv im Prozess – du kannst den aktuellen Stand jederzeit live über eine eigene Muster-Domain einsehen, testen und direkt Feedback geben.</span></li>
+            <li><span>•</span><span><strong>Spürbare Entlastung im Alltag:</strong> Dein KI-Berater übernimmt Routinefragen und Terminkoordination 24/7 – ohne Wartezeit für deine Besucher.</span></li>
+            <li><span>•</span><span><strong>Klare Prozesse &amp; feste Ansprechpartner:</strong> Transparente Pakete, realistische Umsetzungszeiten und persönliche Betreuung von der ersten Idee bis zum laufenden Betrieb.</span></li>
+            <li><span>•</span><span><strong>Sicherheit ohne Umwege:</strong> Du behältst jederzeit die volle Kontrolle über deine Zugänge – wir fragen niemals nach deinen Passwörtern.</span></li>
+          </ul>
+
+          <p class="about-outro">
+            Ob kompakter One-Pager, verkaufsstarke Unternehmensseite, eigene Gastro-Bestell-App oder ein KI-Berater für deine bestehende Website: Wir bauen digitale Lösungen, die professionell auftreten und messbar Ergebnisse liefern.
+          </p>
+        </div>
+      </div>
+    </section>
