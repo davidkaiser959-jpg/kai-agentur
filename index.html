@@ -35,7 +35,7 @@
           "@type": "Country",
           "name": "Deutschland"
         },
-        "priceRange": "480€ - 1890€"
+        "priceRange": "490€ - 2490€"
       },
       {
         "@type": "FAQPage",
@@ -45,7 +45,7 @@
             "name": "Kann ich den KI-Berater auf meiner bestehenden Website nutzen?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Ja. Wir richten den KI-Berater individuell auf Ihren Betrieb ein und binden ihn auf Ihrer bestehenden Website ein (480 € einmalig, danach 50 € pro Monat; im ersten Monat entfällt die monatliche Gebühr)."
+              "text": "Ja. Wir richten den KI-Berater individuell auf Ihren Betrieb ein und binden ihn auf Ihrer bestehenden Website ein (490 € einmalig + 59 € pro Monat; im 1. Monat gratis)."
             }
           },
           {
@@ -53,7 +53,7 @@
             "name": "Was ist in den Website-Komplettpaketen enthalten?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Unsere Pakete kombinieren eine moderne Website, den integrierten KI-Berater sowie Grundlagen für Google-Sichtbarkeit und Kontaktwege wie E-Mail und WhatsApp."
+              "text": "In allen drei Komplettpaketen (Starter, Business, Premium) steckt exakt derselbe volle 24/7 KI-Berater – kombiniert mit moderner Website, Kontaktwegen wie E-Mail und WhatsApp, technischer Einbindung bereitgestellter Rechtstexte sowie je nach Paket Design-Leistungen wie Visitenkarten und E-Mail-Signaturen."
             }
           },
           {
@@ -869,6 +869,14 @@
       gap: 20px;
     }
 
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--card-border);
@@ -976,8 +984,8 @@
 
     .packages-head {
       text-align: center;
-      max-width: 760px;
-      margin: 0 auto 26px;
+      max-width: 780px;
+      margin: 44px auto 26px;
     }
 
     .packages-head h3 {
@@ -1098,6 +1106,86 @@
 
     .pkg-cta {
       width: 100%;
+    }
+
+    /* Einzelleistungen & Add-ons */
+    .addons-box {
+      max-width: 1120px;
+      margin: 36px auto 0;
+      background: var(--playground-grad);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+    }
+
+    .addons-head {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 22px;
+    }
+
+    .addons-head h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.32rem, 2.8vw, 1.75rem);
+      font-weight: 850;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .addons-head p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .addon-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: min(16px, var(--radius));
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .addon-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .addon-title {
+      font-size: 1.08rem;
+      font-weight: 850;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .addon-price {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--accent-bright);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .addon-desc {
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+
+    .addon-btn {
+      width: 100%;
+      padding: 11px 16px;
+      font-size: 0.93rem;
     }
 
     /* CTA */
@@ -1366,7 +1454,9 @@
 
     @media (max-width: 920px) {
       .grid-3,
+      .grid-2,
       .packages-grid,
+      .addons-grid,
       .offer-box,
       .uv-cta-stack {
         grid-template-columns: 1fr;
@@ -1574,13 +1664,13 @@
           </div>
           <div class="card">
             <span class="card-icon">📅</span>
-            <h3>Anfragen &amp; Termine sichern 📝</h3>
-            <p>Statt Besucher an leere Kontaktformulare zu verlieren, werden gezielt Name, Anliegen und Rückrufwunsch abgefragt. 📞</p>
+            <h3>Termin- &amp; Rückrufanfragen 📝</h3>
+            <p>Statt Besucher an leere Kontaktformulare zu verlieren, werden gezielt Name, Anliegen sowie Termin- oder Rückrufwunsch abgefragt. 📞</p>
           </div>
           <div class="card">
             <span class="card-icon">📩</span>
-            <h3>Direkt per E-Mail an dich 🚀</h3>
-            <p>Jede erfasste Anfrage landet übersichtlich zusammengefasst in deinem Postfach, damit du sofort nachfassen kannst. ✅</p>
+            <h3>Automatische E-Mail an dich &amp; Kunden 🚀</h3>
+            <p>Jede Anfrage geht automatisiert per E-Mail an dich und den Kunden – sauber zusammengefasst, damit du direkt nachfassen kannst. ✅</p>
           </div>
         </div>
       </div>
@@ -1591,7 +1681,7 @@
       <div class="container">
         <div class="section-head">
           <h2>In 3 Schritten startklar ✨</h2>
-          <p>Du musst dich um keine Technik kümmern 🛠️ – wir übernehmen Einrichtung, Training und Einbindung.</p>
+          <p>Du musst dich um keine Technik kümmern 🛠️ – wir übernehmen Einrichtung, Konfiguration und Einbindung.</p>
         </div>
 
         <div class="grid-3">
@@ -1602,8 +1692,8 @@
           </div>
           <div class="card">
             <span class="card-icon">2️⃣</span>
-            <h3>Individueller Aufbau 🎨</h3>
-            <p>Wir richten deinen Berater exakt auf deinen Betrieb, deine Leistungen und deinen Tonfall ein. 🎯</p>
+            <h3>Individuelle Konfiguration 🎨</h3>
+            <p>Wir konfigurieren deinen KI-Berater exakt auf deinen Betrieb, deine Leistungen und deinen Tonfall. 🎯</p>
           </div>
           <div class="card">
             <span class="card-icon">3️⃣</span>
@@ -1619,109 +1709,166 @@
       <div class="container">
         <div class="section-head">
           <h2>Websites &amp; KI-Berater – Pakete &amp; Preise 💶</h2>
-          <p>Du hast schon eine Website? Dann ergänzen wir einfach deinen KI-Berater. Du brauchst eine neue Website? Wähle eines unserer 3 Komplettpakete inklusive Google-Sichtbarkeit. 🚀</p>
+          <p>Einstieg mit dem 24/7 KI-Berater für deine bestehende Website oder eines unserer 3 Komplettpakete – in allen 3 Paketen steckt exakt derselbe volle 24/7 KI-Berater. 🚀</p>
         </div>
 
+        <!-- Einstieg (Ganz oben): Nur 24/7 KI-Berater (Solo) -->
         <div class="offer-box">
           <div>
-            <h2>Nur KI-Berater für deine bestehende Website</h2>
+            <span class="pkg-badge">Einstieg · Nur 24/7 KI-Berater (Solo)</span>
+            <h2>24/7 KI-Berater für deine bestehende Website</h2>
             <ul class="offer-list">
-              <li><span>🧠</span><span>Individuell auf deinen Betrieb trainierter KI-Berater</span></li>
-              <li><span>🏷️</span><span>Eigener Name &amp; Persönlichkeit für deinen Assistenten</span></li>
-              <li><span>📩</span><span>Direkte Lead-Weiterleitung per E-Mail an dich</span></li>
-              <li><span>🌐</span><span>Saubere Einbindung auf deiner bestehenden Website</span></li>
-              <li><span>🤝</span><span>Laufende Betreuung &amp; Anpassungen</span></li>
+              <li><span>🧠</span><span>Voller KI-Umfang – individuell auf den Betrieb konfiguriert</span></li>
+              <li><span>💬</span><span>24/7 Kundensupport sowie Termin- &amp; Rückrufanfragen</span></li>
+              <li><span>📩</span><span>Automatische E-Mail an dich &amp; den Kunden</span></li>
+              <li><span>🌐</span><span>Einbindung auf der bestehenden Website</span></li>
             </ul>
           </div>
           <div class="price-panel">
-            <div class="price-main">480 €</div>
-            <div class="price-caption">einmalige Einrichtung 🛠️</div>
-            <div class="price-sub">+ 50 € / Monat</div>
+            <div class="price-main">490 €</div>
+            <div class="price-caption">einmalig 🛠️</div>
+            <div class="price-sub">+ 59 € / Monat</div>
             <div class="price-caption">Betrieb, Hosting &amp; Support ☁️</div>
-            <div class="price-bonus">🎁 Im ersten Monat entfällt die monatliche Gebühr!</div>
-            <button type="button" class="btn btn-uv offer-cta" data-package="KI-Berater anfragen">KI-Berater anfragen 💬</button>
+            <div class="price-bonus">🎁 1. Monat gratis</div>
+            <button type="button" class="btn btn-uv offer-cta" data-package="24/7 KI-Berater (Solo) anfragen">KI-Berater (Solo) anfragen 💬</button>
           </div>
         </div>
 
+        <!-- Die 3 Komplettpakete -->
         <div class="packages-head">
-          <h3>Komplettpakete: Neue Website + KI-Berater + Google-Sichtbarkeit 🌐</h3>
-          <p>Alle Komplettpakete beinhalten deine neue Website, deinen digitalen Berater und saubere Grundlagen für Google &amp; Co.</p>
+          <h3>Die 3 Komplettpakete – mit vollem 24/7 KI-Berater 🌐</h3>
+          <p>In allen 3 Paketen steckt exakt derselbe volle 24/7 KI-Berater. Wähle den Umfang, der zu deinem Unternehmen passt.</p>
         </div>
 
         <div class="packages-grid">
+          <!-- Paket 1: Starter -->
           <div class="pkg-card">
             <div>
               <span class="pkg-badge">Paket 1 · Starter 🌱</span>
-              <h4 class="pkg-title">Starter-Website</h4>
-              <p class="pkg-desc">Ideal für kleine Betriebe und Solo-Selbstständige für einen schnellen, professionellen Auftritt.</p>
+              <h4 class="pkg-title">Starter</h4>
+              <p class="pkg-desc">Schneller, moderner Web-Auftritt inklusive vollem 24/7 KI-Berater und direkter Kontaktwege.</p>
 
               <div class="pkg-price-box">
-                <div class="pkg-price">790 €</div>
-                <div class="price-caption">einmalige Einrichtung 🛠️</div>
-                <div class="pkg-monthly">+ 75 € / Monat</div>
-                <div class="price-caption">Website- &amp; Bot-Betrieb, Hosting &amp; Basis-Support ☁️</div>
-                <div class="pkg-bonus">🎁 1 Monat gratis (monatliche Gebühr entfällt!)</div>
+                <div class="pkg-price">990 €</div>
+                <div class="price-caption">einmalig 🛠️</div>
+                <div class="pkg-monthly">+ 79 € / Monat</div>
+                <div class="price-caption">Website- &amp; KI-Betrieb, Hosting &amp; Support ☁️</div>
+                <div class="pkg-bonus">🎁 1 Monat gratis</div>
               </div>
 
               <ul class="pkg-list">
                 <li><span>💻</span><span>Moderne Website (1–3 Seiten, Handy &amp; Desktop)</span></li>
-                <li><span>🤖</span><span>Dein digitaler Berater fix &amp; fertig integriert</span></li>
-                <li><span>🔍</span><span>Technisches Basis-SEO &amp; Google-Anmeldung</span></li>
+                <li><span>🤖</span><span>Voller 24/7 KI-Berater</span></li>
                 <li><span>📲</span><span>Direkte Kontakt-, E-Mail- &amp; WhatsApp-Buttons</span></li>
-                <li><span>📄</span><span>Impressum &amp; Datenschutzerklärung eingebunden</span></li>
+                <li><span>📄</span><span>Technische Einbindung bereitgestellter Rechtstexte (Impressum &amp; Datenschutz)</span></li>
               </ul>
             </div>
-            <button type="button" class="btn btn-uv-outline pkg-cta" data-package="Paket 1 anfragen">Paket 1 anfragen 💬</button>
+            <button type="button" class="btn btn-uv-outline pkg-cta" data-package="Paket 1 · Starter anfragen">Paket 1 anfragen 💬</button>
           </div>
 
+          <!-- Paket 2: Business -->
           <div class="pkg-card featured">
             <div>
-              <span class="pkg-badge">Paket 2 · Bestseller ⭐</span>
-              <h4 class="pkg-title">Business-Website</h4>
-              <p class="pkg-desc">Für Betriebe, die lokal bei Google gefunden werden und aktiv Kundenanfragen gewinnen wollen.</p>
+              <span class="pkg-badge">Paket 2 · Business ⭐ (Bestseller)</span>
+              <h4 class="pkg-title">Business</h4>
+              <p class="pkg-desc">Mehr Seitenumfang, voller 24/7 KI-Berater sowie Visitenkarten- und E-Mail-Design im einheitlichen Stil.</p>
 
               <div class="pkg-price-box">
-                <div class="pkg-price">1.290 €</div>
-                <div class="price-caption">einmalige Einrichtung 🛠️</div>
-                <div class="pkg-monthly">+ 100 € / Monat</div>
-                <div class="price-caption">Hosting, Pflege, Google-Profil &amp; Bot-Betreuung ☁️</div>
-                <div class="pkg-bonus">🎁 2 Monate gratis (monatliche Gebühr entfällt!)</div>
+                <div class="pkg-price">1.690 €</div>
+                <div class="price-caption">einmalig 🛠️</div>
+                <div class="pkg-monthly">+ 119 € / Monat</div>
+                <div class="price-caption">Website- &amp; KI-Betrieb, Hosting &amp; Support ☁️</div>
+                <div class="pkg-bonus">🎁 2 Monate gratis</div>
               </div>
 
               <ul class="pkg-list">
                 <li><span>🌐</span><span>Umfangreiche Website (bis zu 6 Seiten)</span></li>
-                <li><span>🧠</span><span>Individuell auf deine Leistungen trainiert</span></li>
-                <li><span>📍</span><span>Lokale Google-Optimierung (Leistung + Ort)</span></li>
-                <li><span>🗺️</span><span>Google Unternehmensprofil (Maps) einrichten &amp; verknüpfen</span></li>
-                <li><span>📩</span><span>Lead- &amp; Terminweiterleitung direkt an dein Postfach</span></li>
+                <li><span>🤖</span><span>Voller 24/7 KI-Berater</span></li>
+                <li><span>🃏</span><span>Visitenkarten-Design (druckfertiges PDF, inkl. QR-Code direkt zum KI-Chat)</span></li>
+                <li><span>✉️</span><span>E-Mail-Design &amp; Signatur (im Stil der Website)</span></li>
+                <li><span>📄</span><span>Technische Einbindung bereitgestellter Rechtstexte</span></li>
               </ul>
             </div>
-            <button type="button" class="btn btn-uv pkg-cta" data-package="Paket 2 anfragen">Paket 2 anfragen 🚀</button>
+            <button type="button" class="btn btn-uv pkg-cta" data-package="Paket 2 · Business anfragen">Paket 2 anfragen 🚀</button>
           </div>
 
+          <!-- Paket 3: Premium -->
           <div class="pkg-card">
             <div>
               <span class="pkg-badge">Paket 3 · Premium 👑</span>
-              <h4 class="pkg-title">Premium-Website</h4>
-              <p class="pkg-desc">Maximale Sichtbarkeit, individuelles Design und maßgeschneiderte Anfrage- &amp; Terminführung.</p>
+              <h4 class="pkg-title">Premium</h4>
+              <p class="pkg-desc">Individuelles Webdesign, Priority-Betreuung und das komplette Design-Set für dein Team.</p>
 
               <div class="pkg-price-box">
-                <div class="pkg-price">1.890 €</div>
-                <div class="price-caption">einmalige Einrichtung 🛠️</div>
-                <div class="pkg-monthly">+ 150 € / Monat</div>
-                <div class="price-caption">Rundum-Betreuung, KI-Feintuning &amp; Priority-Support ☁️</div>
-                <div class="pkg-bonus">🎁 3 Monate gratis (monatliche Gebühr entfällt!)</div>
+                <div class="pkg-price">2.490 €</div>
+                <div class="price-caption">einmalig 🛠️</div>
+                <div class="pkg-monthly">+ 159 € / Monat</div>
+                <div class="price-caption">Website- &amp; KI-Betrieb, Hosting &amp; Priority-Betreuung ☁️</div>
+                <div class="pkg-bonus">🎁 3 Monate gratis</div>
               </div>
 
               <ul class="pkg-list">
-                <li><span>🎨</span><span>Individuelles Design &amp; mehrere Leistungsbereiche</span></li>
-                <li><span>⚡</span><span>Maßgeschneiderte Termin- &amp; Anfrageführung</span></li>
-                <li><span>🚀</span><span>Erweiterte Google-Sichtbarkeit &amp; lokale Strukturdaten</span></li>
-                <li><span>🗺️</span><span>Google Unternehmensprofil komplett optimiert</span></li>
-                <li><span>🤝</span><span>Priority-Support &amp; laufende Feinabstimmung</span></li>
+                <li><span>🎨</span><span>Individuelles Webdesign &amp; mehrere Leistungsbereiche</span></li>
+                <li><span>⚡</span><span>Voller 24/7 KI-Berater + Priority-Betreuung</span></li>
+                <li><span>🧩</span><span>Komplettes Design-Set: Visitenkarten-Design (inkl. QR-Code) + individuelles E-Mail-Template &amp; Team-Signaturen</span></li>
+                <li><span>📄</span><span>Technische Einbindung bereitgestellter Rechtstexte</span></li>
               </ul>
             </div>
-            <button type="button" class="btn btn-uv-outline pkg-cta" data-package="Paket 3 anfragen">Paket 3 anfragen 💬</button>
+            <button type="button" class="btn btn-uv-outline pkg-cta" data-package="Paket 3 · Premium anfragen">Paket 3 anfragen 💬</button>
+          </div>
+        </div>
+
+        <!-- Einzelleistungen & Add-ons -->
+        <div class="addons-box" id="addons">
+          <div class="addons-head">
+            <h3>Einzelleistungen &amp; Add-ons 🧩</h3>
+            <p>Flexibel zubuchbar – passend zu deinem Einstieg oder Komplettpaket.</p>
+          </div>
+
+          <div class="addons-grid">
+            <div class="addon-card">
+              <div>
+                <div class="addon-top">
+                  <div class="addon-title">🃏 Visitenkarten-Design</div>
+                  <div class="addon-price">99 € einmalig</div>
+                </div>
+                <p class="addon-desc">Vorder- &amp; Rückseite, druckfertig, inkl. QR-Code direkt zum KI-Chat.</p>
+              </div>
+              <button type="button" class="btn btn-uv-outline addon-btn" data-package="Add-on Visitenkarten-Design (99 €) anfragen">Visitenkarten anfragen</button>
+            </div>
+
+            <div class="addon-card">
+              <div>
+                <div class="addon-top">
+                  <div class="addon-title">🗺️ Google-Anmeldung &amp; Maps-Setup</div>
+                  <div class="addon-price">149 € einmalig</div>
+                </div>
+                <p class="addon-desc">Indexierung &amp; Google Unternehmensprofil – bewusst optional.</p>
+              </div>
+              <button type="button" class="btn btn-uv-outline addon-btn" data-package="Add-on Google-Anmeldung & Maps-Setup (149 €) anfragen">Google &amp; Maps anfragen</button>
+            </div>
+
+            <div class="addon-card">
+              <div>
+                <div class="addon-top">
+                  <div class="addon-title">✉️ E-Mail-Design &amp; Signatur</div>
+                  <div class="addon-price">199 € einmalig</div>
+                </div>
+                <p class="addon-desc">HTML-Signatur &amp; E-Mail-Layout für Desktop &amp; Smartphone.</p>
+              </div>
+              <button type="button" class="btn btn-uv-outline addon-btn" data-package="Add-on E-Mail-Design & Signatur (199 €) anfragen">E-Mail-Design anfragen</button>
+            </div>
+
+            <div class="addon-card">
+              <div>
+                <div class="addon-top">
+                  <div class="addon-title">💻 Solo-Website (ohne KI)</div>
+                  <div class="addon-price">690 € einmalig + 39 € / Monat</div>
+                </div>
+                <p class="addon-desc">1–3 Seiten, mobiloptimiert, Kontakt-Buttons (ohne KI-Berater).</p>
+              </div>
+              <button type="button" class="btn btn-uv-outline addon-btn" data-package="Solo-Website ohne KI (690 € + 39 €/Monat) anfragen">Solo-Website anfragen</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1739,17 +1886,17 @@
           <div class="card">
             <span class="card-icon">🤖</span>
             <h3>Passt der KI-Berater auf meine bestehende Seite?</h3>
-            <p>Ja. Wir trainieren ihn auf deine Leistungen und binden ihn auf deiner aktuellen Website ein – ohne komplette Neuprogrammierung.</p>
+            <p>Ja. Wir konfigurieren ihn individuell auf deinen Betrieb und binden ihn auf deiner aktuellen Website ein (490 € einmalig + 59 € / Monat, 1. Monat gratis).</p>
           </div>
           <div class="card">
-            <span class="card-icon">🔍</span>
-            <h3>Wie hilft die Lösung bei Google?</h3>
-            <p>Saubere Seitenstruktur, klare Leistungsseiten, Basis-SEO und – ab Business – die Einbindung deines Google Unternehmensprofils legen das Fundament.</p>
+            <span class="card-icon">📄</span>
+            <h3>Wie läuft das mit Impressum &amp; Datenschutz?</h3>
+            <p>Wir übernehmen die technische Einbindung bereitgestellter Rechtstexte auf deiner Website. Eine eigene Rechtsberatung oder das Verfassen von Rechtstexten gehört nicht zum Leistungsumfang.</p>
           </div>
           <div class="card">
             <span class="card-icon">⏱️</span>
             <h3>Wie läuft der Start ab?</h3>
-            <p>Kurzes Gespräch, Aufbau nach deinem Stil und Live-Schaltung nach Freigabe. Du kannst alles vorab unverbindlich testen.</p>
+            <p>Kurzes Gespräch, Konfiguration nach deinem Stil und Live-Schaltung nach Freigabe. Du kannst alles vorab unverbindlich testen.</p>
           </div>
         </div>
       </div>
@@ -1791,6 +1938,7 @@
         <a href="#vorteile" class="footer-tab">Vorteile ⚡</a>
         <a href="#ablauf" class="footer-tab">Ablauf 🛠️</a>
         <a href="#paket" class="footer-tab">Preise 💶</a>
+        <a href="#addons" class="footer-tab">Add-ons 🧩</a>
         <a href="#faq" class="footer-tab">FAQ ❓</a>
         <a href="#kontakt" class="footer-tab">Kontakt 📞</a>
         <a href="impressum.html" class="footer-tab">Impressum 📄</a>
@@ -1845,6 +1993,8 @@
 
   <script>
     (function () {
+      const THEME_STORAGE_KEY = "kaiSelectedTheme";
+
       function makePlaceholderSvg(emoji, color1, color2) {
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
           <defs>
@@ -1860,6 +2010,17 @@
         return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
       }
 
+      const PRICING_CONTEXT = [
+        "AKTUELLE PREISE & PAKETE DER KAI AGENTUR:",
+        "- Einstieg (Nur 24/7 KI-Berater Solo): 490 € einmalig + 59 € / Monat (1. Monat gratis). Inhalt: Voller KI-Umfang (individuell auf den Betrieb konfiguriert, 24/7 Kundensupport, Termin- & Rückrufanfragen, automatische E-Mail an dich & den Kunden) + Einbindung auf der bestehenden Website.",
+        "- In allen 3 Komplettpaketen steckt exakt derselbe volle 24/7 KI-Berater!",
+        "- Paket 1 · Starter 🌱: 990 € einmalig + 79 € / Monat (1 Monat gratis). Moderne Website (1–3 Seiten, Handy & Desktop), voller 24/7 KI-Berater, direkte Kontakt-, E-Mail- & WhatsApp-Buttons, technische Einbindung bereitgestellter Rechtstexte (Impressum & Datenschutz).",
+        "- Paket 2 · Business ⭐ (Bestseller): 1.690 € einmalig + 119 € / Monat (2 Monate gratis). Umfangreiche Website (bis zu 6 Seiten), voller 24/7 KI-Berater, Visitenkarten-Design (druckfertiges PDF, inkl. QR-Code direkt zum KI-Chat), E-Mail-Design & Signatur (im Stil der Website), technische Einbindung bereitgestellter Rechtstexte.",
+        "- Paket 3 · Premium 👑: 2.490 € einmalig + 159 € / Monat (3 Monate gratis). Individuelles Webdesign & mehrere Leistungsbereiche, voller 24/7 KI-Berater + Priority-Betreuung, komplettes Design-Set (Visitenkarten-Design inkl. QR-Code + individuelles E-Mail-Template & Team-Signaturen), technische Einbindung bereitgestellter Rechtstexte.",
+        "- Einzelleistungen & Add-ons (flexibel zubuchbar): Visitenkarten-Design 99 € einmalig (Vorder- & Rückseite, druckfertig, inkl. QR-Code); Google-Anmeldung & Maps-Setup 149 € einmalig (Indexierung & Google Unternehmensprofil – bewusst optional); E-Mail-Design & Signatur 199 € einmalig (HTML-Signatur & E-Mail-Layout für Desktop & Smartphone); Solo-Website (ohne KI) 690 € einmalig + 39 € / Monat (1–3 Seiten, mobiloptimiert, Kontakt-Buttons).",
+        "- WICHTIG: Bei Rechtstexten (Impressum & Datenschutz) immer nur 'Technische Einbindung bereitgestellter Rechtstexte' nennen – kein eigenes Verfassen von Rechtstexten oder Rechtsberatung."
+      ].join("\n");
+
       const CHARACTERS = {
         kai: {
           name: "Kai",
@@ -1870,7 +2031,7 @@
           avatarCandidates: ["./kai.png", "./kai.jpg", "./kai.jpg.png"],
           avatarFallback: makePlaceholderSvg("🤖", "#9333ea", "#38bdf8"),
           quote: "Ruhig, souverän und glasklar. Beantwortet Fragen rund um die Uhr, erklärt alles verständlich und führt Besucher ohne Druck direkt zur Anfrage.",
-          greeting: "Hey! 👋 Ich bin Kai – dein ruhiger, souveräner KI-Berater. Ich erkläre dir gern unsere Pakete oder nehme direkt dein Anliegen für ein Erstgespräch auf. Was möchtest du wissen? 🤖✨",
+          greeting: "Hey! 👋 Ich bin Kai – dein ruhiger, souveräner KI-Berater. Ich erkläre dir gern unsere Pakete (ab 490 € für den KI-Berater Solo oder ab 990 € im Starter-Paket) oder nehme direkt dein Anliegen für ein Erstgespräch auf. Was möchtest du wissen? 🤖✨",
           styleInstruction: "Du bist Kai, der ruhige, klare und souveräne KI-Berater der KAI Agentur. Schreibe freundlich, strukturiert und professionell ohne übertriebene Hektik."
         },
         luna: {
@@ -1882,7 +2043,7 @@
           avatarCandidates: ["./luna.png", "./luna.jpg", "./luna.jpg.png"],
           avatarFallback: makePlaceholderSvg("🌸", "#db2777", "#f472b6"),
           quote: "Warmherzig, aufmerksam und top organisiert. Nimmt Anliegen charmant entgegen, sortiert alles sauber vor und sorgt dafür, dass kein Kunde untergeht.",
-          greeting: "Hallo und herzlich willkommen! 🌸 Ich bin Luna, deine Sekretärin bei der KAI Agentur. Ich sortiere dein Anliegen ganz entspannt für dich vor – wie kann ich dir heute weiterhelfen? 📋✨",
+          greeting: "Hallo und herzlich willkommen! 🌸 Ich bin Luna, deine Sekretärin bei der KAI Agentur. Ich sortiere dein Anliegen ganz entspannt für dich vor – egal ob KI-Berater Solo (490 €), Komplettpaket oder Add-ons. Wie kann ich dir heute weiterhelfen? 📋✨",
           styleInstruction: "Du bist Luna, die herzliche, aufmerksame und perfekt organisierte Sekretärin der KAI Agentur. Schreibe warmherzig, zuvorkommend und strukturiert."
         },
         bob: {
@@ -1894,7 +2055,7 @@
           avatarCandidates: ["./bob.jpg", "./bob.png", "./bob.jpg.png"],
           avatarFallback: makePlaceholderSvg("🛠️", "#7e22ce", "#f59e0b"),
           quote: "Ehrliche Haut, packt direkt an und redet nicht lange um den heißen Brei. Klärt Fakten auf der Baustelle wie am Telefon – kurz, knackig, verlässlich.",
-          greeting: "Moin! 🛠️ Ich bin Bob, unser Mann fürs Grobe und Klare. Kein langes Drumherumgerede: Was liegt bei dir an, neue Seite oder KI-Berater auf die bestehende Kiste? 💪",
+          greeting: "Moin! 🛠️ Ich bin Bob, unser Mann fürs Grobe und Klare. Kein langes Drumherumgerede: Was liegt bei dir an – KI-Berater auf die bestehende Kiste (490 €), Komplettpaket oder Add-on wie Google & Maps? 💪",
           styleInstruction: "Du bist Bob, der bodenständige, direkte und zupackende Handwerker der KAI Agentur. Schreibe kurz, ehrlich, locker und ohne Fachchinesisch."
         },
         nova: {
@@ -1988,7 +2149,8 @@
           "STRIKTE ROLLENVORGABE: Du bist ab sofort ausschließlich " + c.name + " (" + c.roleTitle + ") bei der KAI Agentur. " +
           "Dein Name ist " + c.name + " – NICHT Kai (außer wenn c.name selbst Kai ist). " +
           "Wenn der Nutzer dich begrüßt (z. B. 'Hi " + c.name + "') oder nach deinem Namen fragt, antworte IMMER exakt in der Rolle und mit dem Namen " + c.name + " (" + c.roleTitle + "). " +
-          "Stil & Persönlichkeit: " + c.styleInstruction
+          "Stil & Persönlichkeit: " + c.styleInstruction + "\n\n" +
+          PRICING_CONTEXT
         );
       }
 
@@ -2006,10 +2168,10 @@
         quickWrap.id = "quickPrompts";
 
         const prompts = [
-          { label: "🌐 Was kosten eure Website-Pakete?", text: "Was kosten eure Website-Pakete?" },
-          { label: "🤖 Ich habe schon eine Website – was kostet der KI-Berater?", text: "Ich habe schon eine Website – was kostet der KI-Berater?" },
-          { label: "📅 Ich möchte ein kostenloses Erstgespräch.", text: "Ich möchte ein kostenloses Erstgespräch." },
-          { label: "😂 Hau mal einen Witz raus!", text: "Hau mal einen Witz raus!" }
+          { label: "🌐 Was kosten eure 3 Komplettpakete (Starter, Business, Premium)?", text: "Was kosten eure 3 Komplettpakete (Starter, Business, Premium)?" },
+          { label: "🤖 Was kostet der 24/7 KI-Berater (Solo) für meine bestehende Website?", text: "Was kostet der 24/7 KI-Berater (Solo) für meine bestehende Website?" },
+          { label: "🧩 Welche Einzelleistungen & Add-ons gibt es?", text: "Welche Einzelleistungen & Add-ons gibt es?" },
+          { label: "📅 Ich möchte ein kostenloses Erstgespräch.", text: "Ich möchte ein kostenloses Erstgespräch." }
         ];
 
         prompts.forEach(function (item) {
@@ -2030,7 +2192,11 @@
         const c = CHARACTERS[charKey] || CHARACTERS.kai;
         activeKey = charKey in CHARACTERS ? charKey : "kai";
 
-        document.documentElement.setAttribute("data-theme", c.theme || activeKey);
+        const themeValue = c.theme || activeKey;
+        document.documentElement.setAttribute("data-theme", themeValue);
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, themeValue);
+        } catch (e) {}
 
         document.querySelectorAll("[data-char]").forEach(function (btn) {
           btn.classList.toggle("active", btn.getAttribute("data-char") === activeKey);
@@ -2200,7 +2366,7 @@
           contents.push({
             role: "user",
             parts: [{
-              text: "[System-Rollenanweisung: Ab sofort bist du " + c.name + " (" + c.roleTitle + "). Antworte immer exakt in der Rolle und mit dem Namen " + c.name + " – niemals als Kai, außer du bist Kai. " + c.styleInstruction + "]"
+              text: "[System-Rollenanweisung: Ab sofort bist du " + c.name + " (" + c.roleTitle + "). Antworte immer exakt in der Rolle und mit dem Namen " + c.name + " – niemals als Kai, außer du bist Kai. " + c.styleInstruction + "\n" + PRICING_CONTEXT + "]"
             }]
           });
           contents.push({
@@ -2297,7 +2463,15 @@
         });
       }
 
-      applyCharacter("kai");
+      let initialTheme = "kai";
+      try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        if (saved && CHARACTERS[saved]) {
+          initialTheme = saved;
+        }
+      } catch (e) {}
+
+      applyCharacter(initialTheme);
       updateBubbleVisibility();
     })();
   </script>
