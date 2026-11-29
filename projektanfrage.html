@@ -575,9 +575,11 @@
       justify-content: center;
       gap: 8px;
       padding: 14px 20px;
+      min-height: 50px;
       border-radius: min(14px, var(--radius));
       font-weight: 800;
       font-size: 0.96rem;
+      line-height: 1.2;
       border: 1px solid transparent;
       cursor: pointer;
       text-align: center;
@@ -598,7 +600,8 @@
       background: rgba(37, 211, 102, 0.16);
       color: #eafff2;
       border: 1px solid rgba(37, 211, 102, 0.45);
-      padding: 12px 18px;
+      padding: 14px 20px;
+      min-height: 50px;
     }
 
     .btn-uv-outline {
@@ -910,7 +913,7 @@
 
               <div class="form-group">
                 <label for="fCompany">Unternehmen &amp; Branche *</label>
-                <input type="text" id="fCompany" name="company" placeholder="z. B. Muster Praxis / Handwerksbetrieb" required />
+                <input type="text" id="fCompany" name="company" placeholder="z. B. Zahnarzt / Dachdecker" required />
               </div>
 
               <div class="form-group">
@@ -965,8 +968,8 @@
               </div>
 
               <div class="form-group full">
-                <label for="fNotes">Aktuelles Ziel, Problem oder Fragen vorab</label>
-                <textarea id="fNotes" name="notes" placeholder="z. B. Weniger verpasste Anrufe, automatische Terminvorbereitung, moderne Website mit Live-Vorschau auf Muster-Domain..."></textarea>
+                <label for="fNotes">Ziele, Probleme, Anliegen und Fragen</label>
+                <textarea id="fNotes" name="notes" placeholder="z. B. Neue Website, mehr Kundenanfragen oder ein 24/7 KI-Berater..."></textarea>
               </div>
             </div>
           </div>
