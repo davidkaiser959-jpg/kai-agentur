@@ -2,7 +2,7 @@
 <html lang="de" data-theme="kai">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Projektanfrage – KAI Agentur</title>
   <meta name="description" content="Unverbindliche Projektanfrage für Website, 24/7 KI-Berater oder das Live-Terminkalender-Add-on mit Echtzeit-Abgleich." />
   <meta name="robots" content="index, follow" />
@@ -186,12 +186,24 @@
       padding: 0;
     }
 
+    html {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: clip;
+      touch-action: pan-y;
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
+      width: 100%;
+      max-width: 100vw;
+      min-width: 0;
+      overflow-x: clip;
+      touch-action: pan-y;
       font-family: var(--font-body);
       background: var(--body-bg);
       color: var(--text);
       line-height: 1.6;
-      overflow-x: hidden;
       padding-bottom: env(safe-area-inset-bottom);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
@@ -212,13 +224,14 @@
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 16px;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 40;
+      width: 100%;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       background: color-mix(in srgb, var(--bg) 88%, transparent);
@@ -363,18 +376,18 @@
     }
 
     main {
-      padding: 54px 0 104px;
+      padding: 44px 0 104px;
     }
 
     .page-head {
       text-align: center;
       max-width: 780px;
-      margin: 0 auto 34px;
+      margin: 0 auto 28px;
     }
 
     .page-head h1 {
       font-family: var(--font-display);
-      font-size: clamp(1.9rem, 4.4vw, 3rem);
+      font-size: clamp(1.8rem, 4.4vw, 3rem);
       font-weight: 900;
       background: var(--title-grad);
       -webkit-background-clip: text;
@@ -385,22 +398,23 @@
 
     .page-head p {
       color: var(--muted);
-      font-size: 1.06rem;
+      font-size: 1rem;
     }
 
     .form-wrap {
+      width: 100%;
       max-width: 920px;
       margin: 0 auto;
       background: var(--box-grad);
       border: 1px solid var(--card-border);
       border-radius: var(--radius);
-      padding: 32px 26px;
+      padding: 26px 18px;
       box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), var(--glow);
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
       margin-bottom: 18px;
     }
@@ -409,6 +423,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      min-width: 0;
     }
 
     .form-group.full {
@@ -428,13 +443,15 @@
     select,
     textarea {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       background: color-mix(in srgb, var(--bg) 82%, transparent);
       border: 1px solid var(--card-border);
       color: var(--text);
       border-radius: min(14px, var(--radius));
       padding: 12px 14px;
       font-family: inherit;
-      font-size: 0.96rem;
+      font-size: 16px;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
@@ -455,11 +472,10 @@
       background: color-mix(in srgb, var(--accent) 16%, transparent);
       border: 1px solid var(--card-border);
       border-radius: min(16px, var(--radius));
-      padding: 16px 18px;
+      padding: 16px 16px;
       margin-bottom: 18px;
     }
 
-    /* Saubere Kontrollkästchen statt verzogener Kreise */
     .checkbox-row {
       display: flex;
       align-items: flex-start;
@@ -478,7 +494,6 @@
       height: 20px;
       min-width: 20px;
       max-width: 20px;
-      height: 20px;
       margin-top: 2px;
       padding: 0;
       border-radius: 6px;
@@ -516,8 +531,9 @@
       background: color-mix(in srgb, var(--bg) 65%, transparent);
       border: 1px solid var(--card-border);
       border-radius: min(16px, var(--radius));
-      padding: 18px;
+      padding: 16px;
       margin-bottom: 18px;
+      min-width: 0;
     }
 
     .panel-title {
@@ -548,7 +564,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 14px 22px;
+      padding: 14px 20px;
       border-radius: min(14px, var(--radius));
       font-weight: 800;
       font-size: 0.96rem;
@@ -617,8 +633,8 @@
     /* Chat Bubble wie auf der Startseite */
     .chat-launcher {
       position: fixed;
-      right: 18px;
-      bottom: calc(18px + env(safe-area-inset-bottom));
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
       z-index: 60;
       background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-3));
       color: #fff;
@@ -779,6 +795,9 @@
     @media (max-width: 720px) {
       .form-grid {
         grid-template-columns: 1fr;
+      }
+      .form-wrap {
+        padding: 20px 14px;
       }
       .brand-sub {
         font-size: 0.64rem;
@@ -970,7 +989,7 @@
           <div class="form-actions">
             <button type="submit" class="btn btn-uv">📩 Anfrage per E-Mail senden</button>
             <button type="button" class="btn btn-uv-outline" id="sendWhatsAppBtn">💬 Per WhatsApp senden</button>
-            <button type="button" class="btn btn-uv-outline" id="openChatFromFormBtn">🤖 Kai fragen</button>
+            <button type="button" class="btn btn-uv-outline" id="openChatFromFormBtn">🤖 Mit KI-Berater ausfüllen</button>
           </div>
         </form>
       </div>
@@ -993,7 +1012,7 @@
 
   <!-- Chat Bubble wie auf der Startseite -->
   <button type="button" class="chat-launcher" id="chatLauncher" aria-label="Chat öffnen">
-    <img id="launcherAvatarImg" class="chat-launcher-avatar" src="./kai.png" alt="Kai Avatar" />
+    <img id="launcherAvatarImg" class="chat-launcher-avatar" src="./kai.jpg" alt="Kai Avatar" />
     <span id="launcherLabel">Kai fragen 🤖</span>
   </button>
 
@@ -1001,7 +1020,7 @@
   <div class="chat-window" id="chatWindow" role="dialog" aria-label="Live Chat">
     <div class="chat-header">
       <div class="chat-title">
-        <img id="chatHeaderAvatar" class="chat-header-avatar" src="./kai.png" alt="Kai" />
+        <img id="chatHeaderAvatar" class="chat-header-avatar" src="./kai.jpg" alt="Kai" />
         <div>
           <div id="chatHeaderName">Kai 🤖✨</div>
           <div class="chat-role-sub" id="chatHeaderSub">● online · Klarer Fokus &amp; ruhige Führung</div>
@@ -1011,7 +1030,7 @@
     </div>
 
     <div class="chat-messages" id="chatMessages">
-      <div class="msg bot">Willkommen bei der KAI Agentur. 🤖 Ich bin Kai – stell mir gerne direkt deine Frage zum Paket, Ablauf oder Live-Terminkalender. ✨</div>
+      <div class="msg bot">Willkommen bei der KAI Agentur. 🤖 Ich bin Kai – wir können deine Projektanfrage gerne direkt im Chat durchgehen. ✨</div>
     </div>
 
     <form class="chat-form" id="chatForm">
@@ -1022,14 +1041,35 @@
 
   <script>
     (function () {
+      document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
+      document.addEventListener("gesturechange", function (e) { e.preventDefault(); }, { passive: false });
+      document.addEventListener("gestureend", function (e) { e.preventDefault(); }, { passive: false });
+      document.addEventListener("touchmove", function (e) {
+        if (e.touches && e.touches.length > 1) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
       const THEME_STORAGE_KEY = "kaiSelectedTheme";
+      function makeFallbackSvg(emoji, c1, c2) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <defs><radialGradient id="r" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="${c1}" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="${c2}" stop-opacity="0.4"/>
+          </radialGradient></defs>
+          <rect width="120" height="120" rx="60" fill="url(#r)"/>
+          <text x="60" y="74" font-size="52" text-anchor="middle">${emoji}</text>
+        </svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
       const CHARACTERS = {
-        kai: { name: "Kai", badge: "Kai 🤖✨", subLine: "● online · Klarer Fokus & ruhige Führung", avatar: "./kai.png" },
-        luna: { name: "Luna", badge: "Luna 🌸📋", subLine: "● online · Ruhig, aufmerksam & verbindlich", avatar: "./luna.png" },
-        bob: { name: "Bob", badge: "Bob 🛠️💪", subLine: "● online · Direkt, pragmatisch & auf den Punkt", avatar: "./bob.jpg" },
-        nova: { name: "Nova", badge: "Nova 🚀⚡", subLine: "● online · Frisch, neugierig & zügig", avatar: "./nova.png" },
-        kevin: { name: "Kevin", badge: "Kevin 😎🎯", subLine: "● online · Entspannt, trocken & unkompliziert", avatar: "./kevin.png" },
-        marcel: { name: "Marcel", badge: "Marcel 🤝📌", subLine: "● online · Verbindlich, dranbleibend & lösungsorientiert", avatar: "./marcel.png" }
+        kai:    { name: "Kai",    emoji: "🤖", badge: "Kai 🤖✨", subLine: "● online · Klarer Fokus & ruhige Führung",        avatar: "./kai.jpg",    fallback: makeFallbackSvg("🤖", "#9333ea", "#120829") },
+        luna:   { name: "Luna",   emoji: "🌸", badge: "Luna 🌸📋", subLine: "● online · Ruhig, aufmerksam & verbindlich",         avatar: "./luna.jpg",   fallback: makeFallbackSvg("🌸", "#0d9488", "#0e2422") },
+        bob:    { name: "Bob",    emoji: "🛠️", badge: "Bob 🛠️💪", subLine: "● online · Direkt, pragmatisch & auf den Punkt",     avatar: "./bob.jpg",    fallback: makeFallbackSvg("🛠️", "#ea580c", "#1f1a16") },
+        nova:   { name: "Nova",   emoji: "🚀", badge: "Nova 🚀⚡", subLine: "● online · Frisch, neugierig & zügig",               avatar: "./nova.jpg",   fallback: makeFallbackSvg("🚀", "#65a30d", "#0b161e") },
+        kevin:  { name: "Kevin",  emoji: "😎", badge: "Kevin 😎🎯", subLine: "● online · Entspannt, trocken & unkompliziert",     avatar: "./kevin.jpg",  fallback: makeFallbackSvg("😎", "#e11d48", "#220834") },
+        marcel: { name: "Marcel", emoji: "🤝", badge: "Marcel 🤝📌", subLine: "● online · Verbindlich, dranbleibend & lösungsorientiert", avatar: "./marcel.jpg", fallback: makeFallbackSvg("🤝", "#0284c7", "#0c213b") }
       };
 
       let activeChar = CHARACTERS.kai;
@@ -1041,15 +1081,25 @@
         }
       } catch (e) {}
 
+      function applyAvatar(imgEl, charObj) {
+        if (!imgEl || !charObj) return;
+        imgEl.onerror = function () {
+          imgEl.onerror = null;
+          imgEl.src = charObj.fallback;
+        };
+        imgEl.src = charObj.avatar;
+      }
+
       const launcherAvatarImg = document.getElementById("launcherAvatarImg");
       const launcherLabel = document.getElementById("launcherLabel");
       const chatHeaderAvatar = document.getElementById("chatHeaderAvatar");
       const chatHeaderName = document.getElementById("chatHeaderName");
       const chatHeaderSub = document.getElementById("chatHeaderSub");
       const chatInput = document.getElementById("chatInput");
-      if (launcherAvatarImg) launcherAvatarImg.src = activeChar.avatar;
-      if (launcherLabel) launcherLabel.textContent = activeChar.name + " fragen";
-      if (chatHeaderAvatar) chatHeaderAvatar.src = activeChar.avatar;
+
+      applyAvatar(launcherAvatarImg, activeChar);
+      applyAvatar(chatHeaderAvatar, activeChar);
+      if (launcherLabel) launcherLabel.textContent = activeChar.name + " fragen " + activeChar.emoji;
       if (chatHeaderName) chatHeaderName.textContent = activeChar.badge;
       if (chatHeaderSub) chatHeaderSub.textContent = activeChar.subLine;
       if (chatInput) chatInput.placeholder = "Deine Nachricht an " + activeChar.name + "...";
@@ -1100,7 +1150,8 @@
       }
       if (openChatFromFormBtn) {
         openChatFromFormBtn.addEventListener("click", function () {
-          openChat("Hallo " + activeChar.name + ", ich habe eine Frage zu meiner Projektanfrage.");
+          const selectedPkg = document.getElementById("fPackage") ? document.getElementById("fPackage").value : "";
+          openChat("Mit KI-Berater ausfüllen" + (selectedPkg ? " – " + selectedPkg : ""));
         });
       }
 
