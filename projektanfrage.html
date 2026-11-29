@@ -551,12 +551,19 @@
 
     .security-note {
       font-size: 0.88rem;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       padding: 11px 14px;
       border-radius: 12px;
       background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(16, 185, 129, 0.35);
       color: #a7f3d0;
+    }
+
+    .submit-hint {
+      font-size: 0.94rem;
+      font-weight: 750;
+      color: var(--muted);
+      margin-bottom: 12px;
     }
 
     .btn {
@@ -578,6 +585,12 @@
       color: #ffffff;
       border-color: var(--accent-pink);
       box-shadow: var(--glow);
+    }
+
+    .btn-whatsapp {
+      background: rgba(37, 211, 102, 0.18);
+      color: #eafff2;
+      border-color: rgba(37, 211, 102, 0.55);
     }
 
     .btn-uv-outline {
@@ -986,10 +999,12 @@
             🔐 Sicherheitshinweis: Bitte trage hier niemals Passwörter ein. Du behältst jederzeit die volle Kontrolle über deine Zugänge – wir fragen niemals nach deinen Passwörtern. Rechtlicher Hinweis: Wir leisten keine Rechtsberatung, unterstützen dich aber gern beim Weg zu Impressum &amp; Datenschutzerklärung und übernehmen die technische Einbindung.
           </div>
 
+          <p class="submit-hint">📌 Hinweis: Bitte das Formular erst ausfüllen und dann per E-Mail oder WhatsApp abschicken.</p>
+
           <div class="form-actions">
-            <button type="submit" class="btn btn-uv">📩 Anfrage per E-Mail senden</button>
-            <button type="button" class="btn btn-uv-outline" id="sendWhatsAppBtn">💬 Per WhatsApp senden</button>
-            <button type="button" class="btn btn-uv-outline" id="openChatFromFormBtn">🤖 Mit KI-Berater ausfüllen</button>
+            <button type="submit" id="sendEmailBtn" class="btn btn-uv">📩 Mit E-Mail senden</button>
+            <button type="button" id="sendWhatsAppBtn" class="btn btn-whatsapp">💬 Mit WhatsApp senden</button>
+            <button type="button" id="openChatFromFormBtn" class="btn btn-uv-outline">🤖 Mit KI-Berater ausfüllen</button>
           </div>
         </form>
       </div>
@@ -1120,6 +1135,98 @@
         });
       }
 
+      const pkgSelect = document.getElementById("fPackage");
+      const addCalCheckbox = document.getElementById("fAddCalendar");
+      const calAddonBox = document.getElementById("calendarAddonBox");
+      const form = document.getElementById("kaiPrePurchaseForm");
+      const sendWhatsAppBtn = document.getElementById("sendWhatsAppBtn");
+
+      function updateFormState() {
+        const val = pkgSelect ? pkgSelect.value : "";
+        const isOnlyCalendar = val.startsWith("Add-on: Live-Terminkalender");
+        if (isOnlyCalendar) {
+          if (addCalCheckbox) addCalCheckbox.checked = true;
+          if (calAddonBox) calAddonBox.style.display = "none";
+        } else if (calAddonBox) {
+          calAddonBox.style.display = "block";
+        }
+      }
+
+      function buildSummaryText() {
+        const pkg = document.getElementById("fPackage").value;
+        const name = document.getElementById("fName").value.trim();
+        const company = document.getElementById("fCompany").value.trim();
+        const email = document.getElementById("fEmail").value.trim();
+        const phone = document.getElementById("fPhone").value.trim();
+        const website = document.getElementById("fWebsite").value.trim();
+        const hasCal = document.getElementById("fAddCalendar").checked;
+        const domainStatus = document.getElementById("fDomainStatus").value;
+        const timeline = document.getElementById("fTimeline").value;
+        const legalTexts = document.getElementById("fLegalTexts").value;
+        const sectorRules = document.getElementById("fSectorRules").value;
+        const notes = document.getElementById("fNotes").value.trim();
+
+        return [
+          "Neue Projektanfrage – KAI Agentur:",
+          "- Gewünschtes Angebot: " + pkg,
+          "- Live-Terminkalender mit Echtzeit-Abgleich (+490 € einmalig | +39 € / Monat): " + (hasCal ? "Ja" : "Nein"),
+          "- Name / Position: " + (name || "-"),
+          "- Unternehmen & Branche: " + (company || "-"),
+          "- E-Mail: " + (email || "-"),
+          "- Telefon / WhatsApp: " + (phone || "-"),
+          "- Bestehende Website: " + (website || "-"),
+          "- Domain & E-Mail-Status: " + domainStatus,
+          "- Gewünschter Start: " + timeline,
+          "- Impressum & Datenschutzerklärung: " + legalTexts,
+          "- Branchenspezifische Pflichtangaben: " + sectorRules,
+          "- B2B & Datenschutz bestätigt: Ja",
+          "- Ziele / Fragen: " + (notes || "-")
+        ].join("\n");
+      }
+
+      function validateFormBeforeSend() {
+        if (!form) return false;
+        if (typeof form.reportValidity === "function" && !form.reportValidity()) {
+          return false;
+        }
+        const nameVal = document.getElementById("fName").value.trim();
+        const compVal = document.getElementById("fCompany").value.trim();
+        const emailVal = document.getElementById("fEmail").value.trim();
+        const b2bOk = document.getElementById("fB2BConfirm").checked;
+        const privOk = document.getElementById("fPrivacyConfirm").checked;
+        if (!nameVal || !compVal || !emailVal || !b2bOk || !privOk) {
+          alert("Bitte fülle zuerst alle Pflichtfelder aus und bestätige die Kontrollkästchen, bevor du die Anfrage abschickst.");
+          return false;
+        }
+        return true;
+      }
+
+      if (pkgSelect) pkgSelect.addEventListener("change", updateFormState);
+
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!validateFormBeforeSend()) return;
+          const summary = buildSummaryText();
+          const subject = encodeURIComponent("Projektanfrage: " + document.getElementById("fPackage").value);
+          const body = encodeURIComponent(summary);
+          window.location.href = "mailto:kai.agentur@gmail.com?subject=" + subject + "&body=" + body;
+        });
+      }
+
+      if (sendWhatsAppBtn) {
+        sendWhatsAppBtn.addEventListener("click", function () {
+          if (!validateFormBeforeSend()) return;
+          const summary = buildSummaryText();
+          const waUrl = "https://wa.me/491784919319?text=" + encodeURIComponent(summary);
+          const opened = window.open(waUrl, "_blank", "noopener,noreferrer");
+          if (!opened) {
+            window.location.href = waUrl;
+          }
+        });
+      }
+
+      /* Chat & Schritt-für-Schritt-Assistent */
       const chatLauncher = document.getElementById("chatLauncher");
       const chatWindow = document.getElementById("chatWindow");
       const chatClose = document.getElementById("chatClose");
@@ -1139,13 +1246,11 @@
         return div;
       }
 
-      /* Geführter Schritt-für-Schritt-Assistent – startet zuerst mit der Paket-Frage */
       let wizardActive = false;
       let wizardStep = 0;
 
       const WIZARD_STEPS = [
         {
-          id: "package",
           question: function () {
             return (
               "Gerne! Wir füllen deine Projektanfrage Schritt für Schritt gemeinsam aus. " + activeChar.emoji + "\n\n" +
@@ -1159,34 +1264,32 @@
           },
           apply: function (answer) {
             const lower = answer.toLowerCase();
-            const pkgEl = document.getElementById("fPackage");
-            if (!pkgEl) return;
+            if (!pkgSelect) return;
             if (lower.includes("solo ki") || lower.includes("nur bot") || lower.includes("bestehende")) {
-              pkgEl.value = "Solo KI-Bot – für bestehende Website (490 € einmalig | 50 € / Monat)";
+              pkgSelect.value = "Solo KI-Bot – für bestehende Website (490 € einmalig | 50 € / Monat)";
             } else if (lower.includes("paket 2") || lower.includes("business") || lower.includes("1.690") || lower.includes("1690")) {
-              pkgEl.value = "Paket 2: Business – Website, KI & Design (1.690 € einmalig | 119 € / Monat)";
+              pkgSelect.value = "Paket 2: Business – Website, KI & Design (1.690 € einmalig | 119 € / Monat)";
             } else if (lower.includes("paket 3") || lower.includes("premium") || lower.includes("2.490") || lower.includes("2490")) {
-              pkgEl.value = "Paket 3: Premium – Plattform, KI & Priority (2.490 € einmalig | 159 € / Monat)";
+              pkgSelect.value = "Paket 3: Premium – Plattform, KI & Priority (2.490 € einmalig | 159 € / Monat)";
             } else if (lower.includes("gastro") || lower.includes("pizza")) {
-              pkgEl.value = "Spezialpaket: Gastro & Pizza-Bestell-App";
+              pkgSelect.value = "Spezialpaket: Gastro & Pizza-Bestell-App";
             } else if (lower.includes("kalender") && !lower.includes("paket")) {
-              pkgEl.value = "Add-on: Live-Terminkalender mit Echtzeit-Abgleich (490 € einmalig | 39 € / Monat)";
+              pkgSelect.value = "Add-on: Live-Terminkalender mit Echtzeit-Abgleich (490 € einmalig | 39 € / Monat)";
             } else if (lower.includes("ohne ki") || lower.includes("solo-website") || lower.includes("solo website")) {
-              pkgEl.value = "Solo-Website ohne KI (690 € einmalig | 39 € / Monat)";
+              pkgSelect.value = "Solo-Website ohne KI (690 € einmalig | 39 € / Monat)";
             } else if (lower.includes("visitenkarte") || lower.includes("google") || lower.includes("maps") || lower.includes("signatur") || lower.includes("einzel")) {
-              pkgEl.value = "Einzelleistungen (Visitenkarten 99 € / Google & Maps 149 € / E-Mail-Design 199 €)";
+              pkgSelect.value = "Einzelleistungen (Visitenkarten 99 € / Google & Maps 149 € / E-Mail-Design 199 €)";
             } else if (lower.includes("unsicher") || lower.includes("empfehlung") || lower.includes("weiß nicht")) {
-              pkgEl.value = "Noch unsicher – bitte kurze Empfehlung";
+              pkgSelect.value = "Noch unsicher – bitte kurze Empfehlung";
             } else {
-              pkgEl.value = "Paket 1: Starter – Website & KI-Berater (990 € einmalig | 79 € / Monat)";
+              pkgSelect.value = "Paket 1: Starter – Website & KI-Berater (990 € einmalig | 79 € / Monat)";
             }
             updateFormState();
           }
         },
         {
-          id: "nameCompany",
           question: function () {
-            const chosen = document.getElementById("fPackage") ? document.getElementById("fPackage").value : "";
+            const chosen = pkgSelect ? pkgSelect.value : "";
             return "Super, „" + chosen + "“ ist eingetragen! " + activeChar.emoji + "\n\nSchritt 2/6: Wie heißt du (und deine Position) und wie heißt dein Unternehmen / deine Branche?";
           },
           apply: function (answer) {
@@ -1198,9 +1301,207 @@
           }
         },
         {
-          id: "contact",
           question: function () {
             return "Danke! " + activeChar.emoji + "\n\nSchritt 3/6: Unter welcher E-Mail-Adresse (und optional Telefon/WhatsApp oder bestehender Website) erreichen wir dich am besten?";
           },
           apply: function (answer) {
-            const emailMatch = answer.match(/
+            const emailMatch = answer.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+            const urlMatch = answer.match(/https?:\/\/[^\s,]+|www\.[^\s,]+/i);
+            const phoneMatch = answer.match(/(\+?\d[\d\s\/()-]{6,})/);
+            const emailEl = document.getElementById("fEmail");
+            const phoneEl = document.getElementById("fPhone");
+            const webEl = document.getElementById("fWebsite");
+            if (emailEl && emailMatch) emailEl.value = emailMatch[0];
+            if (phoneEl && phoneMatch) phoneEl.value = phoneMatch[0].trim();
+            if (webEl && urlMatch) webEl.value = urlMatch[0].startsWith("http") ? urlMatch[0] : "https://" + urlMatch[0];
+          }
+        },
+        {
+          question: function () {
+            return "Notiert! " + activeChar.emoji + "\n\nSchritt 4/6: Soll das Add-on „Live-Terminkalender mit Echtzeit-Abgleich“ mit eingeplant werden (Ja/Nein) – und habt ihr schon eine eigene Domain & E-Mail?";
+          },
+          apply: function (answer) {
+            const lower = answer.toLowerCase();
+            const domEl = document.getElementById("fDomainStatus");
+            if (addCalCheckbox) {
+              if (/\b(ja|gerne|mit|kalender|dazu)\b/.test(lower) && !/\b(kein|ohne|nein)\b/.test(lower)) {
+                addCalCheckbox.checked = true;
+              } else if (/\b(nein|ohne|kein)\b/.test(lower)) {
+                addCalCheckbox.checked = false;
+              }
+            }
+            if (domEl) {
+              if (lower.includes("nur domain")) domEl.value = "Nur Domain vorhanden";
+              else if (lower.includes("nein") || lower.includes("keine")) domEl.value = "Nein, wird noch benötigt";
+              else if (lower.includes("unsicher")) domEl.value = "Unsicher – bitte gemeinsam prüfen";
+              else if (lower.includes("ja") || lower.includes("vorhanden")) domEl.value = "Ja, Domain & E-Mail sind vorhanden";
+            }
+          }
+        },
+        {
+          question: function () {
+            return "Alles klar! " + activeChar.emoji + "\n\nSchritt 5/6: Wann möchtet ihr ungefähr starten – und liegen Impressum & Datenschutzerklärung schon vor oder wünscht ihr euch unsere Hilfestellung beim Weg dorthin?";
+          },
+          apply: function (answer) {
+            const lower = answer.toLowerCase();
+            const timeEl = document.getElementById("fTimeline");
+            const legalEl = document.getElementById("fLegalTexts");
+            if (timeEl) {
+              if (lower.includes("woche")) timeEl.value = "In den nächsten 2–4 Wochen";
+              else if (lower.includes("beraten") || lower.includes("unverbindlich")) timeEl.value = "Erst einmal unverbindlich beraten lassen";
+              else timeEl.value = "So schnell wie möglich";
+            }
+            if (legalEl) {
+              if (lower.includes("vorhanden") || lower.includes("haben wir") || lower.includes("ja")) {
+                legalEl.value = "Bereits vorhanden (zur technischen Einbindung)";
+              } else {
+                legalEl.value = "Unterstützung beim Weg dorthin gewünscht (ohne Rechtsberatung)";
+              }
+            }
+          }
+        },
+        {
+          question: function () {
+            return "Letzter Schritt (6/6)! " + activeChar.emoji + "\n\nWas ist dein wichtigstes Ziel oder gibt es noch besondere Wünsche/Fragen vorab (z. B. weniger verpasste Anrufe, bestimmte Aufgaben für deinen KI-Berater)?";
+          },
+          apply: function (answer) {
+            const notesEl = document.getElementById("fNotes");
+            if (notesEl) notesEl.value = answer;
+            const b2bEl = document.getElementById("fB2BConfirm");
+            const privEl = document.getElementById("fPrivacyConfirm");
+            if (b2bEl) b2bEl.checked = true;
+            if (privEl) privEl.checked = true;
+          }
+        }
+      ];
+
+      function startGuidedFormWizard() {
+        if (!chatWindow) return;
+        chatWindow.classList.add("open");
+        wizardActive = true;
+        wizardStep = 0;
+        if (chatMessages) chatMessages.innerHTML = "";
+        appendMsg(WIZARD_STEPS[0].question(), "bot");
+        if (chatInput) {
+          chatInput.value = "";
+          setTimeout(function () { chatInput.focus(); }, 60);
+        }
+      }
+
+      if (chatLauncher) {
+        chatLauncher.addEventListener("click", function () {
+          chatWindow.classList.toggle("open");
+        });
+      }
+      if (chatClose) {
+        chatClose.addEventListener("click", function () {
+          chatWindow.classList.remove("open");
+        });
+      }
+      if (openChatFromFormBtn) {
+        openChatFromFormBtn.addEventListener("click", startGuidedFormWizard);
+      }
+
+      function extractStreamDelta(rawChunk) {
+        let out = "";
+        const lines = rawChunk.split("\n");
+        for (const line of lines) {
+          const trimmed = line.trim();
+          if (!trimmed.startsWith("data:")) continue;
+          const payload = trimmed.slice(5).trim();
+          if (!payload || payload === "[DONE]") continue;
+          try {
+            const parsed = JSON.parse(payload);
+            if (typeof parsed?.text === "string") out += parsed.text;
+            else if (parsed?.candidates?.[0]?.content?.parts?.[0]?.text) out += parsed.candidates[0].content.parts[0].text;
+          } catch (e) {}
+        }
+        return out;
+      }
+
+      if (chatForm && chatInput) {
+        chatForm.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const text = chatInput.value.trim();
+          if (!text || (chatSend && chatSend.disabled)) return;
+          chatInput.value = "";
+          appendMsg(text, "user");
+
+          if (wizardActive && wizardStep < WIZARD_STEPS.length) {
+            WIZARD_STEPS[wizardStep].apply(text);
+            wizardStep++;
+
+            if (wizardStep < WIZARD_STEPS.length) {
+              appendMsg(WIZARD_STEPS[wizardStep].question(), "bot");
+            } else {
+              wizardActive = false;
+              appendMsg(
+                "Perfekt – ich habe deine Angaben direkt ins Formular übertragen! " + activeChar.emoji + "\n\nPrüfe oben noch kurz deine Daten und klicke dann auf „📩 Mit E-Mail senden“ oder „💬 Mit WhatsApp senden“. Falls du noch eine Frage hast, stell sie mir gerne hier.",
+                "bot"
+              );
+            }
+            return;
+          }
+
+          contents.push({ role: "user", parts: [{ text: text }] });
+          if (chatSend) chatSend.disabled = true;
+          const botBubble = appendMsg("...", "bot");
+          let fullRawReply = "";
+          let buffer = "";
+
+          try {
+            const res = await fetch("/api/chat", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                character: activeChar.name.toLowerCase(),
+                characterName: activeChar.name,
+                systemPrompt: "Du bist " + activeChar.name + " bei der KAI Agentur. Dein Stil ist " + activeChar.style + ". Beantworte Fragen zur Projektanfrage kurz und klar.",
+                contents: contents
+              })
+            });
+
+            if (!res.ok) throw new Error("HTTP " + res.status);
+
+            if (res.body && typeof res.body.getReader === "function") {
+              const reader = res.body.getReader();
+              const decoder = new TextDecoder();
+              while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                buffer += decoder.decode(value, { stream: true });
+                const blocks = buffer.split("\n\n");
+                buffer = blocks.pop() || "";
+                for (const block of blocks) {
+                  const delta = extractStreamDelta(block);
+                  if (delta) {
+                    fullRawReply += delta;
+                    const vis = fullRawReply.replace(/\[{1,2}LEAD\|[^\]]*\]{1,2}/g, "").trim();
+                    if (botBubble && vis) {
+                      botBubble.textContent = vis;
+                      chatMessages.scrollTop = chatMessages.scrollHeight;
+                    }
+                  }
+                }
+              }
+            } else {
+              const raw = await res.text();
+              fullRawReply = extractStreamDelta(raw) || raw;
+            }
+
+            const cleanReply = fullRawReply.replace(/\[{1,2}LEAD\|[^\]]*\]{1,2}/g, "").trim();
+            if (botBubble) botBubble.textContent = cleanReply || "Danke für deine Nachricht!";
+            contents.push({ role: "model", parts: [{ text: cleanReply }] });
+          } catch (err) {
+            if (botBubble) botBubble.textContent = "Kurze Störung im Chat. Schreib uns gern per E-Mail oder WhatsApp.";
+          } finally {
+            if (chatSend) chatSend.disabled = false;
+          }
+        });
+      }
+
+      updateFormState();
+    })();
+  </script>
+</body>
+</html>
