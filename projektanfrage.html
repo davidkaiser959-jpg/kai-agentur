@@ -1139,302 +1139,68 @@
         return div;
       }
 
-      /* Geführter Schritt-für-Schritt-Assistent für das Formular */
+      /* Geführter Schritt-für-Schritt-Assistent – startet zuerst mit der Paket-Frage */
       let wizardActive = false;
       let wizardStep = 0;
 
       const WIZARD_STEPS = [
         {
+          id: "package",
+          question: function () {
+            return (
+              "Gerne! Wir füllen deine Projektanfrage Schritt für Schritt gemeinsam aus. " + activeChar.emoji + "\n\n" +
+              "Schritt 1/6: Welches Paket oder Angebot interessiert dich?\n" +
+              "• Solo KI-Bot (490 € einmalig | 50 € / Monat)\n" +
+              "• Paket 1: Starter (990 € einmalig | 79 € / Monat)\n" +
+              "• Paket 2: Business (1.690 € einmalig | 119 € / Monat)\n" +
+              "• Paket 3: Premium (2.490 € einmalig | 159 € / Monat)\n" +
+              "• Gastro & Pizza-Bestell-App / Live-Terminkalender / Solo-Website / Einzelleistung / Noch unsicher"
+            );
+          },
+          apply: function (answer) {
+            const lower = answer.toLowerCase();
+            const pkgEl = document.getElementById("fPackage");
+            if (!pkgEl) return;
+            if (lower.includes("solo ki") || lower.includes("nur bot") || lower.includes("bestehende")) {
+              pkgEl.value = "Solo KI-Bot – für bestehende Website (490 € einmalig | 50 € / Monat)";
+            } else if (lower.includes("paket 2") || lower.includes("business") || lower.includes("1.690") || lower.includes("1690")) {
+              pkgEl.value = "Paket 2: Business – Website, KI & Design (1.690 € einmalig | 119 € / Monat)";
+            } else if (lower.includes("paket 3") || lower.includes("premium") || lower.includes("2.490") || lower.includes("2490")) {
+              pkgEl.value = "Paket 3: Premium – Plattform, KI & Priority (2.490 € einmalig | 159 € / Monat)";
+            } else if (lower.includes("gastro") || lower.includes("pizza")) {
+              pkgEl.value = "Spezialpaket: Gastro & Pizza-Bestell-App";
+            } else if (lower.includes("kalender") && !lower.includes("paket")) {
+              pkgEl.value = "Add-on: Live-Terminkalender mit Echtzeit-Abgleich (490 € einmalig | 39 € / Monat)";
+            } else if (lower.includes("ohne ki") || lower.includes("solo-website") || lower.includes("solo website")) {
+              pkgEl.value = "Solo-Website ohne KI (690 € einmalig | 39 € / Monat)";
+            } else if (lower.includes("visitenkarte") || lower.includes("google") || lower.includes("maps") || lower.includes("signatur") || lower.includes("einzel")) {
+              pkgEl.value = "Einzelleistungen (Visitenkarten 99 € / Google & Maps 149 € / E-Mail-Design 199 €)";
+            } else if (lower.includes("unsicher") || lower.includes("empfehlung") || lower.includes("weiß nicht")) {
+              pkgEl.value = "Noch unsicher – bitte kurze Empfehlung";
+            } else {
+              pkgEl.value = "Paket 1: Starter – Website & KI-Berater (990 € einmalig | 79 € / Monat)";
+            }
+            updateFormState();
+          }
+        },
+        {
           id: "nameCompany",
-          question: function (pkg) {
-            return "Alles klar, wir gehen deine Projektanfrage zu „" + pkg + "“ Schritt für Schritt gemeinsam durch. " + activeChar.emoji + "\n\nSchritt 1/5: Wie heißt du (und deine Position) und wie heißt dein Unternehmen / deine Branche?";
+          question: function () {
+            const chosen = document.getElementById("fPackage") ? document.getElementById("fPackage").value : "";
+            return "Super, „" + chosen + "“ ist eingetragen! " + activeChar.emoji + "\n\nSchritt 2/6: Wie heißt du (und deine Position) und wie heißt dein Unternehmen / deine Branche?";
           },
           apply: function (answer) {
             const parts = answer.split(/,|–|-|\bbei\b|\bfür\b/i).map(function (s) { return s.trim(); }).filter(Boolean);
             const nameEl = document.getElementById("fName");
             const compEl = document.getElementById("fCompany");
-            if (nameEl && !nameEl.value.trim()) nameEl.value = parts[0] || answer;
-            if (compEl && !compEl.value.trim()) compEl.value = parts.slice(1).join(" – ") || answer;
+            if (nameEl) nameEl.value = parts[0] || answer;
+            if (compEl) compEl.value = parts.slice(1).join(" – ") || answer;
           }
         },
         {
           id: "contact",
           question: function () {
-            return "Danke! " + activeChar.emoji + "\n\nSchritt 2/5: Unter welcher E-Mail-Adresse (und optional Telefon/WhatsApp oder bestehender Website) erreichen wir dich am besten?";
+            return "Danke! " + activeChar.emoji + "\n\nSchritt 3/6: Unter welcher E-Mail-Adresse (und optional Telefon/WhatsApp oder bestehender Website) erreichen wir dich am besten?";
           },
           apply: function (answer) {
-            const emailMatch = answer.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
-            const urlMatch = answer.match(/https?:\/\/[^\s,]+|www\.[^\s,]+/i);
-            const phoneMatch = answer.match(/(\+?\d[\d\s\/()-]{6,})/);
-            const emailEl = document.getElementById("fEmail");
-            const phoneEl = document.getElementById("fPhone");
-            const webEl = document.getElementById("fWebsite");
-            if (emailEl && emailMatch) emailEl.value = emailMatch[0];
-            if (phoneEl && phoneMatch) phoneEl.value = phoneMatch[0].trim();
-            if (webEl && urlMatch) webEl.value = urlMatch[0].startsWith("http") ? urlMatch[0] : "https://" + urlMatch[0];
-          }
-        },
-        {
-          id: "calendarAndDomain",
-          question: function () {
-            return "Notiert! " + activeChar.emoji + "\n\nSchritt 3/5: Soll das Add-on „Live-Terminkalender mit Echtzeit-Abgleich“ mit eingeplant werden (Ja/Nein) – und habt ihr schon eine eigene Domain & E-Mail?";
-          },
-          apply: function (answer) {
-            const lower = answer.toLowerCase();
-            const calEl = document.getElementById("fAddCalendar");
-            const domEl = document.getElementById("fDomainStatus");
-            if (calEl) {
-              if (/\b(ja|gerne|mit|kalender|dazu)\b/.test(lower) && !/\b(kein|ohne|nein)\b/.test(lower)) {
-                calEl.checked = true;
-              } else if (/\b(nein|ohne|kein)\b/.test(lower)) {
-                calEl.checked = false;
-              }
-            }
-            if (domEl) {
-              if (lower.includes("nur domain")) domEl.value = "Nur Domain vorhanden";
-              else if (lower.includes("nein") || lower.includes("keine")) domEl.value = "Nein, wird noch benötigt";
-              else if (lower.includes("unsicher")) domEl.value = "Unsicher – bitte gemeinsam prüfen";
-              else if (lower.includes("ja") || lower.includes("vorhanden")) domEl.value = "Ja, Domain & E-Mail sind vorhanden";
-            }
-          }
-        },
-        {
-          id: "timelineAndLegal",
-          question: function () {
-            return "Super! " + activeChar.emoji + "\n\nSchritt 4/5: Wann möchtet ihr ungefähr starten – und liegen Impressum & Datenschutzerklärung schon vor oder wünscht ihr euch unsere Hilfestellung beim Weg dorthin?";
-          },
-          apply: function (answer) {
-            const lower = answer.toLowerCase();
-            const timeEl = document.getElementById("fTimeline");
-            const legalEl = document.getElementById("fLegalTexts");
-            if (timeEl) {
-              if (lower.includes("woche")) timeEl.value = "In den nächsten 2–4 Wochen";
-              else if (lower.includes("beraten") || lower.includes("unverbindlich")) timeEl.value = "Erst einmal unverbindlich beraten lassen";
-              else timeEl.value = "So schnell wie möglich";
-            }
-            if (legalEl) {
-              if (lower.includes("vorhanden") || lower.includes("haben wir") || lower.includes("ja")) {
-                legalEl.value = "Bereits vorhanden (zur technischen Einbindung)";
-              } else {
-                legalEl.value = "Unterstützung beim Weg dorthin gewünscht (ohne Rechtsberatung)";
-              }
-            }
-          }
-        },
-        {
-          id: "goals",
-          question: function () {
-            return "Fast geschafft! " + activeChar.emoji + "\n\nSchritt 5/5: Was ist dein wichtigstes Ziel oder gibt es noch besondere Wünsche/Fragen vorab (z. B. weniger verpasste Anrufe, bestimmte Aufgaben für deinen KI-Berater)?";
-          },
-          apply: function (answer) {
-            const notesEl = document.getElementById("fNotes");
-            if (notesEl) notesEl.value = answer;
-            const b2bEl = document.getElementById("fB2BConfirm");
-            const privEl = document.getElementById("fPrivacyConfirm");
-            if (b2bEl) b2bEl.checked = true;
-            if (privEl) privEl.checked = true;
-          }
-        }
-      ];
-
-      function startGuidedFormWizard() {
-        if (!chatWindow) return;
-        chatWindow.classList.add("open");
-        wizardActive = true;
-        wizardStep = 0;
-        const selectedPkg = document.getElementById("fPackage") ? document.getElementById("fPackage").value : "Paket 1: Starter";
-        if (chatMessages) chatMessages.innerHTML = "";
-        appendMsg(WIZARD_STEPS[0].question(selectedPkg), "bot");
-        if (chatInput) {
-          chatInput.value = "";
-          setTimeout(function () { chatInput.focus(); }, 60);
-        }
-      }
-
-      if (chatLauncher) {
-        chatLauncher.addEventListener("click", function () {
-          chatWindow.classList.toggle("open");
-        });
-      }
-      if (chatClose) {
-        chatClose.addEventListener("click", function () {
-          chatWindow.classList.remove("open");
-        });
-      }
-      if (openChatFromFormBtn) {
-        openChatFromFormBtn.addEventListener("click", startGuidedFormWizard);
-      }
-
-      function extractStreamDelta(rawChunk) {
-        let out = "";
-        const lines = rawChunk.split("\n");
-        for (const line of lines) {
-          const trimmed = line.trim();
-          if (!trimmed.startsWith("data:")) continue;
-          const payload = trimmed.slice(5).trim();
-          if (!payload || payload === "[DONE]") continue;
-          try {
-            const parsed = JSON.parse(payload);
-            if (typeof parsed?.text === "string") out += parsed.text;
-            else if (parsed?.candidates?.[0]?.content?.parts?.[0]?.text) out += parsed.candidates[0].content.parts[0].text;
-          } catch (e) {}
-        }
-        return out;
-      }
-
-      if (chatForm && chatInput) {
-        chatForm.addEventListener("submit", async function (e) {
-          e.preventDefault();
-          const text = chatInput.value.trim();
-          if (!text || (chatSend && chatSend.disabled)) return;
-          chatInput.value = "";
-          appendMsg(text, "user");
-
-          /* Wenn der Schritt-für-Schritt-Assistent aktiv ist, direkt nächstes Feld abfragen & ausfüllen */
-          if (wizardActive && wizardStep < WIZARD_STEPS.length) {
-            WIZARD_STEPS[wizardStep].apply(text);
-            wizardStep++;
-
-            if (wizardStep < WIZARD_STEPS.length) {
-              appendMsg(WIZARD_STEPS[wizardStep].question(), "bot");
-            } else {
-              wizardActive = false;
-              appendMsg(
-                "Perfekt – ich habe deine Angaben direkt ins Formular übertragen! " + activeChar.emoji + "\n\nPrüfe oben noch kurz deine Daten und klicke dann auf „📩 Anfrage per E-Mail senden“ oder „💬 Per WhatsApp senden“. Falls du noch eine Frage hast, stell sie mir gerne hier.",
-                "bot"
-              );
-            }
-            return;
-          }
-
-          contents.push({ role: "user", parts: [{ text: text }] });
-          if (chatSend) chatSend.disabled = true;
-          const botBubble = appendMsg("...", "bot");
-          let fullRawReply = "";
-          let buffer = "";
-
-          try {
-            const res = await fetch("/api/chat", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                character: activeChar.name.toLowerCase(),
-                characterName: activeChar.name,
-                systemPrompt: "Du bist " + activeChar.name + " bei der KAI Agentur. Dein Stil ist " + activeChar.style + ". Beantworte Fragen zur Projektanfrage kurz und klar.",
-                contents: contents
-              })
-            });
-
-            if (!res.ok) throw new Error("HTTP " + res.status);
-
-            if (res.body && typeof res.body.getReader === "function") {
-              const reader = res.body.getReader();
-              const decoder = new TextDecoder();
-              while (true) {
-                const { done, value } = await reader.read();
-                if (done) break;
-                buffer += decoder.decode(value, { stream: true });
-                const blocks = buffer.split("\n\n");
-                buffer = blocks.pop() || "";
-                for (const block of blocks) {
-                  const delta = extractStreamDelta(block);
-                  if (delta) {
-                    fullRawReply += delta;
-                    const vis = fullRawReply.replace(/\[{1,2}LEAD\|[^\]]*\]{1,2}/g, "").trim();
-                    if (botBubble && vis) {
-                      botBubble.textContent = vis;
-                      chatMessages.scrollTop = chatMessages.scrollHeight;
-                    }
-                  }
-                }
-              }
-            } else {
-              const raw = await res.text();
-              fullRawReply = extractStreamDelta(raw) || raw;
-            }
-
-            const cleanReply = fullRawReply.replace(/\[{1,2}LEAD\|[^\]]*\]{1,2}/g, "").trim();
-            if (botBubble) botBubble.textContent = cleanReply || "Danke für deine Nachricht!";
-            contents.push({ role: "model", parts: [{ text: cleanReply }] });
-          } catch (err) {
-            if (botBubble) botBubble.textContent = "Kurze Störung im Chat. Schreib uns gern per E-Mail oder WhatsApp.";
-          } finally {
-            if (chatSend) chatSend.disabled = false;
-          }
-        });
-      }
-
-      const pkgSelect = document.getElementById("fPackage");
-      const addCalCheckbox = document.getElementById("fAddCalendar");
-      const calAddonBox = document.getElementById("calendarAddonBox");
-      const form = document.getElementById("kaiPrePurchaseForm");
-      const sendWhatsAppBtn = document.getElementById("sendWhatsAppBtn");
-
-      function updateFormState() {
-        const val = pkgSelect ? pkgSelect.value : "";
-        const isOnlyCalendar = val.startsWith("Add-on: Live-Terminkalender");
-        if (isOnlyCalendar) {
-          if (addCalCheckbox) addCalCheckbox.checked = true;
-          if (calAddonBox) calAddonBox.style.display = "none";
-        } else if (calAddonBox) {
-          calAddonBox.style.display = "block";
-        }
-      }
-
-      function buildSummaryText() {
-        const pkg = document.getElementById("fPackage").value;
-        const name = document.getElementById("fName").value.trim();
-        const company = document.getElementById("fCompany").value.trim();
-        const email = document.getElementById("fEmail").value.trim();
-        const phone = document.getElementById("fPhone").value.trim();
-        const website = document.getElementById("fWebsite").value.trim();
-        const hasCal = document.getElementById("fAddCalendar").checked;
-        const domainStatus = document.getElementById("fDomainStatus").value;
-        const timeline = document.getElementById("fTimeline").value;
-        const legalTexts = document.getElementById("fLegalTexts").value;
-        const sectorRules = document.getElementById("fSectorRules").value;
-        const notes = document.getElementById("fNotes").value.trim();
-
-        return [
-          "Neue Projektanfrage – KAI Agentur:",
-          "- Gewünschtes Angebot: " + pkg,
-          "- Live-Terminkalender mit Echtzeit-Abgleich (+490 € einmalig | +39 € / Monat): " + (hasCal ? "Ja" : "Nein"),
-          "- Name / Position: " + (name || "-"),
-          "- Unternehmen & Branche: " + (company || "-"),
-          "- E-Mail: " + (email || "-"),
-          "- Telefon / WhatsApp: " + (phone || "-"),
-          "- Bestehende Website: " + (website || "-"),
-          "- Domain & E-Mail-Status: " + domainStatus,
-          "- Gewünschter Start: " + timeline,
-          "- Impressum & Datenschutzerklärung: " + legalTexts,
-          "- Branchenspezifische Pflichtangaben: " + sectorRules,
-          "- B2B & Datenschutz bestätigt: Ja",
-          "- Ziele / Fragen: " + (notes || "-")
-        ].join("\n");
-      }
-
-      if (pkgSelect) pkgSelect.addEventListener("change", updateFormState);
-
-      if (form) {
-        form.addEventListener("submit", function (e) {
-          e.preventDefault();
-          const summary = buildSummaryText();
-          const subject = encodeURIComponent("Projektanfrage: " + document.getElementById("fPackage").value);
-          const body = encodeURIComponent(summary);
-          window.location.href = "mailto:kai.agentur@gmail.com?subject=" + subject + "&body=" + body;
-        });
-      }
-
-      if (sendWhatsAppBtn && form) {
-        sendWhatsAppBtn.addEventListener("click", function () {
-          if (!form.reportValidity()) return;
-          const summary = buildSummaryText();
-          window.open("https://wa.me/491784919319?text=" + encodeURIComponent(summary), "_blank", "noopener,noreferrer");
-        });
-      }
-
-      updateFormState();
-    })();
-  </script>
-</body>
-</html>
+            const emailMatch = answer.match(/
