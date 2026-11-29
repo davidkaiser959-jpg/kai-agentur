@@ -563,7 +563,15 @@
       font-size: 0.94rem;
       font-weight: 750;
       color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .form-status {
+      font-size: 0.9rem;
+      font-weight: 750;
+      color: #fda4af;
       margin-bottom: 12px;
+      display: none;
     }
 
     .btn {
@@ -578,19 +586,24 @@
       border: 1px solid transparent;
       cursor: pointer;
       text-align: center;
+      transition: transform 0.15s ease;
     }
 
-    .btn-uv {
-      background: linear-gradient(135deg, var(--btn-grad-1) 0%, var(--btn-grad-2) 55%, var(--btn-grad-3) 100%);
-      color: #ffffff;
-      border-color: var(--accent-pink);
-      box-shadow: var(--glow);
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-email {
+      background: #ffffff;
+      color: var(--accent-dark);
+      border: 1px solid var(--card-border);
     }
 
     .btn-whatsapp {
-      background: rgba(37, 211, 102, 0.18);
+      background: rgba(37, 211, 102, 0.16);
       color: #eafff2;
-      border-color: rgba(37, 211, 102, 0.55);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      padding: 12px 18px;
     }
 
     .btn-uv-outline {
@@ -602,11 +615,8 @@
     .form-actions {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 12px;
-    }
-
-    .form-actions .btn {
-      flex: 1 1 220px;
     }
 
     footer {
@@ -870,7 +880,7 @@
       </div>
 
       <div class="form-wrap">
-        <form id="kaiPrePurchaseForm">
+        <form id="kaiPrePurchaseForm" novalidate>
           <!-- 1. Paket & Kontakt -->
           <div class="dynamic-panel">
             <div class="panel-title">1. Paketauswahl &amp; Kontaktdaten</div>
@@ -907,7 +917,7 @@
 
               <div class="form-group">
                 <label for="fPhone">Telefon / WhatsApp</label>
-                <input type="tel" id="fPhone" name="phone" placeholder="+49 ..." />
+                <input type="tel" id="fPhone" name="phone" placeholder="+491784919319" />
               </div>
 
               <div class="form-group full">
@@ -999,11 +1009,24 @@
             🔐 Sicherheitshinweis: Bitte trage hier niemals Passwörter ein. Du behältst jederzeit die volle Kontrolle über deine Zugänge – wir fragen niemals nach deinen Passwörtern. Rechtlicher Hinweis: Wir leisten keine Rechtsberatung, unterstützen dich aber gern beim Weg zu Impressum &amp; Datenschutzerklärung und übernehmen die technische Einbindung.
           </div>
 
-          <p class="submit-hint">📌 Hinweis: Bitte das Formular erst ausfüllen und dann per E-Mail oder WhatsApp abschicken.</p>
+          <p class="submit-hint">Bitte das Formular erst ausfüllen und dann abschicken.</p>
+          <div class="form-status" id="formStatusMsg" role="alert"></div>
 
           <div class="form-actions">
-            <button type="submit" id="sendEmailBtn" class="btn btn-uv">📩 Mit E-Mail senden</button>
-            <button type="button" id="sendWhatsAppBtn" class="btn btn-whatsapp">💬 Mit WhatsApp senden</button>
+            <button type="submit" id="sendEmailBtn" class="btn btn-email" aria-label="E-Mail senden">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--accent-dark);">
+                <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>E-Mail senden</span>
+            </button>
+
+            <button type="button" id="sendWhatsAppBtn" class="btn btn-whatsapp" aria-label="Per WhatsApp senden" title="Per WhatsApp senden">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="#25d366" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.89-9.88 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+              </svg>
+            </button>
+
             <button type="button" id="openChatFromFormBtn" class="btn btn-uv-outline">🤖 Mit KI-Berater ausfüllen</button>
           </div>
         </form>
@@ -1056,6 +1079,9 @@
 
   <script>
     (function () {
+      const TARGET_EMAIL = "kai.agentur@gmail.com";
+      const TARGET_WHATSAPP = "491784919319";
+
       document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
       document.addEventListener("gesturechange", function (e) { e.preventDefault(); }, { passive: false });
       document.addEventListener("gestureend", function (e) { e.preventDefault(); }, { passive: false });
@@ -1139,7 +1165,9 @@
       const addCalCheckbox = document.getElementById("fAddCalendar");
       const calAddonBox = document.getElementById("calendarAddonBox");
       const form = document.getElementById("kaiPrePurchaseForm");
+      const sendEmailBtn = document.getElementById("sendEmailBtn");
       const sendWhatsAppBtn = document.getElementById("sendWhatsAppBtn");
+      const statusMsg = document.getElementById("formStatusMsg");
 
       function updateFormState() {
         const val = pkgSelect ? pkgSelect.value : "";
@@ -1184,21 +1212,73 @@
         ].join("\n");
       }
 
+      function showStatusError(msg, focusEl) {
+        if (statusMsg) {
+          statusMsg.textContent = msg;
+          statusMsg.style.display = "block";
+        }
+        if (focusEl && typeof focusEl.focus === "function") {
+          focusEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(function () { focusEl.focus(); }, 180);
+        }
+      }
+
+      function clearStatusError() {
+        if (statusMsg) {
+          statusMsg.textContent = "";
+          statusMsg.style.display = "none";
+        }
+      }
+
       function validateFormBeforeSend() {
-        if (!form) return false;
-        if (typeof form.reportValidity === "function" && !form.reportValidity()) {
+        const nameEl = document.getElementById("fName");
+        const compEl = document.getElementById("fCompany");
+        const emailEl = document.getElementById("fEmail");
+        const b2bEl = document.getElementById("fB2BConfirm");
+        const privEl = document.getElementById("fPrivacyConfirm");
+
+        if (!nameEl.value.trim()) {
+          showStatusError("Bitte trage zuerst deinen Namen / deine Position ein.", nameEl);
           return false;
         }
-        const nameVal = document.getElementById("fName").value.trim();
-        const compVal = document.getElementById("fCompany").value.trim();
-        const emailVal = document.getElementById("fEmail").value.trim();
-        const b2bOk = document.getElementById("fB2BConfirm").checked;
-        const privOk = document.getElementById("fPrivacyConfirm").checked;
-        if (!nameVal || !compVal || !emailVal || !b2bOk || !privOk) {
-          alert("Bitte fülle zuerst alle Pflichtfelder aus und bestätige die Kontrollkästchen, bevor du die Anfrage abschickst.");
+        if (!compEl.value.trim()) {
+          showStatusError("Bitte trage zuerst dein Unternehmen & deine Branche ein.", compEl);
           return false;
         }
+        const emailVal = emailEl.value.trim();
+        if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          showStatusError("Bitte trage eine gültige E-Mail-Adresse ein.", emailEl);
+          return false;
+        }
+        if (!b2bEl.checked) {
+          showStatusError("Bitte bestätige zuerst, dass du als Unternehmer / Gewerbetreibender (§ 14 BGB) anfragst.", b2bEl);
+          return false;
+        }
+        if (!privEl.checked) {
+          showStatusError("Bitte bestätige zuerst die Einwilligung gemäß Datenschutzerklärung.", privEl);
+          return false;
+        }
+
+        clearStatusError();
         return true;
+      }
+
+      function triggerEmailSend() {
+        if (!validateFormBeforeSend()) return;
+        const summary = buildSummaryText();
+        const subject = encodeURIComponent("Projektanfrage: " + document.getElementById("fPackage").value);
+        const body = encodeURIComponent(summary);
+        window.location.href = "mailto:" + TARGET_EMAIL + "?subject=" + subject + "&body=" + body;
+      }
+
+      function triggerWhatsAppSend() {
+        if (!validateFormBeforeSend()) return;
+        const summary = buildSummaryText();
+        const waUrl = "https://wa.me/" + TARGET_WHATSAPP + "?text=" + encodeURIComponent(summary);
+        const win = window.open(waUrl, "_blank", "noopener,noreferrer");
+        if (!win) {
+          window.location.href = waUrl;
+        }
       }
 
       if (pkgSelect) pkgSelect.addEventListener("change", updateFormState);
@@ -1206,23 +1286,21 @@
       if (form) {
         form.addEventListener("submit", function (e) {
           e.preventDefault();
-          if (!validateFormBeforeSend()) return;
-          const summary = buildSummaryText();
-          const subject = encodeURIComponent("Projektanfrage: " + document.getElementById("fPackage").value);
-          const body = encodeURIComponent(summary);
-          window.location.href = "mailto:kai.agentur@gmail.com?subject=" + subject + "&body=" + body;
+          triggerEmailSend();
+        });
+      }
+
+      if (sendEmailBtn) {
+        sendEmailBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          triggerEmailSend();
         });
       }
 
       if (sendWhatsAppBtn) {
-        sendWhatsAppBtn.addEventListener("click", function () {
-          if (!validateFormBeforeSend()) return;
-          const summary = buildSummaryText();
-          const waUrl = "https://wa.me/491784919319?text=" + encodeURIComponent(summary);
-          const opened = window.open(waUrl, "_blank", "noopener,noreferrer");
-          if (!opened) {
-            window.location.href = waUrl;
-          }
+        sendWhatsAppBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          triggerWhatsAppSend();
         });
       }
 
@@ -1436,7 +1514,7 @@
             } else {
               wizardActive = false;
               appendMsg(
-                "Perfekt – ich habe deine Angaben direkt ins Formular übertragen! " + activeChar.emoji + "\n\nPrüfe oben noch kurz deine Daten und klicke dann auf „📩 Mit E-Mail senden“ oder „💬 Mit WhatsApp senden“. Falls du noch eine Frage hast, stell sie mir gerne hier.",
+                "Perfekt – ich habe deine Angaben direkt ins Formular übertragen! " + activeChar.emoji + "\n\nPrüfe oben noch kurz deine Daten und klicke dann auf „E-Mail senden“ oder auf das WhatsApp-Icon.",
                 "bot"
               );
             }
