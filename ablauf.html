@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Ablauf – KAI Agentur</title>
-  <meta name="description" content="So läuft dein Projekt bei der KAI Agentur ab: 15-Minuten-Gespräch, Live-Vorschau auf unserer Muster-Domain, Hilfe bei Rechtstexten und Livegang ohne Passwörter." />
+  <title>Sicherheit &amp; Vertrauen – KAI Agentur</title>
+  <meta name="description" content="Sicherheit & Vertrauen bei der KAI Agentur: Keine Passwörter nötig, volle Zugangskontrolle, Live-Vorschau über unsere Muster-Domain und Unterstützung bei Impressum & Datenschutzerklärung." />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://www.kai-agentur.de/ablauf.html" />
+  <link rel="canonical" href="https://www.kai-agentur.de/sicherheit-vertrauen.html" />
   <link rel="icon" type="image/jpeg" href="https://www.kai-agentur.de/bob.jpg" />
 
   <script>
@@ -204,8 +204,7 @@
     }
 
     html[data-theme="bob"] h1,
-    html[data-theme="bob"] h2,
-    html[data-theme="bob"] h3 {
+    html[data-theme="bob"] h2 {
       letter-spacing: -0.01em;
       font-weight: 850;
     }
@@ -375,8 +374,8 @@
 
     .page-head {
       text-align: center;
-      max-width: 800px;
-      margin: 0 auto 38px;
+      max-width: 780px;
+      margin: 0 auto 34px;
     }
 
     .page-head h1 {
@@ -395,65 +394,43 @@
       font-size: 1.06rem;
     }
 
-    .steps-timeline {
-      max-width: 900px;
+    .security-grid {
+      max-width: 960px;
       margin: 0 auto;
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 18px;
     }
 
-    .step-card {
+    .sec-card {
       background: var(--box-grad);
       border: 1px solid var(--card-border);
       border-radius: var(--radius);
       padding: 26px 24px;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38), var(--glow);
-      display: grid;
-      grid-template-columns: 52px 1fr;
-      gap: 18px;
-      align-items: flex-start;
     }
 
-    .step-num {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-3));
-      border: 1px solid var(--accent-pink);
-      color: #ffffff;
-      font-size: 1.2rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+    .sec-card.highlight {
+      grid-column: 1 / -1;
+      border-color: var(--accent-pink);
     }
 
-    .step-title {
-      font-family: var(--font-display);
-      font-size: 1.22rem;
+    .sec-title {
+      font-size: 1.18rem;
       font-weight: 850;
       color: #ffffff;
-      margin-bottom: 6px;
+      margin-bottom: 9px;
     }
 
-    .step-text {
+    .sec-text {
       color: var(--text);
       font-size: 0.97rem;
       line-height: 1.65;
     }
 
-    .step-meta {
-      margin-top: 8px;
-      font-size: 0.88rem;
-      color: var(--accent-bright);
-      font-weight: 700;
-    }
-
     .actions-row {
-      max-width: 900px;
-      margin: 28px auto 0;
+      max-width: 960px;
+      margin: 26px auto 0;
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
@@ -519,8 +496,8 @@
       font-weight: 650;
     }
 
-    @media (max-width: 600px) {
-      .step-card {
+    @media (max-width: 760px) {
+      .security-grid {
         grid-template-columns: 1fr;
       }
       .brand-sub {
@@ -562,7 +539,7 @@
           <div class="nav-dropdown" id="navDropdown" role="menu">
             <a href="index.html" role="menuitem">🏠 Startseite</a>
             <a href="ueber-uns.html" role="menuitem">✨ Über uns</a>
-            <a href="sicherheit-vertrauen.html" role="menuitem">🛡️ Sicherheit &amp; Vertrauen</a>
+            <a href="ablauf.html" role="menuitem">🧭 Ablauf</a>
             <a href="projektanfrage.html" role="menuitem">📝 Projektanfrage</a>
             <a href="impressum.html" role="menuitem">📄 Impressum</a>
             <a href="datenschutz.html" role="menuitem">🔒 Datenschutzerklärung</a>
@@ -575,58 +552,50 @@
   <main>
     <div class="container">
       <div class="page-head">
-        <h1>🧭 So läuft dein Projekt ab</h1>
-        <p>Transparent, schnell und ohne technischen Aufwand für dich – inklusive Live-Vorschau über unsere Muster-Domain.</p>
+        <h1>🛡️ Sicherheit &amp; Vertrauen</h1>
+        <p>Volle Kontrolle für dich, klare Abläufe und Schutz deiner Zugänge von Anfang an.</p>
       </div>
 
-      <div class="steps-timeline">
-        <div class="step-card">
-          <div class="step-num">1</div>
-          <div>
-            <h2 class="step-title">☕ Kurzes Gespräch &amp; Paketwahl (ca. 15 Minuten)</h2>
-            <p class="step-text">
-              Wir klären gemeinsam, welches Paket zu deinem Betrieb passt, wie dein Auftritt wirken soll und welche Aufgaben dein KI-Berater übernimmt – von Kundenfragen bis zur Terminabstimmung.
-            </p>
-            <div class="step-meta">Unverbindlich &amp; auf den Punkt</div>
-          </div>
+      <div class="security-grid">
+        <div class="sec-card highlight">
+          <div class="sec-title">🔐 Keine Passwörter nötig – deine Zugänge bleiben bei dir</div>
+          <p class="sec-text">
+            Wir fragen niemals nach deinen Passwörtern. Du behältst jederzeit die volle Hoheit über deine Konten, Domains und Systeme – statt Passwörter weiterzugeben, arbeiten wir mit klar abgestimmten Übergaben, Freigaben oder sauberen Schnittstellen.
+          </p>
         </div>
 
-        <div class="step-card">
-          <div class="step-num">2</div>
-          <div>
-            <h2 class="step-title">📄 Inhalte sammeln &amp; Hilfe bei Impressum &amp; Datenschutzerklärung</h2>
-            <p class="step-text">
-              Du schickst uns deine wichtigsten Infos, Leistungen oder Wünsche. Falls dir noch Impressum oder Datenschutzerklärung fehlen, stehen wir dir zur Seite und zeigen dir einfache Wege, wie du schnell an deine Rechtstexte kommst – die technische Einbindung übernehmen wir komplett.
-            </p>
-            <div class="step-meta">Keine Rechtsberatung, aber praktische Unterstützung beim Weg dorthin</div>
-          </div>
+        <div class="sec-card">
+          <div class="sec-title">🌐 Entwicklung über unsere Muster-Domain</div>
+          <p class="sec-text">
+            Bevor etwas auf deiner eigenen Domain live geht, siehst du den aktuellen Stand jederzeit über eine eigene Muster-Domain. Dort testest du Design, Inhalte und KI-Berater in Ruhe und gibst direkt Feedback.
+          </p>
         </div>
 
-        <div class="step-card">
-          <div class="step-num">3</div>
-          <div>
-            <h2 class="step-title">🎨 Live-Entwicklung auf unserer Muster-Domain</h2>
-            <p class="step-text">
-              Wir gestalten deine Website und richten deinen KI-Berater (sowie auf Wunsch den Live-Terminkalender mit Echtzeit-Abgleich) exakt auf deinen Betrieb und Tonfall ein. Du verfolgst den Fortschritt jederzeit live auf einer eigenen Muster-Domain, testest alles auf Handy und Desktop und gibst direkt Feedback.
-            </p>
-            <div class="step-meta">Kein Blindflug – du siehst jeden Schritt vorab</div>
-          </div>
+        <div class="sec-card">
+          <div class="sec-title">📅 Anfragen &amp; Live-Terminkalender</div>
+          <p class="sec-text">
+            Kundenanfragen werden zielgerichtet für Rückruf, Beratung oder Terminwünsche erfasst und per E-Mail weitergeleitet. Beim zubuchbaren Live-Terminkalender werden belegte Zeiten in Echtzeit abgeglichen, damit Telefon- und Team-Einträge Doppelbuchungen vermeiden.
+          </p>
         </div>
 
-        <div class="step-card">
-          <div class="step-num">4</div>
-          <div>
-            <h2 class="step-title">🚀 Feinschliff, Freigabe &amp; Livegang ohne Passwort-Weitergabe</h2>
-            <p class="step-text">
-              Nach deiner Freigabe geht deine Website oder dein KI-Berater sauber auf deiner eigenen Domain online. Du behältst jederzeit die volle Kontrolle über deine Zugänge – wir fragen niemals nach deinen Passwörtern.
-            </p>
-            <div class="step-meta">Solo KI-Bot in ca. 2–4 Werktagen einsatzbereit</div>
-          </div>
+        <div class="sec-card">
+          <div class="sec-title">✅ Zweckgebundene Verarbeitung &amp; keine Passwort-Eingabe</div>
+          <p class="sec-text">
+            Angaben aus Formularen und Chats dienen ausschließlich der Bearbeitung deiner Anfrage, Konfiguration und Projektumsetzung. Bitte trage in Formularen oder Chat-Fenstern grundsätzlich keine Passwörter oder sensiblen Zugangsdaten ein.
+          </p>
+        </div>
+
+        <div class="sec-card">
+          <div class="sec-title">📄 Impressum &amp; Datenschutzerklärung – Hilfe beim Weg dorthin</div>
+          <p class="sec-text">
+            Wir stehen dir zur Seite und zeigen dir einfache Wege, wie du schnell an dein eigenes Impressum und deine Datenschutzerklärung kommst – und übernehmen anschließend die technische Einbindung auf deiner Website. Eine eigene Rechtsberatung oder das Verfassen von Rechtstexten gehört nicht zum Leistungsumfang (unser KI-Berater auf der Startseite erklärt dir den Ablauf im Chat auf Nachfrage ebenfalls gern).
+          </p>
         </div>
       </div>
 
       <div class="actions-row">
-        <a href="sicherheit-vertrauen.html" class="btn btn-uv">🛡️ Weiter zu Sicherheit &amp; Vertrauen</a>
+        <a href="projektanfrage.html" class="btn btn-uv">📝 Projekt anfragen</a>
+        <a href="index.html" class="btn btn-uv-outline">🏠 Zurück zur Startseite</a>
       </div>
     </div>
   </main>
