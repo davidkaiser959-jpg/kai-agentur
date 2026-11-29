@@ -2,24 +2,12 @@
 <html lang="de" data-theme="kai">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Sicherheit &amp; Vertrauen – KAI Agentur</title>
-  <meta name="description" content="Sicherheit & Vertrauen bei der KAI Agentur: Keine Passwörter nötig, volle Zugangskontrolle, Live-Vorschau über unsere Muster-Domain und Unterstützung bei Impressum & Datenschutzerklärung." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Projektanfrage – KAI Agentur</title>
+  <meta name="description" content="Unverbindliche Projektanfrage für Website, 24/7 KI-Berater oder das Live-Terminkalender-Add-on mit Echtzeit-Abgleich." />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://www.kai-agentur.de/sicherheit-vertrauen.html" />
+  <link rel="canonical" href="https://www.kai-agentur.de/projektanfrage.html" />
   <link rel="icon" type="image/jpeg" href="https://www.kai-agentur.de/bob.jpg" />
-
-  <script>
-    (function () {
-      const ALLOWED_THEMES = ["kai", "luna", "bob", "nova", "kevin", "marcel"];
-      try {
-        const savedTheme = localStorage.getItem("kaiSelectedTheme");
-        if (savedTheme && ALLOWED_THEMES.includes(savedTheme)) {
-          document.documentElement.setAttribute("data-theme", savedTheme);
-        }
-      } catch (e) {}
-    })();
-  </script>
 
   <style>
     /* 1. KAI (Original UV / Agentur) */
@@ -39,6 +27,7 @@
       --btn-grad-2: #7e22ce;
       --btn-grad-3: #c026d3;
       --glow: 0 0 24px rgba(168, 85, 247, 0.55), 0 0 54px rgba(192, 132, 252, 0.25);
+      --ring-color: rgba(192, 132, 252, 0.42);
       --title-grad: linear-gradient(120deg, #ffffff 0%, #e9d5ff 35%, #c084fc 70%, #e879f9 100%);
       --body-bg:
         radial-gradient(circle at 50% 18%, rgba(147, 51, 234, 0.34) 0%, transparent 46%),
@@ -67,6 +56,7 @@
       --btn-grad-2: #0f766e;
       --btn-grad-3: #ec4899;
       --glow: 0 0 24px rgba(45, 212, 191, 0.45), 0 0 50px rgba(244, 114, 182, 0.18);
+      --ring-color: rgba(94, 234, 212, 0.42);
       --title-grad: linear-gradient(120deg, #ffffff 0%, #ccfbf1 38%, #5eead4 72%, #f9a8d4 100%);
       --body-bg:
         radial-gradient(circle at 50% 18%, rgba(20, 184, 166, 0.24) 0%, transparent 48%),
@@ -78,7 +68,7 @@
       --font-display: Georgia, "Times New Roman", serif;
     }
 
-    /* 3. BOB (Scharfe Display-Schrift) */
+    /* 3. BOB */
     html[data-theme="bob"] {
       --bg: #110f0d;
       --bg-soft: #1f1a16;
@@ -94,6 +84,7 @@
       --btn-grad-2: #c2410c;
       --btn-grad-3: #d97706;
       --glow: 0 0 22px rgba(234, 88, 12, 0.48), 0 0 46px rgba(245, 158, 11, 0.22);
+      --ring-color: rgba(245, 158, 11, 0.46);
       --title-grad: linear-gradient(120deg, #ffffff 0%, #fed7aa 38%, #fb923c 70%, #fbbf24 100%);
       --body-bg:
         radial-gradient(circle at 50% 18%, rgba(234, 88, 12, 0.24) 0%, transparent 48%),
@@ -121,6 +112,7 @@
       --btn-grad-2: #4d7c0f;
       --btn-grad-3: #06b6d4;
       --glow: 0 0 24px rgba(163, 230, 53, 0.45), 0 0 50px rgba(34, 211, 238, 0.24);
+      --ring-color: rgba(163, 230, 53, 0.45);
       --title-grad: linear-gradient(120deg, #ffffff 0%, #ecfccb 35%, #a3e635 68%, #22d3ee 100%);
       --body-bg:
         radial-gradient(circle at 50% 18%, rgba(132, 204, 22, 0.2) 0%, transparent 48%),
@@ -148,6 +140,7 @@
       --btn-grad-2: #be123c;
       --btn-grad-3: #eab308;
       --glow: 0 0 24px rgba(244, 63, 94, 0.5), 0 0 50px rgba(250, 204, 21, 0.22);
+      --ring-color: rgba(251, 113, 133, 0.45);
       --title-grad: linear-gradient(120deg, #ffffff 0%, #ffe4e6 35%, #fb7185 68%, #facc15 100%);
       --body-bg:
         radial-gradient(circle at 50% 18%, rgba(244, 63, 94, 0.26) 0%, transparent 48%),
@@ -175,6 +168,7 @@
       --btn-grad-2: #0369a1;
       --btn-grad-3: #f59e0b;
       --glow: 0 0 24px rgba(14, 165, 233, 0.48), 0 0 50px rgba(251, 191, 36, 0.22);
+      --ring-color: rgba(56, 189, 248, 0.44);
       --title-grad: linear-gradient(120deg, #ffffff 0%, #e0f2fe 36%, #38bdf8 68%, #fde68a 100%);
       --body-bg:
         radial-gradient(circle at 50% 18%, rgba(14, 165, 233, 0.26) 0%, transparent 48%),
@@ -192,12 +186,18 @@
       padding: 0;
     }
 
+    html,
+    body {
+      touch-action: pan-y;
+      overflow-x: clip;
+      -ms-touch-action: pan-y;
+    }
+
     body {
       font-family: var(--font-body);
       background: var(--body-bg);
       color: var(--text);
       line-height: 1.6;
-      overflow-x: hidden;
       padding-bottom: env(safe-area-inset-bottom);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
@@ -369,7 +369,7 @@
     }
 
     main {
-      padding: 54px 0 64px;
+      padding: 54px 0 104px;
     }
 
     .page-head {
@@ -394,46 +394,157 @@
       font-size: 1.06rem;
     }
 
-    .security-grid {
-      max-width: 960px;
+    .form-wrap {
+      max-width: 920px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .sec-card {
       background: var(--box-grad);
       border: 1px solid var(--card-border);
       border-radius: var(--radius);
-      padding: 26px 24px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38), var(--glow);
+      padding: 32px 26px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), var(--glow);
     }
 
-    .sec-card.highlight {
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
       grid-column: 1 / -1;
+    }
+
+    .form-group > label {
+      font-size: 0.92rem;
+      font-weight: 750;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      border-radius: min(14px, var(--radius));
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent-pink);
+      box-shadow: 0 0 14px var(--ring-color);
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .addon-toggle-box {
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      border: 1px solid var(--card-border);
+      border-radius: min(16px, var(--radius));
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      font-weight: 650;
+      color: var(--text);
+      font-size: 0.94rem;
+      line-height: 1.45;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      max-width: 20px;
+      margin-top: 2px;
+      padding: 0;
+      border-radius: 6px;
+      border: 1.5px solid var(--accent-bright);
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .checkbox-row input[type="checkbox"]:checked {
+      background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-3));
       border-color: var(--accent-pink);
     }
 
-    .sec-title {
-      font-size: 1.18rem;
-      font-weight: 850;
+    .checkbox-row input[type="checkbox"]:checked::after {
+      content: "✓";
       color: #ffffff;
-      margin-bottom: 9px;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1;
     }
 
-    .sec-text {
-      color: var(--text);
-      font-size: 0.97rem;
-      line-height: 1.65;
+    .addon-subnote {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 6px;
+      padding-left: 32px;
     }
 
-    .actions-row {
-      max-width: 960px;
-      margin: 26px auto 0;
+    .dynamic-panel {
+      background: color-mix(in srgb, var(--bg) 65%, transparent);
+      border: 1px solid var(--card-border);
+      border-radius: min(16px, var(--radius));
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 850;
+      color: var(--accent-bright);
+      margin-bottom: 12px;
+    }
+
+    .legal-checks {
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .security-note {
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
     }
 
     .btn {
@@ -441,12 +552,13 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 22px;
+      padding: 14px 22px;
       border-radius: min(14px, var(--radius));
       font-weight: 800;
       font-size: 0.96rem;
       border: 1px solid transparent;
       cursor: pointer;
+      text-align: center;
     }
 
     .btn-uv {
@@ -462,9 +574,19 @@
       border-color: var(--card-border);
     }
 
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .form-actions .btn {
+      flex: 1 1 220px;
+    }
+
     footer {
       border-top: 1px solid var(--card-border);
-      padding: 28px 0 40px;
+      padding: 28px 0 98px;
       color: var(--muted);
       font-size: 0.92rem;
     }
@@ -496,8 +618,170 @@
       font-weight: 650;
     }
 
-    @media (max-width: 760px) {
-      .security-grid {
+    /* Chat Bubble wie auf der Startseite */
+    .chat-launcher {
+      position: fixed;
+      right: 18px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      z-index: 60;
+      background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-3));
+      color: #fff;
+      border: 1px solid var(--accent-pink);
+      border-radius: 999px;
+      padding: 7px 18px 7px 8px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--glow);
+    }
+
+    .chat-launcher-avatar {
+      width: 36px;
+      height: 36px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+      flex-shrink: 0;
+      background: var(--bg-soft);
+    }
+
+    .chat-window {
+      position: fixed;
+      right: 16px;
+      bottom: calc(80px + env(safe-area-inset-bottom));
+      z-index: 65;
+      width: min(410px, calc(100vw - 24px));
+      height: min(540px, calc(100dvh - 108px));
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), var(--glow);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-window.open {
+      display: flex;
+    }
+
+    .chat-header {
+      padding: 12px 14px;
+      background: var(--card);
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chat-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+    }
+
+    .chat-header-avatar {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-pink);
+      flex-shrink: 0;
+      background: var(--bg-soft);
+    }
+
+    .chat-role-sub {
+      font-size: 0.76rem;
+      color: var(--accent-bright);
+      font-weight: 600;
+    }
+
+    .chat-close {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 11px 14px;
+      border-radius: 15px;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      word-wrap: break-word;
+      white-space: pre-line;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-3));
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px;
+      background: var(--card);
+      border-top: 1px solid var(--card-border);
+    }
+
+    .chat-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      color: #fff;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .chat-send {
+      background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-3));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-size: 0.94rem;
+      font-weight: 750;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 720px) {
+      .form-grid {
         grid-template-columns: 1fr;
       }
       .brand-sub {
@@ -530,7 +814,7 @@
           </svg>
         </a>
 
-        <div class="nav-menu-wrap">
+        <div class="nav-menu-wrap" id="navMenuWrap">
           <button type="button" class="nav-burger-btn" id="navMenuBtn" aria-expanded="false" aria-controls="navDropdown" aria-label="Menü öffnen">
             <span></span>
             <span></span>
@@ -553,51 +837,146 @@
   <main>
     <div class="container">
       <div class="page-head">
-        <h1>🛡️ Sicherheit &amp; Vertrauen</h1>
-        <p>Volle Kontrolle für dich, klare Abläufe und Schutz deiner Zugänge von Anfang an.</p>
+        <h1>📝 Projektanfrage</h1>
+        <p>Unverbindliche Bedarfs- &amp; Vorab-Klärung für deine Website, deinen 24/7 KI-Berater oder deinen Live-Terminkalender.</p>
       </div>
 
-      <div class="security-grid">
-        <div class="sec-card highlight">
-          <div class="sec-title">🔐 Keine Passwörter nötig – deine Zugänge bleiben bei dir</div>
-          <p class="sec-text">
-            Wir fragen niemals nach deinen Passwörtern. Du behältst jederzeit die volle Hoheit über deine Konten, Domains und Systeme – statt Passwörter weiterzugeben, arbeiten wir mit klar abgestimmten Übergaben, Freigaben oder sauberen Schnittstellen.
-          </p>
-        </div>
+      <div class="form-wrap">
+        <form id="kaiPrePurchaseForm">
+          <!-- 1. Paket & Kontakt -->
+          <div class="dynamic-panel">
+            <div class="panel-title">1. Paketauswahl &amp; Kontaktdaten</div>
+            <div class="form-grid" style="margin-bottom: 0;">
+              <div class="form-group full">
+                <label for="fPackage">Wofür interessierst du dich? *</label>
+                <select id="fPackage" name="package" required>
+                  <option value="Solo KI-Bot – für bestehende Website (490 € einmalig | 50 € / Monat)">Solo KI-Bot – für bestehende Website (490 € einmalig | 50 € / Monat)</option>
+                  <option value="Paket 1: Starter – Website & KI-Berater (990 € einmalig | 79 € / Monat)" selected>Paket 1: Starter – Website &amp; KI-Berater (990 € einmalig | 79 € / Monat)</option>
+                  <option value="Paket 2: Business – Website, KI & Design (1.690 € einmalig | 119 € / Monat)">Paket 2: Business – Website, KI &amp; Design (1.690 € einmalig | 119 € / Monat)</option>
+                  <option value="Paket 3: Premium – Plattform, KI & Priority (2.490 € einmalig | 159 € / Monat)">Paket 3: Premium – Plattform, KI &amp; Priority (2.490 € einmalig | 159 € / Monat)</option>
+                  <option value="Spezialpaket: Gastro & Pizza-Bestell-App">Spezialpaket: Gastro &amp; Pizza-Bestell-App</option>
+                  <option value="Add-on: Live-Terminkalender mit Echtzeit-Abgleich (490 € einmalig | 39 € / Monat)">Add-on: Live-Terminkalender mit Echtzeit-Abgleich (490 € einmalig | 39 € / Monat)</option>
+                  <option value="Solo-Website ohne KI (690 € einmalig | 39 € / Monat)">Solo-Website ohne KI (690 € einmalig | 39 € / Monat)</option>
+                  <option value="Einzelleistungen (Visitenkarten 99 € / Google & Maps 149 € / E-Mail-Design 199 €)">Einzelleistungen (Visitenkarten 99 € / Google &amp; Maps 149 € / E-Mail-Design 199 €)</option>
+                  <option value="Noch unsicher – bitte kurze Empfehlung">Noch unsicher – bitte kurze Empfehlung</option>
+                </select>
+              </div>
 
-        <div class="sec-card">
-          <div class="sec-title">🌐 Entwicklung über unsere Muster-Domain</div>
-          <p class="sec-text">
-            Bevor etwas auf deiner eigenen Domain live geht, siehst du den aktuellen Stand jederzeit über eine eigene Muster-Domain. Dort testest du Design, Inhalte und KI-Berater in Ruhe und gibst direkt Feedback.
-          </p>
-        </div>
+              <div class="form-group">
+                <label for="fName">Vor- und Nachname / Position *</label>
+                <input type="text" id="fName" name="name" placeholder="z. B. Max Mustermann, Inhaber" required />
+              </div>
 
-        <div class="sec-card">
-          <div class="sec-title">📅 Anfragen &amp; Live-Terminkalender</div>
-          <p class="sec-text">
-            Kundenanfragen werden zielgerichtet für Rückruf, Beratung oder Terminwünsche erfasst und per E-Mail weitergeleitet. Beim zubuchbaren Live-Terminkalender werden belegte Zeiten in Echtzeit abgeglichen, damit Telefon- und Team-Einträge Doppelbuchungen vermeiden.
-          </p>
-        </div>
+              <div class="form-group">
+                <label for="fCompany">Unternehmen &amp; Branche *</label>
+                <input type="text" id="fCompany" name="company" placeholder="z. B. Muster Praxis / Handwerksbetrieb" required />
+              </div>
 
-        <div class="sec-card">
-          <div class="sec-title">✅ Zweckgebundene Verarbeitung &amp; keine Passwort-Eingabe</div>
-          <p class="sec-text">
-            Angaben aus Formularen und Chats dienen ausschließlich der Bearbeitung deiner Anfrage, Konfiguration und Projektumsetzung. Bitte trage in Formularen oder Chat-Fenstern grundsätzlich keine Passwörter oder sensiblen Zugangsdaten ein.
-          </p>
-        </div>
+              <div class="form-group">
+                <label for="fEmail">E-Mail-Adresse *</label>
+                <input type="email" id="fEmail" name="email" placeholder="name@betrieb.de" required />
+              </div>
 
-        <div class="sec-card">
-          <div class="sec-title">📄 Impressum &amp; Datenschutzerklärung – Hilfe beim Weg dorthin</div>
-          <p class="sec-text">
-            Wir stehen dir zur Seite und zeigen dir einfache Wege, wie du schnell an dein eigenes Impressum und deine Datenschutzerklärung kommst – und übernehmen anschließend die technische Einbindung auf deiner Website. Eine eigene Rechtsberatung oder das Verfassen von Rechtstexten gehört nicht zum Leistungsumfang (unser KI-Berater auf der Startseite erklärt dir den Ablauf im Chat auf Nachfrage ebenfalls gern).
-          </p>
-        </div>
-      </div>
+              <div class="form-group">
+                <label for="fPhone">Telefon / WhatsApp</label>
+                <input type="tel" id="fPhone" name="phone" placeholder="+49 ..." />
+              </div>
 
-      <div class="actions-row">
-        <a href="projektanfrage.html" class="btn btn-uv">📝 Projekt anfragen</a>
-        <a href="ablauf.html" class="btn btn-uv-outline">🧭 Ablauf ansehen</a>
-        <a href="index.html" class="btn btn-uv-outline">🏠 Zurück zur Startseite</a>
+              <div class="form-group full">
+                <label for="fWebsite">Bestehende Website (falls vorhanden)</label>
+                <input type="url" id="fWebsite" name="website" placeholder="https://www.deine-seite.de" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Add-on Checkbox: Live-Terminkalender -->
+          <div class="addon-toggle-box" id="calendarAddonBox">
+            <label class="checkbox-row">
+              <input type="checkbox" id="fAddCalendar" name="addCalendar" />
+              <span>📅 Add-on „Live-Terminkalender mit Echtzeit-Abgleich“ direkt mit einplanen (+ 490 € einmalig | + 39 € / Monat)</span>
+            </label>
+            <div class="addon-subnote">
+              Feste Terminbuchung direkt über den KI-Bot. Wird am Telefon oder im Team manuell ein Termin eingetragen, blockiert das System den Zeitraum automatisch gegen Doppelbuchungen.
+            </div>
+          </div>
+
+          <!-- 2. Ausgangslage & Ziele -->
+          <div class="dynamic-panel">
+            <div class="panel-title">2. Ausgangslage &amp; Ziele</div>
+            <div class="form-grid" style="margin-bottom: 0;">
+              <div class="form-group">
+                <label for="fDomainStatus">Bestehende Domain &amp; E-Mail-Postfach vorhanden?</label>
+                <select id="fDomainStatus" name="domainStatus">
+                  <option value="Ja, Domain & E-Mail sind vorhanden">Ja, Domain &amp; E-Mail sind vorhanden</option>
+                  <option value="Nur Domain vorhanden">Nur Domain vorhanden</option>
+                  <option value="Nein, wird noch benötigt">Nein, wird noch benötigt</option>
+                  <option value="Unsicher – bitte gemeinsam prüfen">Unsicher – bitte gemeinsam prüfen</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="fTimeline">Gewünschter Start</label>
+                <select id="fTimeline" name="timeline">
+                  <option value="So schnell wie möglich">So schnell wie möglich</option>
+                  <option value="In den nächsten 2–4 Wochen">In den nächsten 2–4 Wochen</option>
+                  <option value="Erst einmal unverbindlich beraten lassen">Erst einmal unverbindlich beraten lassen</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label for="fNotes">Aktuelles Ziel, Problem oder Fragen vorab</label>
+                <textarea id="fNotes" name="notes" placeholder="z. B. Weniger verpasste Anrufe, automatische Terminvorbereitung, moderne Website mit Live-Vorschau auf Muster-Domain..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Rechtliche Vorab-Abklärung -->
+          <div class="dynamic-panel">
+            <div class="panel-title">3. Rechtliche Vorab-Abklärung</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fLegalTexts">Status Impressum &amp; Datenschutzerklärung</label>
+                <select id="fLegalTexts" name="legalTexts">
+                  <option value="Bereits vorhanden (zur technischen Einbindung)">Bereits vorhanden (zur technischen Einbindung)</option>
+                  <option value="Unterstützung beim Weg dorthin gewünscht (ohne Rechtsberatung)">Unterstützung beim Weg dorthin gewünscht (ohne Rechtsberatung)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="fSectorRules">Branchenspezifische Pflichtangaben nötig?</label>
+                <select id="fSectorRules" name="sectorRules">
+                  <option value="Nein / Standard-Gewerbe">Nein / Standard-Gewerbe</option>
+                  <option value="Ja – Kammer / Aufsichtsbehörde / Berufshaftpflicht">Ja – Kammer / Aufsichtsbehörde / Berufshaftpflicht</option>
+                  <option value="Ja – Gastronomie / Allergene / Lieferbedingungen">Ja – Gastronomie / Allergene / Lieferbedingungen</option>
+                  <option value="Ja – Medizin / Gesundheit / Heilmittelwerbegesetz">Ja – Medizin / Gesundheit / Heilmittelwerbegesetz</option>
+                  <option value="Unsicher – bitte kurz abstimmen">Unsicher – bitte kurz abstimmen</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="legal-checks">
+              <label class="checkbox-row">
+                <input type="checkbox" id="fB2BConfirm" required />
+                <span>Ich handle als Unternehmer, Freiberufler oder Gewerbetreibender (§ 14 BGB) bzw. im Auftrag eines Unternehmens. *</span>
+              </label>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="fPrivacyConfirm" required />
+                <span>Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage und Kontaktaufnahme gemäß Datenschutzerklärung verarbeitet werden. *</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="security-note">
+            🔐 Sicherheitshinweis: Bitte trage hier niemals Passwörter ein. Du behältst jederzeit die volle Kontrolle über deine Zugänge – wir fragen niemals nach deinen Passwörtern. Rechtlicher Hinweis: Wir leisten keine Rechtsberatung, unterstützen dich aber gern beim Weg zu Impressum &amp; Datenschutzerklärung und übernehmen die technische Einbindung.
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-uv">📩 Anfrage per E-Mail senden</button>
+            <button type="button" class="btn btn-uv-outline" id="sendWhatsAppBtn">💬 Per WhatsApp senden</button>
+            <button type="button" class="btn btn-uv-outline" id="openChatFromFormBtn">🤖 Mit KI-Berater ausfüllen</button>
+          </div>
+        </form>
       </div>
     </div>
   </main>
@@ -616,8 +995,94 @@
     </div>
   </footer>
 
+  <!-- Chat Bubble wie auf der Startseite -->
+  <button type="button" class="chat-launcher" id="chatLauncher" aria-label="Chat öffnen">
+    <img id="launcherAvatarImg" class="chat-launcher-avatar" src="./kai.png" alt="Kai Avatar" />
+    <span id="launcherLabel">Kai fragen 🤖</span>
+  </button>
+
+  <!-- Chat Fenster -->
+  <div class="chat-window" id="chatWindow" role="dialog" aria-label="Live Chat">
+    <div class="chat-header">
+      <div class="chat-title">
+        <img id="chatHeaderAvatar" class="chat-header-avatar" src="./kai.png" alt="Kai" />
+        <div>
+          <div id="chatHeaderName">Kai 🤖✨</div>
+          <div class="chat-role-sub" id="chatHeaderSub">● online · Klarer Fokus &amp; ruhige Führung</div>
+        </div>
+      </div>
+      <button type="button" class="chat-close" id="chatClose" aria-label="Chat schließen">✕</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">Willkommen bei der KAI Agentur. 🤖 Ich bin Kai – wir können deine Projektanfrage gerne direkt im Chat durchgehen. ✨</div>
+    </div>
+
+    <form class="chat-form" id="chatForm">
+      <input type="text" class="chat-input" id="chatInput" placeholder="Deine Nachricht an Kai..." autocomplete="off" required />
+      <button type="submit" class="chat-send" id="chatSend">Senden</button>
+    </form>
+  </div>
+
   <script>
     (function () {
+      document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
+      document.addEventListener("gesturechange", function (e) { e.preventDefault(); }, { passive: false });
+
+      const THEME_STORAGE_KEY = "kaiSelectedTheme";
+      function makeFallbackSvg(emoji, c1, c2) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <defs><radialGradient id="r" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="${c1}" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="${c2}" stop-opacity="0.4"/>
+          </radialGradient></defs>
+          <rect width="120" height="120" rx="60" fill="url(#r)"/>
+          <text x="60" y="74" font-size="52" text-anchor="middle">${emoji}</text>
+        </svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      const CHARACTERS = {
+        kai:    { name: "Kai",    emoji: "🤖", badge: "Kai 🤖✨", subLine: "● online · Klarer Fokus & ruhige Führung",        avatar: "./kai.png",    fallback: makeFallbackSvg("🤖", "#9333ea", "#120829") },
+        luna:   { name: "Luna",   emoji: "🌸", badge: "Luna 🌸📋", subLine: "● online · Ruhig, aufmerksam & verbindlich",         avatar: "./luna.png",   fallback: makeFallbackSvg("🌸", "#0d9488", "#0e2422") },
+        bob:    { name: "Bob",    emoji: "🛠️", badge: "Bob 🛠️💪", subLine: "● online · Direkt, pragmatisch & auf den Punkt",     avatar: "./bob.jpg",    fallback: makeFallbackSvg("🛠️", "#ea580c", "#1f1a16") },
+        nova:   { name: "Nova",   emoji: "🚀", badge: "Nova 🚀⚡", subLine: "● online · Frisch, neugierig & zügig",               avatar: "./nova.png",   fallback: makeFallbackSvg("🚀", "#65a30d", "#0b161e") },
+        kevin:  { name: "Kevin",  emoji: "😎", badge: "Kevin 😎🎯", subLine: "● online · Entspannt, trocken & unkompliziert",     avatar: "./kevin.png",  fallback: makeFallbackSvg("😎", "#e11d48", "#220834") },
+        marcel: { name: "Marcel", emoji: "🤝", badge: "Marcel 🤝📌", subLine: "● online · Verbindlich, dranbleibend & lösungsorientiert", avatar: "./marcel.png", fallback: makeFallbackSvg("🤝", "#0284c7", "#0c213b") }
+      };
+
+      let activeChar = CHARACTERS.kai;
+      try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        if (saved && CHARACTERS[saved]) {
+          document.documentElement.setAttribute("data-theme", saved);
+          activeChar = CHARACTERS[saved];
+        }
+      } catch (e) {}
+
+      function applyAvatar(imgEl, charObj) {
+        if (!imgEl || !charObj) return;
+        imgEl.onerror = function () {
+          imgEl.onerror = null;
+          imgEl.src = charObj.fallback;
+        };
+        imgEl.src = charObj.avatar;
+      }
+
+      const launcherAvatarImg = document.getElementById("launcherAvatarImg");
+      const launcherLabel = document.getElementById("launcherLabel");
+      const chatHeaderAvatar = document.getElementById("chatHeaderAvatar");
+      const chatHeaderName = document.getElementById("chatHeaderName");
+      const chatHeaderSub = document.getElementById("chatHeaderSub");
+      const chatInput = document.getElementById("chatInput");
+
+      applyAvatar(launcherAvatarImg, activeChar);
+      applyAvatar(chatHeaderAvatar, activeChar);
+      if (launcherLabel) launcherLabel.textContent = activeChar.name + " fragen " + activeChar.emoji;
+      if (chatHeaderName) chatHeaderName.textContent = activeChar.badge;
+      if (chatHeaderSub) chatHeaderSub.textContent = activeChar.subLine;
+      if (chatInput) chatInput.placeholder = "Deine Nachricht an " + activeChar.name + "...";
+
       const navMenuBtn = document.getElementById("navMenuBtn");
       const navDropdown = document.getElementById("navDropdown");
       if (navMenuBtn && navDropdown) {
@@ -633,6 +1098,154 @@
           }
         });
       }
+
+      const chatLauncher = document.getElementById("chatLauncher");
+      const chatWindow = document.getElementById("chatWindow");
+      const chatClose = document.getElementById("chatClose");
+      const chatForm = document.getElementById("chatForm");
+      const chatMessages = document.getElementById("chatMessages");
+      const chatSend = document.getElementById("chatSend");
+      const openChatFromFormBtn = document.getElementById("openChatFromFormBtn");
+      const contents = [];
+
+      function openChat(prefill) {
+        if (!chatWindow) return;
+        chatWindow.classList.add("open");
+        if (chatInput) {
+          if (prefill) chatInput.value = prefill;
+          setTimeout(function () { chatInput.focus(); }, 60);
+        }
+      }
+
+      if (chatLauncher) {
+        chatLauncher.addEventListener("click", function () {
+          chatWindow.classList.toggle("open");
+        });
+      }
+      if (chatClose) {
+        chatClose.addEventListener("click", function () {
+          chatWindow.classList.remove("open");
+        });
+      }
+      if (openChatFromFormBtn) {
+        openChatFromFormBtn.addEventListener("click", function () {
+          const selectedPkg = document.getElementById("fPackage") ? document.getElementById("fPackage").value : "";
+          openChat("Mit KI-Berater ausfüllen" + (selectedPkg ? " – " + selectedPkg : ""));
+        });
+      }
+
+      function appendMsg(text, sender) {
+        if (!chatMessages) return null;
+        const div = document.createElement("div");
+        div.className = "msg " + sender;
+        div.textContent = text;
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        return div;
+      }
+
+      if (chatForm && chatInput) {
+        chatForm.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const text = chatInput.value.trim();
+          if (!text || (chatSend && chatSend.disabled)) return;
+          chatInput.value = "";
+          appendMsg(text, "user");
+          contents.push({ role: "user", parts: [{ text: text }] });
+          if (chatSend) chatSend.disabled = true;
+          const botBubble = appendMsg("...", "bot");
+          try {
+            const res = await fetch("/api/chat", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                character: activeChar.name.toLowerCase(),
+                characterName: activeChar.name,
+                contents: contents
+              })
+            });
+            const data = await res.json().catch(function () { return {}; });
+            const reply = (data.reply || data.text || "Danke für deine Nachricht – melde dich gern direkt per E-Mail oder WhatsApp.").replace(/\[{1,2}LEAD\|[^\]]*\]{1,2}/g, "").trim();
+            if (botBubble) botBubble.textContent = reply;
+            contents.push({ role: "model", parts: [{ text: reply }] });
+          } catch (err) {
+            if (botBubble) botBubble.textContent = "Kurze Störung im Chat. Schreib uns gern per E-Mail oder WhatsApp.";
+          } finally {
+            if (chatSend) chatSend.disabled = false;
+          }
+        });
+      }
+
+      const pkgSelect = document.getElementById("fPackage");
+      const addCalCheckbox = document.getElementById("fAddCalendar");
+      const calAddonBox = document.getElementById("calendarAddonBox");
+      const form = document.getElementById("kaiPrePurchaseForm");
+      const sendWhatsAppBtn = document.getElementById("sendWhatsAppBtn");
+
+      function updateFormState() {
+        const val = pkgSelect ? pkgSelect.value : "";
+        const isOnlyCalendar = val.startsWith("Add-on: Live-Terminkalender");
+        if (isOnlyCalendar) {
+          if (addCalCheckbox) addCalCheckbox.checked = true;
+          if (calAddonBox) calAddonBox.style.display = "none";
+        } else if (calAddonBox) {
+          calAddonBox.style.display = "block";
+        }
+      }
+
+      function buildSummaryText() {
+        const pkg = document.getElementById("fPackage").value;
+        const name = document.getElementById("fName").value.trim();
+        const company = document.getElementById("fCompany").value.trim();
+        const email = document.getElementById("fEmail").value.trim();
+        const phone = document.getElementById("fPhone").value.trim();
+        const website = document.getElementById("fWebsite").value.trim();
+        const hasCal = document.getElementById("fAddCalendar").checked;
+        const domainStatus = document.getElementById("fDomainStatus").value;
+        const timeline = document.getElementById("fTimeline").value;
+        const legalTexts = document.getElementById("fLegalTexts").value;
+        const sectorRules = document.getElementById("fSectorRules").value;
+        const notes = document.getElementById("fNotes").value.trim();
+
+        return [
+          "Neue Projektanfrage – KAI Agentur:",
+          "- Gewünschtes Angebot: " + pkg,
+          "- Live-Terminkalender mit Echtzeit-Abgleich (+490 € einmalig | +39 € / Monat): " + (hasCal ? "Ja" : "Nein"),
+          "- Name / Position: " + (name || "-"),
+          "- Unternehmen & Branche: " + (company || "-"),
+          "- E-Mail: " + (email || "-"),
+          "- Telefon / WhatsApp: " + (phone || "-"),
+          "- Bestehende Website: " + (website || "-"),
+          "- Domain & E-Mail-Status: " + domainStatus,
+          "- Gewünschter Start: " + timeline,
+          "- Impressum & Datenschutzerklärung: " + legalTexts,
+          "- Branchenspezifische Pflichtangaben: " + sectorRules,
+          "- B2B & Datenschutz bestätigt: Ja",
+          "- Ziele / Fragen: " + (notes || "-")
+        ].join("\n");
+      }
+
+      if (pkgSelect) pkgSelect.addEventListener("change", updateFormState);
+
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const summary = buildSummaryText();
+          const subject = encodeURIComponent("Projektanfrage: " + document.getElementById("fPackage").value);
+          const body = encodeURIComponent(summary);
+          window.location.href = "mailto:kai.agentur@gmail.com?subject=" + subject + "&body=" + body;
+        });
+      }
+
+      if (sendWhatsAppBtn && form) {
+        sendWhatsAppBtn.addEventListener("click", function () {
+          if (!form.reportValidity()) return;
+          const summary = buildSummaryText();
+          window.open("https://wa.me/491784919319?text=" + encodeURIComponent(summary), "_blank", "noopener,noreferrer");
+        });
+      }
+
+      updateFormState();
     })();
   </script>
 </body>
