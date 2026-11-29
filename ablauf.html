@@ -9,6 +9,18 @@
   <link rel="canonical" href="https://www.kai-agentur.de/ablauf.html" />
   <link rel="icon" type="image/jpeg" href="https://www.kai-agentur.de/bob.jpg" />
 
+  <script>
+    (function () {
+      const ALLOWED_THEMES = ["kai", "luna", "bob", "nova", "kevin", "marcel"];
+      try {
+        const savedTheme = localStorage.getItem("kaiSelectedTheme");
+        if (savedTheme && ALLOWED_THEMES.includes(savedTheme)) {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <style>
     /* 1. KAI (Original UV / Agentur) */
     :root,
@@ -66,7 +78,7 @@
       --font-display: Georgia, "Times New Roman", serif;
     }
 
-    /* 3. BOB */
+    /* 3. BOB (Scharfe Display-Schrift) */
     html[data-theme="bob"] {
       --bg: #110f0d;
       --bg-soft: #1f1a16;
@@ -451,6 +463,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       padding: 13px 22px;
       border-radius: min(14px, var(--radius));
       font-weight: 800;
@@ -550,7 +563,7 @@
             <a href="index.html" role="menuitem">🏠 Startseite</a>
             <a href="ueber-uns.html" role="menuitem">✨ Über uns</a>
             <a href="ablauf.html" role="menuitem">🧭 Ablauf</a>
-            <a href="formulare.html" role="menuitem">📝 Formulare</a>
+            <a href="projektanfrage.html" role="menuitem">📝 Projektanfrage</a>
             <a href="sicherheit-vertrauen.html" role="menuitem">🛡️ Sicherheit &amp; Vertrauen</a>
             <a href="impressum.html" role="menuitem">📄 Impressum</a>
             <a href="datenschutz.html" role="menuitem">🔒 Datenschutzerklärung</a>
@@ -614,7 +627,7 @@
       </div>
 
       <div class="actions-row">
-        <a href="formulare.html" class="btn btn-uv">📝 Projekt anfragen</a>
+        <a href="projektanfrage.html" class="btn btn-uv">📝 Projekt anfragen</a>
         <a href="sicherheit-vertrauen.html" class="btn btn-uv-outline">🛡️ Sicherheit &amp; Vertrauen</a>
         <a href="index.html" class="btn btn-uv-outline">🏠 Zurück zur Startseite</a>
       </div>
@@ -627,7 +640,7 @@
       <nav class="footer-links" aria-label="Fußzeilen-Navigation">
         <a href="ueber-uns.html" class="footer-tab">✨ Über uns</a>
         <a href="ablauf.html" class="footer-tab">🧭 Ablauf</a>
-        <a href="formulare.html" class="footer-tab">📝 Formulare</a>
+        <a href="projektanfrage.html" class="footer-tab">📝 Projektanfrage</a>
         <a href="sicherheit-vertrauen.html" class="footer-tab">🛡️ Sicherheit &amp; Vertrauen</a>
         <a href="impressum.html" class="footer-tab">📄 Impressum</a>
         <a href="datenschutz.html" class="footer-tab">🔒 Datenschutzerklärung</a>
@@ -637,15 +650,6 @@
 
   <script>
     (function () {
-      const THEME_STORAGE_KEY = "kaiSelectedTheme";
-      const validThemes = ["kai", "luna", "bob", "nova", "kevin", "marcel"];
-      try {
-        const saved = localStorage.getItem(THEME_STORAGE_KEY);
-        if (saved && validThemes.includes(saved)) {
-          document.documentElement.setAttribute("data-theme", saved);
-        }
-      } catch (e) {}
-
       const navMenuBtn = document.getElementById("navMenuBtn");
       const navDropdown = document.getElementById("navDropdown");
       if (navMenuBtn && navDropdown) {
