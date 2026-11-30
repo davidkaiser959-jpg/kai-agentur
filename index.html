@@ -26,7 +26,7 @@
       {
         "@type": "ProfessionalService",
         "name": "KAI Agentur",
-        "description": "Erstellung moderner Websites, individueller 24/7 KI-Berater und Live-Terminkalender mit Echtzeit-Abgleich.",
+        "description": "Erstellung moderner Websites, individueller 24/7 KI-Berater und Live-Terminkalender-App mit Echtzeit-Abgleich.",
         "url": "https://www.kai-agentur.de/",
         "email": "kai.agentur@gmail.com",
         "telephone": "+491784919319",
@@ -1009,7 +1009,7 @@
 
     /* Sections & Cards */
     section {
-      padding: 52px 0;
+      padding: 56px 0;
     }
 
     .section-head {
@@ -1034,7 +1034,7 @@
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 22px;
     }
 
     .card {
@@ -1076,24 +1076,24 @@
       font-size: 0.96rem;
     }
 
-    /* Aufklapp-Pfeil für Pakete & Preise */
+    /* Aufklapp-Pfeil für Pakete & Preise (anfangs geschlossen) */
     .pricing-toggle-wrap {
       display: flex;
       justify-content: center;
-      margin-bottom: 24px;
+      margin-bottom: 12px;
     }
 
     .pricing-arrow-btn {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 12px 22px;
+      gap: 12px;
+      padding: 14px 26px;
       border-radius: 999px;
-      background: color-mix(in srgb, var(--accent) 22%, var(--bg-soft));
+      background: color-mix(in srgb, var(--accent) 24%, var(--bg-soft));
       border: 1px solid var(--accent-pink);
       color: #ffffff;
       font-family: var(--font-display);
-      font-size: 0.98rem;
+      font-size: 1.02rem;
       font-weight: 850;
       cursor: pointer;
       box-shadow: var(--glow);
@@ -1109,12 +1109,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-3));
       color: #ffffff;
-      font-size: 1rem;
+      font-size: 1.05rem;
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -1127,35 +1127,39 @@
       grid-template-rows: 1fr;
       opacity: 1;
       transform: translateY(0);
-      transition: grid-template-rows 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.35s ease,
-                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      margin-top: 32px;
+      transition: grid-template-rows 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.38s ease,
+                  transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                  margin-top 0.45s ease;
     }
 
     .pricing-collapsible.is-collapsed {
       grid-template-rows: 0fr;
       opacity: 0;
-      transform: translateY(-10px);
+      transform: translateY(-12px);
+      margin-top: 0;
       pointer-events: none;
     }
 
     .pricing-collapsible-inner {
       overflow: hidden;
+      padding: 4px 2px 12px;
     }
 
-    /* Solo KI-Bot: Schönes Blau + Berater-Bilder */
+    /* Solo KI-Bot: Schönes Blau + dynamisches Bild des gewählten Beraters */
     .offer-box {
       background: linear-gradient(155deg, rgba(14, 52, 118, 0.92), rgba(7, 22, 54, 0.96));
       border: 1px solid rgba(96, 165, 250, 0.55);
       border-radius: var(--radius);
-      padding: 30px 26px;
-      max-width: 1020px;
-      margin: 0 auto 40px;
+      padding: 34px 28px;
+      max-width: 1080px;
+      margin: 0 auto 64px;
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 26px;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 30px;
       align-items: center;
-      box-shadow: 0 18px 48px rgba(7, 24, 58, 0.55), 0 0 28px rgba(59, 130, 246, 0.28);
+      box-shadow: 0 20px 52px rgba(7, 24, 58, 0.58), 0 0 28px rgba(59, 130, 246, 0.28);
     }
 
     .offer-badge-blue {
@@ -1164,61 +1168,60 @@
       border: 1px solid rgba(147, 197, 253, 0.6);
     }
 
-    .solo-advisors-strip {
+    .solo-selected-advisor {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      margin-top: 18px;
-      padding: 12px 14px;
-      border-radius: min(14px, var(--radius));
-      background: rgba(9, 27, 64, 0.72);
-      border: 1px solid rgba(96, 165, 250, 0.35);
+      gap: 16px;
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: min(16px, var(--radius));
+      background: rgba(8, 25, 62, 0.78);
+      border: 1px solid rgba(96, 165, 250, 0.4);
     }
 
-    .solo-advisors-label {
-      font-size: 0.82rem;
-      font-weight: 750;
-      color: #bfdbfe;
-      width: 100%;
-    }
-
-    .solo-advisor-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px 4px 4px;
-      border-radius: 999px;
-      background: rgba(15, 42, 95, 0.75);
-      border: 1px solid rgba(147, 197, 253, 0.3);
-      font-size: 0.8rem;
-      font-weight: 750;
-      color: #eff6ff;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .solo-advisor-item:hover,
-    .solo-advisor-item.active {
-      border-color: #93c5fd;
-      background: rgba(37, 99, 235, 0.45);
-      transform: translateY(-1px);
-    }
-
-    .solo-advisor-item img {
-      width: 28px;
-      height: 28px;
+    .solo-selected-avatar {
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid #93c5fd;
+      border: 2px solid #93c5fd;
+      background: #0b1e46;
+      flex-shrink: 0;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    .solo-selected-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .solo-selected-kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #93c5fd;
+    }
+
+    .solo-selected-name {
+      font-size: 1.05rem;
+      font-weight: 850;
+      color: #ffffff;
+    }
+
+    .solo-selected-desc {
+      font-size: 0.86rem;
+      color: #dbeafe;
+      line-height: 1.45;
     }
 
     .offer-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 14px;
+      gap: 11px;
+      margin-top: 16px;
       color: var(--text);
       font-size: 0.96rem;
     }
@@ -1233,7 +1236,7 @@
       background: color-mix(in srgb, var(--bg) 78%, transparent);
       border: 1px solid var(--card-border);
       border-radius: min(18px, var(--radius));
-      padding: 22px;
+      padding: 24px 22px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -1241,12 +1244,12 @@
     }
 
     .price-panel-blue {
-      background: rgba(6, 20, 48, 0.82);
+      background: rgba(6, 20, 48, 0.84);
       border-color: rgba(96, 165, 250, 0.5);
     }
 
     .price-main {
-      font-size: 2.2rem;
+      font-size: 2.25rem;
       font-weight: 900;
       color: #fff;
       line-height: 1.15;
@@ -1271,7 +1274,7 @@
 
     .offer-cta {
       width: 100%;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
     .btn-blue {
@@ -1286,17 +1289,23 @@
       box-shadow: 0 0 30px rgba(96, 165, 250, 0.65);
     }
 
+    /* Die 3 Komplettpakete */
+    .packages-section-wrap {
+      max-width: 1120px;
+      margin: 0 auto 64px;
+    }
+
     .packages-head {
       text-align: center;
       max-width: 780px;
-      margin: 44px auto 26px;
+      margin: 0 auto 30px;
     }
 
     .packages-head h3 {
       font-family: var(--font-display);
-      font-size: clamp(1.4rem, 3.2vw, 1.95rem);
+      font-size: clamp(1.45rem, 3.2vw, 2rem);
       font-weight: 850;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .packages-head p {
@@ -1307,23 +1316,21 @@
     .packages-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      max-width: 1120px;
-      margin: 0 auto;
+      gap: 26px;
     }
 
     .pkg-card {
       background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: var(--radius);
-      padding: 26px 22px;
+      padding: 28px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
     }
 
-    /* Farbpsychologie: Bronze (Starter), Silber (Business), Gold (Premium) */
+    /* Farbpsychologie (Bronze, Silber, Gold) ohne Edelmetall-Texte */
     .pkg-card.tier-bronze {
       background: linear-gradient(165deg, rgba(66, 36, 20, 0.92), rgba(28, 15, 9, 0.96));
       border: 1px solid rgba(205, 127, 50, 0.55);
@@ -1372,37 +1379,37 @@
     .pkg-badge {
       display: inline-block;
       align-self: flex-start;
-      padding: 4px 12px;
+      padding: 5px 13px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 850;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       background: color-mix(in srgb, var(--accent-bright) 18%, transparent);
       color: var(--text);
     }
 
     .pkg-title {
-      font-size: 1.28rem;
+      font-size: 1.32rem;
       font-weight: 850;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .pkg-desc {
-      font-size: 0.93rem;
+      font-size: 0.94rem;
       color: var(--muted);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .pkg-price-box {
       background: color-mix(in srgb, var(--bg) 70%, transparent);
       border: 1px solid var(--card-border);
       border-radius: min(14px, var(--radius));
-      padding: 15px;
-      margin-bottom: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
     }
 
     .pkg-price {
-      font-size: 1.95rem;
+      font-size: 2rem;
       font-weight: 900;
       color: #fff;
       line-height: 1.15;
@@ -1416,7 +1423,7 @@
     }
 
     .pkg-bonus {
-      margin-top: 8px;
+      margin-top: 9px;
       padding: 6px 10px;
       border-radius: 9px;
       background: rgba(16, 185, 129, 0.16);
@@ -1431,10 +1438,10 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
       color: var(--text);
       font-size: 0.93rem;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .pkg-list li {
@@ -1447,19 +1454,23 @@
       width: 100%;
     }
 
-    /* Live-Terminkalender App Add-on (Platin) */
+    /* Live-Terminkalender App Add-on (Platin-Farbwelt, hochwertige Verkaufspräsentation) */
     .live-cal-box {
       max-width: 1120px;
-      margin: 28px auto 0;
-      background: linear-gradient(165deg, rgba(45, 55, 72, 0.94), rgba(17, 24, 39, 0.98));
-      border: 1px solid #e2e8f0;
+      margin: 0 auto 64px;
+      background: linear-gradient(160deg, rgba(38, 48, 66, 0.96), rgba(15, 22, 36, 0.98));
+      border: 1px solid rgba(226, 232, 240, 0.72);
       border-radius: var(--radius);
-      padding: 26px 24px;
+      padding: 36px 30px;
+      box-shadow: 0 22px 58px rgba(0, 0, 0, 0.55), 0 0 34px rgba(226, 232, 240, 0.2);
+    }
+
+    .live-cal-top {
       display: grid;
       grid-template-columns: 1.35fr 0.65fr;
-      gap: 22px;
+      gap: 28px;
       align-items: center;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48), 0 0 28px rgba(226, 232, 240, 0.22);
+      margin-bottom: 28px;
     }
 
     .pkg-badge-platinum {
@@ -1469,51 +1480,158 @@
       box-shadow: 0 4px 16px rgba(248, 250, 252, 0.28);
     }
 
+    .live-cal-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.42rem, 3vw, 1.95rem);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .live-cal-lead {
+      font-size: 1rem;
+      color: #e2e8f0;
+      line-height: 1.62;
+      margin-bottom: 16px;
+    }
+
+    .app-highlights {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 16px;
+      font-size: 0.92rem;
+      color: #f8fafc;
+    }
+
+    .app-highlights li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(203, 213, 225, 0.24);
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+
     .price-panel-platinum {
-      background: rgba(15, 23, 42, 0.84);
-      border-color: rgba(226, 232, 240, 0.55);
+      background: rgba(12, 18, 32, 0.88);
+      border: 1px solid rgba(226, 232, 240, 0.6);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
 
     .price-sub-platinum {
       color: #e2e8f0;
     }
 
+    .btn-platinum {
+      background: linear-gradient(135deg, #e2e8f0 0%, #ffffff 50%, #cbd5e1 100%);
+      color: #0f172a;
+      border: 1px solid #ffffff;
+      box-shadow: 0 0 24px rgba(248, 250, 252, 0.35);
+    }
+
+    .btn-platinum:hover {
+      background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+      box-shadow: 0 0 32px rgba(255, 255, 255, 0.55);
+    }
+
+    .app-showcase-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(203, 213, 225, 0.25);
+      margin-bottom: 16px;
+    }
+
+    .app-showcase-head h4 {
+      font-size: 1.05rem;
+      font-weight: 850;
+      color: #ffffff;
+    }
+
+    .app-showcase-hint {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      font-weight: 650;
+    }
+
     .app-gallery-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-top: 18px;
+      gap: 16px;
     }
 
     .app-thumb-btn {
       position: relative;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(203, 213, 225, 0.35);
-      border-radius: min(12px, var(--radius));
-      padding: 6px;
+      align-items: stretch;
+      text-align: left;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(203, 213, 225, 0.38);
+      border-radius: min(16px, var(--radius));
+      padding: 10px;
       cursor: pointer;
-      color: #e2e8f0;
-      font-size: 0.78rem;
-      font-weight: 750;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      color: #f8fafc;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .app-thumb-btn:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
       border-color: #ffffff;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .app-thumb-media {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
     }
 
     .app-thumb-img {
       width: 100%;
       aspect-ratio: 9 / 16;
       object-fit: cover;
-      border-radius: 8px;
       display: block;
+    }
+
+    .app-zoom-pill {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .app-thumb-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 0 2px 2px;
+    }
+
+    .app-thumb-title {
+      font-size: 0.9rem;
+      font-weight: 850;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .app-thumb-desc {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      line-height: 1.4;
     }
 
     /* Vollbild-Lightbox für App-Bilder */
@@ -1521,7 +1639,7 @@
       position: fixed;
       inset: 0;
       z-index: 95;
-      background: rgba(4, 6, 12, 0.9);
+      background: rgba(4, 6, 12, 0.92);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       display: none;
@@ -1550,7 +1668,7 @@
       width: auto;
       height: auto;
       border-radius: 16px;
-      border: 1px solid rgba(226, 232, 240, 0.5);
+      border: 1px solid rgba(226, 232, 240, 0.55);
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
     }
 
@@ -1568,8 +1686,8 @@
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(226, 232, 240, 0.5);
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(226, 232, 240, 0.55);
       color: #ffffff;
       font-size: 1.2rem;
       cursor: pointer;
@@ -1578,18 +1696,18 @@
     /* Einzelleistungen & Add-ons */
     .addons-box {
       max-width: 1120px;
-      margin: 36px auto 0;
+      margin: 0 auto;
       background: var(--playground-grad);
       border: 1px solid var(--card-border);
       border-radius: var(--radius);
-      padding: 28px 24px;
+      padding: 32px 26px;
       box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
     }
 
     .addons-head {
       text-align: center;
       max-width: 740px;
-      margin: 0 auto 22px;
+      margin: 0 auto 24px;
     }
 
     .addons-head h3 {
@@ -1608,18 +1726,18 @@
     .addons-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      gap: 20px;
     }
 
     .addon-card {
       background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: min(16px, var(--radius));
-      padding: 20px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       min-width: 0;
     }
 
@@ -1944,7 +2062,8 @@
       .packages-grid,
       .addons-grid,
       .offer-box,
-      .live-cal-box {
+      .live-cal-top,
+      .app-highlights {
         grid-template-columns: 1fr;
       }
 
@@ -2159,7 +2278,7 @@
           <div class="card">
             <img src="./kalender.jpg" alt="Termin- und Rückrufanfragen" class="card-visual" loading="lazy" />
             <h3>Termin- &amp; Rückrufanfragen</h3>
-            <p>Statt Besucher an lose Kontaktanfragen zu verlieren, werden gezielt Name, Anliegen sowie Termin- oder Rückrufwunsch abgefragt – auf Wunsch mit Live-Kalender. 🗓️</p>
+            <p>Statt Besucher an lose Kontaktanfragen zu verlieren, werden gezielt Name, Anliegen sowie Termin- oder Rückrufwunsch abgefragt – auf Wunsch mit Live-Kalender-App. 🗓️</p>
           </div>
           <div class="card">
             <img src="./mail.jpg" alt="Automatische E-Mail-Zusammenfassung" class="card-visual" loading="lazy" />
@@ -2207,18 +2326,18 @@
         </div>
 
         <div class="pricing-toggle-wrap">
-          <button type="button" class="pricing-arrow-btn" id="pricingToggleBtn" aria-expanded="true" aria-controls="pricingCollapsible">
-            <span id="pricingToggleLabel">Pakete &amp; Preise ein-/ausklappen</span>
+          <button type="button" class="pricing-arrow-btn collapsed" id="pricingToggleBtn" aria-expanded="false" aria-controls="pricingCollapsible">
+            <span id="pricingToggleLabel">Pakete &amp; Preise anzeigen</span>
             <span class="pricing-arrow-icon" aria-hidden="true">⌄</span>
           </button>
         </div>
 
-        <div class="pricing-collapsible" id="pricingCollapsible">
+        <div class="pricing-collapsible is-collapsed" id="pricingCollapsible">
           <div class="pricing-collapsible-inner">
-            <!-- Einstieg: Solo KI-Bot (Blau + Berater-Bilder) -->
+            <!-- Solo KI-Bot (Blau + dynamisches Bild des oben gewählten Beraters) -->
             <div class="offer-box">
               <div>
-                <span class="pkg-badge offer-badge-blue">Einstieg · Solo KI-Bot 🤖</span>
+                <span class="pkg-badge offer-badge-blue">Solo KI-Bot 🤖</span>
                 <h2>24/7 KI-Berater für deine bestehende Website</h2>
                 <ul class="offer-list">
                   <li><span>🧠</span><span>Individuell auf deinen Betrieb konfiguriert (Umsetzung ca. 2–4 Werktage)</span></li>
@@ -2227,32 +2346,13 @@
                   <li><span>🔐</span><span>Saubere Einbindung auf deiner bestehenden Website ohne Passwort-Weitergabe</span></li>
                 </ul>
 
-                <div class="solo-advisors-strip" aria-label="Verfügbare Berater für den KI-Bot">
-                  <span class="solo-advisors-label">Wähle deinen Berater-Stil für den Chatbot:</span>
-                  <button type="button" class="solo-advisor-item active" data-char="kai">
-                    <img data-orbit-avatar="kai" src="./kai.png" alt="Kai" />
-                    <span>Kai</span>
-                  </button>
-                  <button type="button" class="solo-advisor-item" data-char="luna">
-                    <img data-orbit-avatar="luna" src="./luna.png" alt="Luna" />
-                    <span>Luna</span>
-                  </button>
-                  <button type="button" class="solo-advisor-item" data-char="bob">
-                    <img data-orbit-avatar="bob" src="./bob.jpg" alt="Bob" />
-                    <span>Bob</span>
-                  </button>
-                  <button type="button" class="solo-advisor-item" data-char="nova">
-                    <img data-orbit-avatar="nova" src="./nova.png" alt="Nova" />
-                    <span>Nova</span>
-                  </button>
-                  <button type="button" class="solo-advisor-item" data-char="kevin">
-                    <img data-orbit-avatar="kevin" src="./kevin.png" alt="Kevin" />
-                    <span>Kevin</span>
-                  </button>
-                  <button type="button" class="solo-advisor-item" data-char="marcel">
-                    <img data-orbit-avatar="marcel" src="./marcel.png" alt="Marcel" />
-                    <span>Marcel</span>
-                  </button>
+                <div class="solo-selected-advisor" aria-live="polite">
+                  <img id="soloAdvisorImg" class="solo-selected-avatar" src="./kai.png" alt="Kai" />
+                  <div class="solo-selected-meta">
+                    <span class="solo-selected-kicker">Aktiver Berater-Stil</span>
+                    <div class="solo-selected-name" id="soloAdvisorName">Kai – Strategischer KI-Berater 🤖✨</div>
+                    <div class="solo-selected-desc" id="soloAdvisorQuote">Strukturiert Fragen, ordnet Optionen nach Nutzen und bringt Besucher Schritt für Schritt ohne Hektik zur passenden Lösung. 🤖</div>
+                  </div>
                 </div>
               </div>
               <div class="price-panel price-panel-blue">
@@ -2264,123 +2364,165 @@
               </div>
             </div>
 
-            <!-- Die 3 Komplettpakete: Bronze, Silber, Gold -->
-            <div class="packages-head">
-              <h3>Die 3 Komplettpakete – Website &amp; 24/7 KI-Berater 🌐</h3>
-              <p>Wähle den Umfang, der zu deinem Unternehmen passt – auf Wunsch mit Live-Terminkalender-App.</p>
+            <!-- Die 3 Komplettpakete (Farbpsychologie Bronze/Silber/Gold ohne Edelmetall-Labels) -->
+            <div class="packages-section-wrap">
+              <div class="packages-head">
+                <h3>Die 3 Komplettpakete – Website &amp; 24/7 KI-Berater 🌐</h3>
+                <p>Wähle den Umfang, der zu deinem Unternehmen passt – auf Wunsch mit unserer Live-Terminkalender-App.</p>
+              </div>
+
+              <div class="packages-grid">
+                <!-- Paket 1: Starter -->
+                <div class="pkg-card tier-bronze">
+                  <div>
+                    <span class="pkg-badge">Paket 1 · Starter 🌱</span>
+                    <h4 class="pkg-title">Starter</h4>
+                    <p class="pkg-desc">Kompakter One-Pager oder Basis-Webseite inklusive KI-Berater und Google-Anmeldung.</p>
+
+                    <div class="pkg-price-box">
+                      <div class="pkg-price">990 €</div>
+                      <div class="price-caption">einmalig</div>
+                      <div class="pkg-monthly">+ 79 € / Monat</div>
+                      <div class="price-caption">Website- &amp; KI-Betrieb, Hosting &amp; Support</div>
+                      <div class="pkg-bonus">🎁 1 Monat gratis</div>
+                    </div>
+
+                    <ul class="pkg-list">
+                      <li><span>💻</span><span>Moderne Website (1–3 Seiten, Handy &amp; Desktop)</span></li>
+                      <li><span>🤖</span><span>Voller 24/7 KI-Berater für Support, Termine &amp; E-Mails</span></li>
+                      <li><span>🔍</span><span>Einrichtung &amp; Anmeldung bei Google</span></li>
+                      <li><span>📄</span><span>Technische Einbindung bereitgestellter Rechtstexte</span></li>
+                    </ul>
+                  </div>
+                  <button type="button" class="btn btn-uv-outline pkg-cta" data-package="Paket 1 anfragen 🌱">Paket 1 anfragen 🌱</button>
+                </div>
+
+                <!-- Paket 2: Business -->
+                <div class="pkg-card tier-silver">
+                  <div>
+                    <span class="pkg-badge">Paket 2 · Business ⭐</span>
+                    <h4 class="pkg-title">Business</h4>
+                    <p class="pkg-desc">Verkaufsstarke Unternehmens-Webseite, KI-Berater, Google-Integration, E-Mail- &amp; Rechnungsdesign sowie Visitenkarten-Design.</p>
+
+                    <div class="pkg-price-box">
+                      <div class="pkg-price">1.690 €</div>
+                      <div class="price-caption">einmalig</div>
+                      <div class="pkg-monthly">+ 119 € / Monat</div>
+                      <div class="price-caption">Website- &amp; KI-Betrieb, Hosting &amp; Support</div>
+                      <div class="pkg-bonus">🎁 2 Monate gratis</div>
+                    </div>
+
+                    <ul class="pkg-list">
+                      <li><span>🌐</span><span>Verkaufsstarke Website (bis zu 6 Seiten)</span></li>
+                      <li><span>🤖</span><span>Individuell trainierter 24/7 KI-Berater</span></li>
+                      <li><span>🔍</span><span>Vollständige Google-Integration</span></li>
+                      <li><span>🎨</span><span>Professionelles E-Mail- &amp; Rechnungsdesign sowie Visitenkartendesign (inkl. QR-Code)</span></li>
+                    </ul>
+                  </div>
+                  <button type="button" class="btn btn-uv pkg-cta" data-package="Paket 2 anfragen ⭐">Paket 2 anfragen ⭐</button>
+                </div>
+
+                <!-- Paket 3: Premium -->
+                <div class="pkg-card tier-gold">
+                  <div>
+                    <span class="pkg-badge">Paket 3 · Premium 👑</span>
+                    <h4 class="pkg-title">Premium</h4>
+                    <p class="pkg-desc">Verkaufs- &amp; Leistungsplattform für mehrere Leistungsbereiche, Teamstrukturen und Priority-Support.</p>
+
+                    <div class="pkg-price-box">
+                      <div class="pkg-price">2.490 €</div>
+                      <div class="price-caption">einmalig</div>
+                      <div class="pkg-monthly">+ 159 € / Monat</div>
+                      <div class="price-caption">Website- &amp; KI-Betrieb, Hosting &amp; Priority-Betreuung</div>
+                      <div class="pkg-bonus">🎁 3 Monate gratis</div>
+                    </div>
+
+                    <ul class="pkg-list">
+                      <li><span>🧩</span><span>Individuelles Design für mehrere Leistungsbereiche &amp; Teams</span></li>
+                      <li><span>📅</span><span>Maßgeschneiderte Anfrage- &amp; Terminfunktionen inkl. KI-Berater</span></li>
+                      <li><span>📍</span><span>Optimiertes Google-Unternehmensprofil für lokale Sichtbarkeit</span></li>
+                      <li><span>⚡</span><span>Priority-Support &amp; laufende Feinabstimmungen</span></li>
+                    </ul>
+                  </div>
+                  <button type="button" class="btn btn-uv-outline pkg-cta" data-package="Paket 3 anfragen 👑">Paket 3 anfragen 👑</button>
+                </div>
+              </div>
             </div>
 
-            <div class="packages-grid">
-              <!-- Paket 1: Starter (Bronze) -->
-              <div class="pkg-card tier-bronze">
-                <div>
-                  <span class="pkg-badge">🥉 Bronze · Starter</span>
-                  <h4 class="pkg-title">Starter (Bronze)</h4>
-                  <p class="pkg-desc">Kompakter One-Pager oder Basis-Webseite inklusive KI-Berater und Google-Anmeldung.</p>
-
-                  <div class="pkg-price-box">
-                    <div class="pkg-price">990 €</div>
-                    <div class="price-caption">einmalig</div>
-                    <div class="pkg-monthly">+ 79 € / Monat</div>
-                    <div class="price-caption">Website- &amp; KI-Betrieb, Hosting &amp; Support</div>
-                    <div class="pkg-bonus">🎁 1 Monat gratis</div>
-                  </div>
-
-                  <ul class="pkg-list">
-                    <li><span>💻</span><span>Moderne Website (1–3 Seiten, Handy &amp; Desktop)</span></li>
-                    <li><span>🤖</span><span>Voller 24/7 KI-Berater für Support, Termine &amp; E-Mails</span></li>
-                    <li><span>🔍</span><span>Einrichtung &amp; Anmeldung bei Google</span></li>
-                    <li><span>📄</span><span>Technische Einbindung bereitgestellter Rechtstexte</span></li>
-                  </ul>
-                </div>
-                <button type="button" class="btn btn-uv-outline pkg-cta" data-package="Paket 1 (Bronze / Starter) anfragen 🥉">Bronze / Starter anfragen 🥉</button>
-              </div>
-
-              <!-- Paket 2: Business (Silber) -->
-              <div class="pkg-card tier-silver">
-                <div>
-                  <span class="pkg-badge">🥈 Silber · Business</span>
-                  <h4 class="pkg-title">Business (Silber)</h4>
-                  <p class="pkg-desc">Verkaufsstarke Unternehmens-Webseite, KI-Berater, Google-Integration, E-Mail- &amp; Rechnungsdesign sowie Visitenkarten-Design.</p>
-
-                  <div class="pkg-price-box">
-                    <div class="pkg-price">1.690 €</div>
-                    <div class="price-caption">einmalig</div>
-                    <div class="pkg-monthly">+ 119 € / Monat</div>
-                    <div class="price-caption">Website- &amp; KI-Betrieb, Hosting &amp; Support</div>
-                    <div class="pkg-bonus">🎁 2 Monate gratis</div>
-                  </div>
-
-                  <ul class="pkg-list">
-                    <li><span>🌐</span><span>Verkaufsstarke Website (bis zu 6 Seiten)</span></li>
-                    <li><span>🤖</span><span>Individuell trainierter 24/7 KI-Berater</span></li>
-                    <li><span>🔍</span><span>Vollständige Google-Integration</span></li>
-                    <li><span>🎨</span><span>Professionelles E-Mail- &amp; Rechnungsdesign sowie Visitenkartendesign (inkl. QR-Code)</span></li>
-                  </ul>
-                </div>
-                <button type="button" class="btn btn-uv pkg-cta" data-package="Paket 2 (Silber / Business) anfragen 🥈">Silber / Business anfragen 🥈</button>
-              </div>
-
-              <!-- Paket 3: Premium (Gold) -->
-              <div class="pkg-card tier-gold">
-                <div>
-                  <span class="pkg-badge">🥇 Gold · Premium</span>
-                  <h4 class="pkg-title">Premium (Gold)</h4>
-                  <p class="pkg-desc">Verkaufs- &amp; Leistungsplattform für mehrere Leistungsbereiche, Teamstrukturen und Priority-Support.</p>
-
-                  <div class="pkg-price-box">
-                    <div class="pkg-price">2.490 €</div>
-                    <div class="price-caption">einmalig</div>
-                    <div class="pkg-monthly">+ 159 € / Monat</div>
-                    <div class="price-caption">Website- &amp; KI-Betrieb, Hosting &amp; Priority-Betreuung</div>
-                    <div class="pkg-bonus">🎁 3 Monate gratis</div>
-                  </div>
-
-                  <ul class="pkg-list">
-                    <li><span>🧩</span><span>Individuelles Design für mehrere Leistungsbereiche &amp; Teams</span></li>
-                    <li><span>📅</span><span>Maßgeschneiderte Anfrage- &amp; Terminfunktionen inkl. KI-Berater</span></li>
-                    <li><span>📍</span><span>Optimiertes Google-Unternehmensprofil für lokale Sichtbarkeit</span></li>
-                    <li><span>⚡</span><span>Priority-Support &amp; laufende Feinabstimmungen</span></li>
-                  </ul>
-                </div>
-                <button type="button" class="btn btn-uv-outline pkg-cta" data-package="Paket 3 (Gold / Premium) anfragen 🥇">Gold / Premium anfragen 🥇</button>
-              </div>
-            </div>
-
-            <!-- Zubuchbares App-Add-on: Live-Terminkalender (Platin) -->
+            <!-- Zubuchbares App-Add-on: Live-Terminkalender-App (Platin-Farbwelt, hochwertige Verkaufspräsentation) -->
             <div class="live-cal-box" id="live-kalender">
-              <div>
-                <span class="pkg-badge pkg-badge-platinum">✦ Platin · Zusätzliches App-Add-on 📱</span>
-                <h3>Live-Terminkalender-App mit Echtzeit-Abgleich</h3>
-                <p class="pkg-desc" style="margin-top: 8px; margin-bottom: 0; color: #f1f5f9;">
-                  Zusätzliches App-Add-on für feste Terminbuchung direkt über den KI-Bot mit automatischem Kalender- und Team-/Zimmer-Abgleich. Wird manuell ein Termin eingetragen oder ein Bereich geändert, erkennt und blockiert das System den Zeitraum sofort – inklusive Bestätigung per E-Mail an dich und den Kunden. 🔄
-                </p>
-
-                <div class="app-gallery-grid" aria-label="Vorschau der Live-Terminkalender-App (zum Vollbild antippen)">
-                  <button type="button" class="app-thumb-btn" data-lightbox-src="./app1.jpg" data-lightbox-caption="App 1 – Zugang & Rollenübersicht">
-                    <img src="./app1.jpg" alt="App 1 – Zugang & Rollenübersicht" class="app-thumb-img" loading="lazy" />
-                    <span>App 1 · Vollbild</span>
-                  </button>
-                  <button type="button" class="app-thumb-btn" data-lightbox-src="./app2.jpg" data-lightbox-caption="App 2 – Behandlungszimmer 3 & KI-Freigabe">
-                    <img src="./app2.jpg" alt="App 2 – Behandlungszimmer 3 & KI-Freigabe" class="app-thumb-img" loading="lazy" />
-                    <span>App 2 · Vollbild</span>
-                  </button>
-                  <button type="button" class="app-thumb-btn" data-lightbox-src="./app3.jpg" data-lightbox-caption="App 3 – Alle 7 Behandlungszimmer im Live-Überblick">
-                    <img src="./app3.jpg" alt="App 3 – Alle 7 Behandlungszimmer im Live-Überblick" class="app-thumb-img" loading="lazy" />
-                    <span>App 3 · Vollbild</span>
-                  </button>
-                  <button type="button" class="app-thumb-btn" data-lightbox-src="./app4.jpg" data-lightbox-caption="App 4 – Team- & Zuweisungssteuerung">
-                    <img src="./app4.jpg" alt="App 4 – Team- & Zuweisungssteuerung" class="app-thumb-img" loading="lazy" />
-                    <span>App 4 · Vollbild</span>
-                  </button>
+              <div class="live-cal-top">
+                <div>
+                  <span class="pkg-badge pkg-badge-platinum">Zusätzliches App-Add-on 📱</span>
+                  <h3 class="live-cal-title">Live-Terminkalender-App mit Echtzeit-Abgleich</h3>
+                  <p class="live-cal-lead">
+                    Mehr als nur ein Kalender: Deine eigene Steuerungs-App für Behandlungszimmer, Team-Schichten und automatische KI-Terminbuchung. Sobald am Telefon oder im Team ein Termin eingetragen oder ein Bereich gesperrt wird, synchronisiert sich die App in Echtzeit mit deinem KI-Berater – Doppelbuchungen sind ausgeschlossen. 🔄
+                  </p>
+                  <ul class="app-highlights">
+                    <li><span>🔐</span><span><strong>Rollen &amp; 2FA-Zugang:</strong> Getrennte Logins für Leitung, Fachkräfte &amp; Empfang</span></li>
+                    <li><span>⚡</span><span><strong>Echtzeit-Sperrung:</strong> Telefon- &amp; Team-Einträge blockieren Slots sofort im Bot</span></li>
+                    <li><span>🏥</span><span><strong>Raum- &amp; Schichtsteuerung:</strong> Auslastung, Schichten &amp; KI-Freigabe pro Bereich</span></li>
+                    <li><span>📩</span><span><strong>Automatische Bestätigung:</strong> Sofortige E-Mail-Übersicht an dich &amp; Kunden</span></li>
+                  </ul>
+                </div>
+                <div class="price-panel price-panel-platinum">
+                  <div class="price-main">1.190 €</div>
+                  <div class="price-caption">einmalig</div>
+                  <div class="price-sub price-sub-platinum">+ 49 € / Monat</div>
+                  <div class="price-caption">App-Betrieb, Echtzeit-Sync &amp; Support</div>
+                  <button type="button" class="btn btn-platinum offer-cta" data-package="Live Kalender app 📱">Live-Kalender-App anfragen 📱</button>
                 </div>
               </div>
-              <div class="price-panel price-panel-platinum">
-                <div class="price-main">1.190 €</div>
-                <div class="price-caption">einmalig</div>
-                <div class="price-sub price-sub-platinum">+ 49 € / Monat</div>
-                <div class="price-caption">App-Betrieb, Echtzeit-Sync &amp; Support</div>
-                <button type="button" class="btn btn-uv offer-cta" data-package="Live-Kalender-App (Platin Add-on) anfragen 📱">Live-Kalender-App anfragen 📱</button>
+
+              <div class="app-showcase-head">
+                <h4>Einblicke in die Live-App (Beispiel Praxis- &amp; Teamsteuerung)</h4>
+                <span class="app-showcase-hint">🔍 Bild antippen für Vollbild-Ansicht</span>
+              </div>
+
+              <div class="app-gallery-grid" aria-label="Vorschau der Live-Terminkalender-App (zum Vollbild antippen)">
+                <button type="button" class="app-thumb-btn" data-lightbox-src="./app1.jpg" data-lightbox-caption="1. Mitarbeiter-Zugang & Rollenrechte – Sicherer Login für Leitung, Fachkraft und Empfang">
+                  <div class="app-thumb-media">
+                    <img src="./app1.jpg" alt="Mitarbeiter-Zugang und Rollenrechte in der Live-App" class="app-thumb-img" loading="lazy" />
+                    <span class="app-zoom-pill">🔍 Vollbild</span>
+                  </div>
+                  <div class="app-thumb-copy">
+                    <div class="app-thumb-title">Sicherer Rollen-Login</div>
+                    <div class="app-thumb-desc">Getrennte Zugänge für Leitung, Team und Empfang inklusive 2FA-Schutz.</div>
+                  </div>
+                </button>
+
+                <button type="button" class="app-thumb-btn" data-lightbox-src="./app2.jpg" data-lightbox-caption="2. Detailansicht Behandlungszimmer – Schichtzeiten, Personal und KI-Freigabe per Schalter steuern">
+                  <div class="app-thumb-media">
+                    <img src="./app2.jpg" alt="Detailansicht Behandlungszimmer mit KI-Freigabe" class="app-thumb-img" loading="lazy" />
+                    <span class="app-zoom-pill">🔍 Vollbild</span>
+                  </div>
+                  <div class="app-thumb-copy">
+                    <div class="app-thumb-title">Zimmer- &amp; KI-Steuerung</div>
+                    <div class="app-thumb-desc">Schichtzeiten festlegen und per Schalter bestimmen, wo der KI-Bot buchen darf.</div>
+                  </div>
+                </button>
+
+                <button type="button" class="app-thumb-btn" data-lightbox-src="./app3.jpg" data-lightbox-caption="3. Live-Gesamtübersicht – Alle Bereiche, Schichten und KI-Buchungen auf einen Blick">
+                  <div class="app-thumb-media">
+                    <img src="./app3.jpg" alt="Live-Gesamtübersicht aller Behandlungszimmer" class="app-thumb-img" loading="lazy" />
+                    <span class="app-zoom-pill">🔍 Vollbild</span>
+                  </div>
+                  <div class="app-thumb-copy">
+                    <div class="app-thumb-title">Echtzeit-Gesamtübersicht</div>
+                    <div class="app-thumb-desc">Alle Räume, aktive Bots und gebuchte Termine live auf dem Smartphone im Blick.</div>
+                  </div>
+                </button>
+
+                <button type="button" class="app-thumb-btn" data-lightbox-src="./app4.jpg" data-lightbox-caption="4. Team- & Ressourcenplanung – Personal mit einem Tipp einteilen und freie Kapazitäten sehen">
+                  <div class="app-thumb-media">
+                    <img src="./app4.jpg" alt="Team- und Ressourcenplanung in der App" class="app-thumb-img" loading="lazy" />
+                    <span class="app-zoom-pill">🔍 Vollbild</span>
+                  </div>
+                  <div class="app-thumb-copy">
+                    <div class="app-thumb-title">Smarte Team-Einteilung</div>
+                    <div class="app-thumb-desc">Mitarbeiter per Tipp zuweisen und freie Kapazitäten ohne Zettelwirtschaft planen.</div>
+                  </div>
+                </button>
               </div>
             </div>
 
@@ -2591,10 +2733,10 @@
       const PRICING_CONTEXT = [
         "AKTUELLE PREISE, ADD-ONS & REGELN DER KAI AGENTUR:",
         "- Solo KI-Bot (für bestehende Website): 490 € einmalig + 49 € / Monat (Betrieb, Hosting & Support; Umsetzung ca. 2–4 Werktage).",
-        "- Bronze · Starter: 990 € einmalig + 79 € / Monat (1 Monat gratis). 1–3 Seiten, KI-Berater, Google-Anmeldung, technische Einbindung bereitgestellter Rechtstexte.",
-        "- Silber · Business: 1.690 € einmalig + 119 € / Monat (2 Monate gratis). Bis zu 6 Seiten, KI-Berater, Google-Integration, E-Mail- & Rechnungsdesign sowie Visitenkartendesign.",
-        "- Gold · Premium: 2.490 € einmalig + 159 € / Monat (3 Monate gratis). Individuelles Design, mehrere Leistungsbereiche & Teams, maßgeschneiderte Anfrage-/Terminfunktionen, Google-Profil, Priority-Support.",
-        "- Platin · Zusätzliches App-Add-on (Live-Terminkalender-App mit Echtzeit-Abgleich): 1.190 € einmalig + 49 € / Monat.",
+        "- Paket 1 · Starter: 990 € einmalig + 79 € / Monat (1 Monat gratis). 1–3 Seiten, KI-Berater, Google-Anmeldung, technische Einbindung bereitgestellter Rechtstexte.",
+        "- Paket 2 · Business: 1.690 € einmalig + 119 € / Monat (2 Monate gratis). Bis zu 6 Seiten, KI-Berater, Google-Integration, E-Mail- & Rechnungsdesign sowie Visitenkartendesign.",
+        "- Paket 3 · Premium: 2.490 € einmalig + 159 € / Monat (3 Monate gratis). Individuelles Design, mehrere Leistungsbereiche & Teams, maßgeschneiderte Anfrage-/Terminfunktionen, Google-Profil, Priority-Support.",
+        "- Zusätzliches App-Add-on (Live-Terminkalender-App mit Echtzeit-Abgleich): 1.190 € einmalig + 49 € / Monat (Rollen-Logins, Zimmer-/Teamsteuerung, Echtzeit-Sperrung gegen Doppelbuchungen).",
         "- Einzelleistungen: Visitenkarten-Design 99 € einmalig, Google-Anmeldung & Maps-Setup 149 € einmalig, E-Mail- & Rechnungsdesign 199 € einmalig, Solo-Website (ohne KI) 690 € einmalig + 39 € / Monat.",
         "- STRIKTE THEMEN-REGEL: Beantworte ausschließlich Fragen zum Nutzen, zu den Leistungen, Paketen, Preisen, Abläufen oder zur Kontaktaufnahme/Anfrage der KAI Agentur. Wenn jemand nach themenfremden Dingen fragt (z. B. Allgemeinwissen, Hausaufgaben, fremde Themen außerhalb der Agentur), lehne das freundlich ab und lenke zurück zu den Angeboten der KAI Agentur.",
         "- Gesprächsverhalten: Berate zuerst ausführlich und beantworte Fragen. Frage erst im passenden Moment oder gegen Ende des Gesprächs freundlich nach, ob der Nutzer zur Projektanfrage möchte.",
@@ -2698,21 +2840,22 @@
         });
       }
 
-      /* Aufklapp-Pfeil für Pakete & Preise */
+      /* Aufklapp-Pfeil für Pakete & Preise (anfangs verschlossen) */
       const pricingToggleBtn = document.getElementById("pricingToggleBtn");
       const pricingCollapsible = document.getElementById("pricingCollapsible");
       const pricingToggleLabel = document.getElementById("pricingToggleLabel");
 
       if (pricingToggleBtn && pricingCollapsible) {
         pricingToggleBtn.addEventListener("click", function () {
-          const willCollapse = !pricingCollapsible.classList.contains("is-collapsed");
-          pricingCollapsible.classList.toggle("is-collapsed", willCollapse);
-          pricingToggleBtn.classList.toggle("collapsed", willCollapse);
-          pricingToggleBtn.setAttribute("aria-expanded", willCollapse ? "false" : "true");
+          const isCurrentlyCollapsed = pricingCollapsible.classList.contains("is-collapsed");
+          const nextCollapsed = !isCurrentlyCollapsed;
+          pricingCollapsible.classList.toggle("is-collapsed", nextCollapsed);
+          pricingToggleBtn.classList.toggle("collapsed", nextCollapsed);
+          pricingToggleBtn.setAttribute("aria-expanded", nextCollapsed ? "false" : "true");
           if (pricingToggleLabel) {
-            pricingToggleLabel.textContent = willCollapse
-              ? "Pakete & Preise ausklappen"
-              : "Pakete & Preise einklappen";
+            pricingToggleLabel.textContent = nextCollapsed
+              ? "Pakete & Preise anzeigen"
+              : "Pakete & Preise ausblenden";
           }
         });
       }
@@ -2766,6 +2909,10 @@
       const popoverSub = document.getElementById("popoverSub");
       const popoverQuote = document.getElementById("popoverQuote");
       const popoverChatBtn = document.getElementById("popoverChatBtn");
+
+      const soloAdvisorImg = document.getElementById("soloAdvisorImg");
+      const soloAdvisorName = document.getElementById("soloAdvisorName");
+      const soloAdvisorQuote = document.getElementById("soloAdvisorQuote");
 
       const launcherAvatarImg = document.getElementById("launcherAvatarImg");
       const launcherLabel = document.getElementById("launcherLabel");
@@ -2835,7 +2982,7 @@
         quickWrap.id = "quickPrompts";
 
         const prompts = [
-          { label: "💎 Was kosten eure Pakete (Bronze, Silber, Gold)?", text: "Was kosten eure Pakete (Bronze, Silber, Gold)?" },
+          { label: "💎 Was kosten eure Pakete (Starter, Business, Premium)?", text: "Was kosten eure Pakete (Starter, Business, Premium)?" },
           { label: "📱 Wie funktioniert die Live-Terminkalender-App?", text: "Wie funktioniert die Live-Terminkalender-App mit Echtzeit-Abgleich?" },
           { label: "📄 Ablauf bei Impressum & Datenschutzerklärung", text: "Wie helft ihr bei Impressum und Datenschutzerklärung und wie läuft das ab?" },
           { label: "💬 Unverbindliches Erstgespräch anfragen", text: "Ich möchte ein unverbindliches Erstgespräch." }
@@ -2880,6 +3027,12 @@
         if (popoverSub) popoverSub.textContent = c.subLine;
         if (popoverQuote) popoverQuote.textContent = c.quote;
         if (popoverChatBtn) popoverChatBtn.textContent = "Mit " + c.name + " chatten " + charEmoji;
+
+        /* Bild & Beschreibung im Solo-KI-Bot-Angebot automatisch synchronisieren */
+        setAvatarWithFallback(soloAdvisorImg, c);
+        if (soloAdvisorImg) soloAdvisorImg.alt = c.name;
+        if (soloAdvisorName) soloAdvisorName.textContent = c.roleTitle;
+        if (soloAdvisorQuote) soloAdvisorQuote.textContent = c.quote;
 
         setAvatarWithFallback(launcherAvatarImg, c);
         if (launcherAvatarImg) launcherAvatarImg.alt = c.name;
