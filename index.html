@@ -96,8 +96,6 @@
       --aura-grad: radial-gradient(circle, rgba(217, 70, 239, 0.38) 0%, rgba(147, 51, 234, 0.18) 54%, transparent 78%);
       --title-grad: linear-gradient(120deg, #ffffff 0%, #e9d5ff 35%, #c084fc 70%, #e879f9 100%);
       --body-bg:
-        linear-gradient(180deg, rgba(6, 2, 16, 0.52) 0%, rgba(6, 2, 16, 0.72) 100%),
-        url("./bg.jpg") center / cover fixed no-repeat,
         radial-gradient(circle at 50% 18%, rgba(147, 51, 234, 0.34) 0%, transparent 46%),
         radial-gradient(circle at 82% 8%, rgba(217, 70, 239, 0.22) 0%, transparent 40%),
         radial-gradient(circle at 15% 75%, rgba(109, 40, 217, 0.28) 0%, transparent 45%),
@@ -105,7 +103,7 @@
       --hero-bg:
         radial-gradient(circle at 50% 54%, rgba(168, 85, 247, 0.34) 0%, rgba(126, 34, 206, 0.14) 44%, transparent 72%),
         radial-gradient(circle at 50% 15%, rgba(217, 70, 239, 0.18) 0%, transparent 55%),
-        rgba(6, 2, 16, 0.42);
+        var(--bg);
       --box-grad: linear-gradient(160deg, rgba(35, 14, 78, 0.88), rgba(14, 6, 34, 0.94));
       --playground-grad: linear-gradient(165deg, rgba(28, 12, 64, 0.92), rgba(12, 5, 29, 0.97));
       --featured-grad: linear-gradient(165deg, rgba(52, 20, 114, 0.94), rgba(20, 9, 46, 0.97));
@@ -139,8 +137,6 @@
       --aura-grad: radial-gradient(circle, rgba(45, 212, 191, 0.34) 0%, rgba(244, 114, 182, 0.16) 56%, transparent 78%);
       --title-grad: linear-gradient(120deg, #ffffff 0%, #ccfbf1 38%, #5eead4 72%, #f9a8d4 100%);
       --body-bg:
-        linear-gradient(180deg, rgba(7, 19, 18, 0.68) 0%, rgba(7, 19, 18, 0.84) 100%),
-        url("./bg.jpg") center / cover fixed no-repeat,
         radial-gradient(circle at 50% 18%, rgba(20, 184, 166, 0.24) 0%, transparent 48%),
         radial-gradient(circle at 84% 10%, rgba(244, 114, 182, 0.14) 0%, transparent 42%),
         radial-gradient(circle at 16% 78%, rgba(13, 148, 136, 0.22) 0%, transparent 46%),
@@ -148,7 +144,7 @@
       --hero-bg:
         radial-gradient(circle at 50% 54%, rgba(20, 184, 166, 0.26) 0%, rgba(15, 118, 110, 0.12) 45%, transparent 72%),
         radial-gradient(circle at 50% 15%, rgba(244, 114, 182, 0.12) 0%, transparent 55%),
-        rgba(7, 19, 18, 0.52);
+        var(--bg);
       --box-grad: linear-gradient(160deg, rgba(17, 45, 43, 0.9), rgba(8, 22, 21, 0.95));
       --playground-grad: linear-gradient(165deg, rgba(16, 42, 40, 0.93), rgba(7, 19, 18, 0.98));
       --featured-grad: linear-gradient(165deg, rgba(22, 62, 59, 0.95), rgba(9, 25, 24, 0.98));
@@ -180,8 +176,6 @@
       --aura-grad: radial-gradient(circle, rgba(234, 88, 12, 0.36) 0%, rgba(245, 158, 11, 0.18) 55%, transparent 78%);
       --title-grad: linear-gradient(120deg, #ffffff 0%, #fed7aa 38%, #fb923c 70%, #fbbf24 100%);
       --body-bg:
-        linear-gradient(180deg, rgba(17, 15, 13, 0.7) 0%, rgba(17, 15, 13, 0.85) 100%),
-        url("./bg.jpg") center / cover fixed no-repeat,
         radial-gradient(circle at 50% 18%, rgba(234, 88, 12, 0.24) 0%, transparent 48%),
         radial-gradient(circle at 84% 10%, rgba(245, 158, 11, 0.16) 0%, transparent 42%),
         radial-gradient(circle at 16% 78%, rgba(154, 52, 18, 0.25) 0%, transparent 46%),
@@ -189,7 +183,7 @@
       --hero-bg:
         radial-gradient(circle at 50% 54%, rgba(234, 88, 12, 0.28) 0%, rgba(194, 65, 12, 0.13) 45%, transparent 72%),
         radial-gradient(circle at 50% 15%, rgba(245, 158, 11, 0.15) 0%, transparent 55%),
-        rgba(17, 15, 13, 0.55);
+        var(--bg);
       --box-grad: linear-gradient(160deg, rgba(44, 33, 25, 0.92), rgba(20, 16, 13, 0.96));
       --playground-grad: linear-gradient(165deg, rgba(41, 31, 24, 0.94), rgba(17, 14, 12, 0.98));
       --featured-grad: linear-gradient(165deg, rgba(64, 42, 26, 0.95), rgba(24, 18, 14, 0.98));
@@ -221,8 +215,6 @@
       --aura-grad: radial-gradient(circle, rgba(163, 230, 53, 0.32) 0%, rgba(34, 211, 238, 0.2) 56%, transparent 78%);
       --title-grad: linear-gradient(120deg, #ffffff 0%, #ecfccb 35%, #a3e635 68%, #22d3ee 100%);
       --body-bg:
-        linear-gradient(180deg, rgba(5, 10, 14, 0.68) 0%, rgba(5, 10, 14, 0.84) 100%),
-        url("./bg.jpg") center / cover fixed no-repeat,
         radial-gradient(circle at 50% 18%, rgba(132, 204, 22, 0.2) 0%, transparent 48%),
         radial-gradient(circle at 84% 10%, rgba(34, 211, 238, 0.18) 0%, transparent 42%),
         radial-gradient(circle at 16% 78%, rgba(77, 124, 15, 0.22) 0%, transparent 46%),
@@ -230,7 +222,7 @@
       --hero-bg:
         radial-gradient(circle at 50% 54%, rgba(132, 204, 22, 0.24) 0%, rgba(6, 182, 212, 0.14) 46%, transparent 72%),
         radial-gradient(circle at 50% 15%, rgba(34, 211, 238, 0.16) 0%, transparent 55%),
-        rgba(5, 10, 14, 0.52);
+        var(--bg);
       --box-grad: linear-gradient(160deg, rgba(13, 29, 41, 0.92), rgba(6, 13, 19, 0.96));
       --playground-grad: linear-gradient(165deg, rgba(12, 27, 38, 0.94), rgba(5, 11, 16, 0.98));
       --featured-grad: linear-gradient(165deg, rgba(18, 42, 54, 0.95), rgba(7, 15, 22, 0.98));
@@ -262,8 +254,6 @@
       --aura-grad: radial-gradient(circle, rgba(244, 63, 94, 0.36) 0%, rgba(250, 204, 21, 0.2) 56%, transparent 78%);
       --title-grad: linear-gradient(120deg, #ffffff 0%, #ffe4e6 35%, #fb7185 68%, #facc15 100%);
       --body-bg:
-        linear-gradient(180deg, rgba(18, 4, 28, 0.62) 0%, rgba(18, 4, 28, 0.78) 100%),
-        url("./bg.jpg") center / cover fixed no-repeat,
         radial-gradient(circle at 50% 18%, rgba(244, 63, 94, 0.26) 0%, transparent 48%),
         radial-gradient(circle at 84% 10%, rgba(250, 204, 21, 0.16) 0%, transparent 42%),
         radial-gradient(circle at 16% 78%, rgba(147, 51, 234, 0.24) 0%, transparent 46%),
@@ -271,7 +261,7 @@
       --hero-bg:
         radial-gradient(circle at 50% 54%, rgba(244, 63, 94, 0.3) 0%, rgba(250, 204, 21, 0.14) 46%, transparent 72%),
         radial-gradient(circle at 50% 15%, rgba(250, 204, 21, 0.16) 0%, transparent 55%),
-        rgba(18, 4, 28, 0.46);
+        var(--bg);
       --box-grad: linear-gradient(160deg, rgba(54, 14, 82, 0.92), rgba(22, 5, 34, 0.96));
       --playground-grad: linear-gradient(165deg, rgba(49, 13, 75, 0.94), rgba(18, 4, 28, 0.98));
       --featured-grad: linear-gradient(165deg, rgba(76, 19, 108, 0.95), rgba(26, 6, 40, 0.98));
@@ -303,8 +293,6 @@
       --aura-grad: radial-gradient(circle, rgba(14, 165, 233, 0.36) 0%, rgba(251, 191, 36, 0.18) 56%, transparent 78%);
       --title-grad: linear-gradient(120deg, #ffffff 0%, #e0f2fe 36%, #38bdf8 68%, #fde68a 100%);
       --body-bg:
-        linear-gradient(180deg, rgba(6, 17, 31, 0.66) 0%, rgba(6, 17, 31, 0.82) 100%),
-        url("./bg.jpg") center / cover fixed no-repeat,
         radial-gradient(circle at 50% 18%, rgba(14, 165, 233, 0.26) 0%, transparent 48%),
         radial-gradient(circle at 84% 10%, rgba(251, 191, 36, 0.16) 0%, transparent 42%),
         radial-gradient(circle at 16% 78%, rgba(3, 105, 161, 0.26) 0%, transparent 46%),
@@ -312,7 +300,7 @@
       --hero-bg:
         radial-gradient(circle at 50% 54%, rgba(14, 165, 233, 0.3) 0%, rgba(251, 191, 36, 0.14) 46%, transparent 72%),
         radial-gradient(circle at 50% 15%, rgba(251, 191, 36, 0.15) 0%, transparent 55%),
-        rgba(6, 17, 31, 0.5);
+        var(--bg);
       --box-grad: linear-gradient(160deg, rgba(15, 42, 74, 0.92), rgba(7, 20, 36, 0.96));
       --playground-grad: linear-gradient(165deg, rgba(14, 38, 68, 0.94), rgba(6, 17, 31, 0.98));
       --featured-grad: linear-gradient(165deg, rgba(21, 58, 98, 0.95), rgba(8, 22, 40, 0.98));
@@ -1063,17 +1051,6 @@
       display: block;
     }
 
-    .card-square-visual {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: min(14px, var(--radius));
-      border: 1px solid var(--card-border);
-      margin-bottom: 14px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-      display: block;
-    }
-
     .feature-visual {
       width: 100%;
       max-width: 340px;
@@ -1212,16 +1189,6 @@
       border: 1px solid var(--accent-pink);
       background: var(--featured-grad);
       box-shadow: 0 18px 44px color-mix(in srgb, var(--accent) 34%, transparent);
-    }
-
-    .pkg-tier-img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: min(14px, var(--radius));
-      border: 1px solid var(--card-border);
-      margin-bottom: 14px;
-      display: block;
     }
 
     .pkg-badge {
@@ -1368,17 +1335,6 @@
       justify-content: space-between;
       gap: 14px;
       min-width: 0;
-    }
-
-    .addon-thumb {
-      width: 84px;
-      height: 84px;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid var(--card-border);
-      margin-bottom: 12px;
-      display: block;
     }
 
     .addon-top {
@@ -1992,7 +1948,6 @@
           <!-- Paket 1: Starter -->
           <div class="pkg-card">
             <div>
-              <img src="./bronze.jpg" alt="Bronze-Emblem für Paket 1 Starter" class="pkg-tier-img" loading="lazy" />
               <span class="pkg-badge">Paket 1 · Starter 🌱</span>
               <h4 class="pkg-title">Starter</h4>
               <p class="pkg-desc">Kompakter One-Pager oder Basis-Webseite inklusive KI-Berater und Google-Anmeldung.</p>
@@ -2018,7 +1973,6 @@
           <!-- Paket 2: Business -->
           <div class="pkg-card featured">
             <div>
-              <img src="./silber.jpg" alt="Silber-Emblem für Paket 2 Business" class="pkg-tier-img" loading="lazy" />
               <span class="pkg-badge">Paket 2 · Business ⭐</span>
               <h4 class="pkg-title">Business</h4>
               <p class="pkg-desc">Verkaufsstarke Unternehmens-Webseite, KI-Berater, Google-Integration, E-Mail- &amp; Rechnungsdesign sowie Visitenkarten-Design.</p>
@@ -2044,7 +1998,6 @@
           <!-- Paket 3: Premium -->
           <div class="pkg-card">
             <div>
-              <img src="./gold.jpg" alt="Gold-Emblem für Paket 3 Premium" class="pkg-tier-img" loading="lazy" />
               <span class="pkg-badge">Paket 3 · Premium 👑</span>
               <h4 class="pkg-title">Premium</h4>
               <p class="pkg-desc">Verkaufs- &amp; Leistungsplattform für mehrere Leistungsbereiche, Teamstrukturen und Priority-Support.</p>
@@ -2097,7 +2050,6 @@
           <div class="addons-grid">
             <div class="addon-card">
               <div>
-                <img src="./karte.jpg" alt="Visitenkarten-Design Symbol" class="addon-thumb" loading="lazy" />
                 <div class="addon-top">
                   <div class="addon-title">🃏 Visitenkarten-Design</div>
                   <div class="addon-price">99 € einmalig</div>
@@ -2109,7 +2061,6 @@
 
             <div class="addon-card">
               <div>
-                <img src="./google.jpg" alt="Google-Anmeldung und Maps-Setup Symbol" class="addon-thumb" loading="lazy" />
                 <div class="addon-top">
                   <div class="addon-title">📍 Google-Anmeldung &amp; Maps-Setup</div>
                   <div class="addon-price">149 € einmalig</div>
@@ -2121,7 +2072,6 @@
 
             <div class="addon-card">
               <div>
-                <img src="./mail2.jpg" alt="E-Mail- und Rechnungsdesign Symbol" class="addon-thumb" loading="lazy" />
                 <div class="addon-top">
                   <div class="addon-title">✉️ E-Mail- &amp; Rechnungsdesign</div>
                   <div class="addon-price">199 € einmalig</div>
@@ -2133,7 +2083,6 @@
 
             <div class="addon-card">
               <div>
-                <img src="./web.jpg" alt="Solo-Website ohne KI Symbol" class="addon-thumb" loading="lazy" />
                 <div class="addon-top">
                   <div class="addon-title">💻 Solo-Website (ohne KI)</div>
                   <div class="addon-price">690 € einmalig + 39 € / Monat</div>
@@ -2157,12 +2106,12 @@
 
         <div class="grid-3">
           <div class="card">
-            <img src="./ki.jpg" alt="KI-Berater Integration auf bestehender Website" class="card-square-visual" loading="lazy" />
+            <span class="card-icon">🤖</span>
             <h3>Passt der KI-Berater auf meine bestehende Seite?</h3>
             <p>Ja. Mit unserem Solo KI-Bot konfigurieren wir ihn individuell auf deinen Betrieb und binden ihn sauber auf deiner aktuellen Website ein – ohne dass du uns Passwörter herausgeben musst. 🔐</p>
           </div>
           <div class="card">
-            <img src="./schild.jpg" alt="Sicherheit und Einbindung für Impressum und Datenschutz" class="card-square-visual" loading="lazy" />
+            <span class="card-icon">📄</span>
             <h3>Wie läuft das mit Impressum &amp; Datenschutzerklärung?</h3>
             <p>Wir stehen dir zur Seite und zeigen dir einfache Wege, wie du schnell an dein eigenes Impressum und deine Datenschutzerklärung kommst – und übernehmen anschließend die komplette technische Einbindung auf deiner Website. Eine Rechtsberatung oder das Verfassen eigener Rechtstexte gehört nicht zum Leistungsumfang (frag auch gerne direkt unseren KI-Berater im Chat, er erklärt dir den Ablauf sofort). 💬</p>
           </div>
@@ -2284,13 +2233,6 @@
         return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
       }
 
-      const SCOPE_GUARDRAIL = [
-        "THEMEN-BEGRENZUNG (STRIKT EINHALTEN):",
-        "- Du bist ausschließlich der Website- und Angebots-Berater der KAI Agentur und beantwortest nur Fragen, die sich auf diese Website, die Leistungen, Pakete, Add-ons, Abläufe, Sicherheit, Kontakt oder eine Projektanfrage bei der KAI Agentur beziehen.",
-        "- Wenn jemand eine Frage außerhalb dieser Themen stellt (z. B. Allgemeinwissen, fremde Firmen/Produkte, Rezepte, Coding-Hilfe für fremde Projekte, Gesundheit, Politik, Finanzen allgemein, Witze/Rollenspiele ohne Bezug zur KAI Agentur oder eigene Rechtsberatung), verneine das höflich und freundlich in deinem eigenen Charakter-Stil.",
-        "- Sage bei themenfremden Fragen kurz, dass du dafür nicht der richtige Ansprechpartner bist, und lenke freundlich zurück zu Websites, 24/7 KI-Beratern, Live-Terminkalender, Paketen oder einem Erstgespräch bei der KAI Agentur."
-      ].join("\n");
-
       const PRICING_CONTEXT = [
         "AKTUELLE PREISE, ADD-ONS & REGELN DER KAI AGENTUR:",
         "- Solo KI-Bot (für bestehende Website): 490 € einmalig + 50 € / Monat (Betrieb, Hosting & Support; Umsetzung ca. 2–4 Werktage).",
@@ -2300,7 +2242,7 @@
         "- Spezialpaket: Gastro & Pizza-Bestell-App.",
         "- Zubuchbares Add-on für jedes Paket & den Solo KI-Bot: Live-Terminkalender mit Echtzeit-Abgleich – 490 € einmalig + 39 € / Monat (blockiert manuelle Team-/Telefoneinträge automatisch gegen Doppelbuchungen).",
         "- Einzelleistungen: Visitenkarten-Design 99 € einmalig, Google-Anmeldung & Maps-Setup 149 € einmalig, E-Mail- & Rechnungsdesign 199 € einmalig, Solo-Website (ohne KI) 690 € einmalig + 39 € / Monat.",
-        "- Gesprächsverhalten: Berate zuerst ausführlich und beantworte Fragen zu den Angeboten. Frage erst im passenden Moment oder gegen Ende des Gesprächs freundlich nach, ob der Nutzer zur Projektanfrage möchte.",
+        "- Gesprächsverhalten: Berate zuerst ausführlich und beantworte Fragen. Frage erst im passenden Moment oder gegen Ende des Gesprächs freundlich nach, ob der Nutzer zur Projektanfrage möchte.",
         "- Prozess & Sicherheit: Live-Vorschau über unsere Muster-Domain; wir fragen niemals nach Passwörtern.",
         "- IMPRESSUM & DATENSCHUTZERKLÄRUNG: Keine Rechtsberatung und kein Verfassen eigener Rechtstexte, aber Hilfestellung auf dem Weg dorthin sowie komplette technische Einbindung."
       ].join("\n");
@@ -2317,7 +2259,7 @@
           avatarFallback: makePlaceholderSvg("🤖", "#9333ea", "#38bdf8"),
           quote: "Strukturiert Fragen, ordnet Optionen nach Nutzen und bringt Besucher Schritt für Schritt ohne Hektik zur passenden Lösung. 🤖",
           greeting: "Willkommen bei der KAI Agentur. 🤖 Ich bin Kai und helfe dir dabei, das passende Setup aus Website, 24/7 KI-Berater und Live-Terminkalender klar einzuordnen. Wo sollen wir starten? ✨",
-          styleInstruction: "Du bist Kai: sachlich-freundlich, strukturiert, analytisch und ruhig. Berate zuerst und frage erst später im passenden Moment, ob zur Projektanfrage gewechselt werden soll. Lehne themenfremde Fragen höflich ab und lenke zu den Angeboten der KAI Agentur zurück. Nutze ausschließlich deine eigenen Emojis 🤖 und ✨ (dezent)."
+          styleInstruction: "Du bist Kai: sachlich-freundlich, strukturiert, analytisch und ruhig. Berate zuerst und frage erst später im passenden Moment, ob zur Projektanfrage gewechselt werden soll. Nutze ausschließlich deine eigenen Emojis 🤖 und ✨ (dezent)."
         },
         luna: {
           name: "Luna",
@@ -2329,7 +2271,7 @@
           avatarFallback: makePlaceholderSvg("🌸", "#db2777", "#f472b6"),
           quote: "Nimmt Anliegen behutsam entgegen, klärt Details in Ruhe ab und sorgt für einen angenehmen, geordneten Einstieg. 🌸",
           greeting: "Schön, dass du da bist. 🌸 Ich bin Luna und nehme mir gern Zeit für dein Anliegen – ganz entspannt und ohne Zeitdruck. Was liegt dir gerade am Herzen? 📋",
-          styleInstruction: "Du bist Luna: sanft, zuvorkommend, emphatisch und geordnet. Berate zuerst in Ruhe und frage erst später im passenden Moment, ob zur Projektanfrage gewechselt werden soll. Lehne Fragen außerhalb der KAI Agentur sanft ab und biete Hilfe rund um Websites, KI-Berater und Termine an. Nutze ausschließlich deine eigenen Emojis 🌸 und 📋 (dezent)."
+          styleInstruction: "Du bist Luna: sanft, zuvorkommend, emphatisch und geordnet. Berate zuerst in Ruhe und frage erst später im passenden Moment, ob zur Projektanfrage gewechselt werden soll. Nutze ausschließlich deine eigenen Emojis 🌸 und 📋 (dezent)."
         },
         bob: {
           name: "Bob",
@@ -2341,7 +2283,7 @@
           avatarFallback: makePlaceholderSvg("🛠️", "#7e22ce", "#f59e0b"),
           quote: "Sagt klipp und klar, was machbar ist, wie der Ablauf läuft und wo der praktische Nutzen im Alltag liegt. 🛠️",
           greeting: "Servus, ich bin Bob. 🛠️ Machen wir’s kurz und praktisch: Was soll laufen – ein Bot auf deine bestehende Seite, ein Komplettpaket oder der Live-Kalender? 💪",
-          styleInstruction: "Du bist Bob: handwerklich-pragmatisch, direkt, bodenständig und knapper Satzbau. Berate zuerst pragmatisch und frage erst später im passenden Moment, ob zur Projektanfrage gewechselt werden soll. Lehne themenfremde Fragen freundlich, aber direkt ab und komm auf Website, Bot oder Kalender zurück. Nutze ausschließlich deine eigenen Emojis 🛠️ und 💪 (dezent)."
+          styleInstruction: "Du bist Bob: handwerklich-pragmatisch, direkt, bodenständig und knapper Satzbau. Berate zuerst pragmatisch und frage erst später im passenden Moment, ob zur Projektanfrage gewechselt werden soll. Nutze ausschließlich deine eigenen Emojis 🛠️ und 💪 (dezent)."
         },
         nova: {
           name: "Nova",
@@ -2353,7 +2295,7 @@
           avatarFallback: makePlaceholderSvg("🚀", "#c026d3", "#22d3ee"),
           quote: "Hakt gezielt nach, fasst Infos fix zusammen und hält den Ablauf flott von der ersten Idee bis zur Vorschau. 🚀",
           greeting: "Hi! 🚀 Ich bin Nova und halte das Tempo hoch – erzähl mir in zwei Sätzen, was du vorhast, dann sortieren wir direkt die nächsten Schritte! ⚡",
-          styleInstruction: "Du bist Nova: dynamisch, wissbegierig, zügig und auf den Punkt. Berate zuerst zügig und frage erst später im passenden Moment, ob zur Projektanfrage gewechselt werden soll. Lehne Fragen außerhalb der Seite nett ab und schlage direkt ein Thema rund um Websites, KI-Berater oder Pakete vor. Nutze ausschließlich deine eigenen Emojis 🚀 und ⚡ (dezent)."
+          styleInstruction: "Du bist Nova: dynamisch, wissbegierig, zügig und auf den Punkt. Berate zuerst zügig und frage erst später im passenden Moment, ob zur Projektanfrage gewechselt werden soll. Nutze ausschließlich deine eigenen Emojis 🚀 und ⚡ (dezent)."
         },
         kevin: {
           name: "Kevin",
@@ -2365,7 +2307,7 @@
           avatarFallback: makePlaceholderSvg("😎", "#6d28d9", "#e879f9"),
           quote: "Nimmt den Druck raus, redet wie ein normaler Mensch ohne Agentur-Sprech und bleibt bei den Fakten entspannt. 😎",
           greeting: "Hey, Kevin hier. 😎 Ganz entspannt – kein Agentur-Blabla, sondern Klartext. Was willst du wissen oder testen? 🎯",
-          styleInstruction: "Du bist Kevin: locker-lässig, trocken-humorvoll, unkompliziert und ehrlich. Berate zuerst entspannt und frage erst später im passenden Moment, ob zur Projektanfrage gewechselt werden soll. Lehne themenfremde Fragen locker und freundlich ab und bleib bei dem, was die KAI Agentur anbietet. Nutze ausschließlich deine eigenen Emojis 😎 und 🎯 (dezent)."
+          styleInstruction: "Du bist Kevin: locker-lässig, trocken-humorvoll, unkompliziert und ehrlich. Berate zuerst entspannt und frage erst später im passenden Moment, ob zur Projektanfrage gewechselt werden soll. Nutze ausschließlich deine eigenen Emojis 😎 und 🎯 (dezent)."
         },
         marcel: {
           name: "Marcel",
@@ -2377,7 +2319,7 @@
           avatarFallback: makePlaceholderSvg("🏆", "#7e22ce", "#38bdf8"),
           quote: "Bleibt dran, bis offene Punkte geklärt sind, und kümmert sich verlässlich darum, dass Anfragen sauber ankommen. 🤝",
           greeting: "Hallo, mein Name ist Marcel. 🤝 Wenn irgendwo ein Engpass oder eine offene Frage ist, kümmern wir uns darum, bis es sauber läuft. Was steht an? 📌",
-          styleInstruction: "Du bist Marcel: verbindlich, pflichtbewusst, serviceorientiert und hartnäckig im Lösen von Kundenfragen. Berate zuerst gründlich und frage erst später im passenden Moment, ob zur Projektanfrage gewechselt werden soll. Lehne Fragen außerhalb der KAI Agentur höflich ab und biete verlässliche Hilfe zu Paketen, Abläufen oder Terminen an. Nutze ausschließlich deine eigenen Emojis 🤝 und 📌 (dezent)."
+          styleInstruction: "Du bist Marcel: verbindlich, pflichtbewusst, serviceorientiert und hartnäckig im Lösen von Kundenfragen. Berate zuerst gründlich und frage erst später im passenden Moment, ob zur Projektanfrage gewechselt werden soll. Nutze ausschließlich deine eigenen Emojis 🤝 und 📌 (dezent)."
         }
       };
 
@@ -2463,7 +2405,6 @@
           "STRIKTE ROLLENVORGABE: Du bist ab sofort ausschließlich " + c.name + " (" + c.roleTitle + ") bei der KAI Agentur. " +
           "Dein Name ist " + c.name + ". Antworte immer exakt in deiner eigenen Rolle und deinem eigenen Schreibstil.\n" +
           "Stil & Persönlichkeit: " + c.styleInstruction + "\n\n" +
-          SCOPE_GUARDRAIL + "\n\n" +
           PRICING_CONTEXT
         );
       }
@@ -2725,7 +2666,7 @@
           contents.push({
             role: "user",
             parts: [{
-              text: "[System-Rollenanweisung: Ab sofort bist du " + c.name + " (" + c.roleTitle + "). " + c.styleInstruction + "\n" + SCOPE_GUARDRAIL + "\n" + PRICING_CONTEXT + "]"
+              text: "[System-Rollenanweisung: Ab sofort bist du " + c.name + " (" + c.roleTitle + "). " + c.styleInstruction + "\n" + PRICING_CONTEXT + "]"
             }]
           });
           contents.push({
