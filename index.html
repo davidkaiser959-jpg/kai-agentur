@@ -613,10 +613,25 @@
       font-weight: 600;
     }
 
+    .hero-choose-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 20%, transparent);
+      border: 1px solid var(--card-border);
+      color: var(--accent-bright);
+      font-size: clamp(0.8rem, 1.6vw, 0.94rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
     .hero-stage {
-      --stage-size: min(84vw, 66dvh, 620px);
-      --avatar-size: clamp(74px, calc(var(--stage-size) * 0.185), 118px);
-      --orbit-radius: calc(var(--stage-size) * 0.5 - var(--avatar-size) * 0.25);
+      --stage-size: min(86vw, 66dvh, 640px);
+      --avatar-size: clamp(88px, calc(var(--stage-size) * 0.215), 136px);
+      --orbit-radius: calc(var(--stage-size) * 0.5 - var(--avatar-size) * 0.24);
       position: relative;
       width: var(--stage-size);
       height: var(--stage-size);
@@ -784,8 +799,8 @@
 
     .seamless-avatar-wrap {
       position: relative;
-      width: calc(var(--stage-size) * 0.58);
-      height: calc(var(--stage-size) * 0.58);
+      width: calc(var(--stage-size) * 0.62);
+      height: calc(var(--stage-size) * 0.62);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1021,6 +1036,31 @@
       border-radius: var(--radius);
       padding: 24px 22px;
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-visual {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: min(14px, var(--radius));
+      border: 1px solid var(--card-border);
+      margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      display: block;
+    }
+
+    .feature-visual {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: min(14px, var(--radius));
+      border: 1px solid var(--card-border);
+      margin-top: 16px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      display: block;
     }
 
     .card-icon {
@@ -1361,11 +1401,6 @@
       gap: 12px;
     }
 
-    .outside-cta-wrap {
-      max-width: 860px;
-      margin: 18px auto 0;
-    }
-
     /* Footer */
     footer {
       border-top: 1px solid var(--card-border);
@@ -1380,6 +1415,18 @@
       justify-content: space-between;
       align-items: center;
       gap: 14px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      line-height: 1.35;
+    }
+
+    .footer-slogan {
+      font-size: 0.84rem;
+      opacity: 0.9;
     }
 
     .footer-links {
@@ -1616,15 +1663,15 @@
       }
 
       .hero-stage {
-        --stage-size: min(92vw, 62dvh, 520px);
-        --avatar-size: clamp(64px, calc(var(--stage-size) * 0.175), 94px);
+        --stage-size: min(92vw, 62dvh, 540px);
+        --avatar-size: clamp(76px, calc(var(--stage-size) * 0.2), 112px);
       }
     }
 
     @media (max-width: 560px) {
       .hero-stage {
-        --stage-size: min(94vw, 56dvh, 390px);
-        --avatar-size: clamp(56px, calc(var(--stage-size) * 0.165), 68px);
+        --stage-size: min(94vw, 56dvh, 410px);
+        --avatar-size: clamp(68px, calc(var(--stage-size) * 0.195), 82px);
       }
 
       .hero-orbit-tag {
@@ -1690,7 +1737,8 @@
     <section id="start" class="hero-full">
       <div class="hero-top">
         <h1 class="hero-uv-title">Deine Website. Dein KI-Berater.</h1>
-        <p class="hero-uv-sub">24/7 KI-Berater &amp; Websites – Kunden automatisch informieren &amp; gewinnen. 🌐</p>
+        <p class="hero-uv-sub">24/7 KI-Berater &amp; Websites, die Kunden automatisch informieren 💡</p>
+        <div class="hero-choose-hint">✨ Wähle deinen Berater</div>
       </div>
 
       <div class="hero-stage" aria-label="Berater im Kreis">
@@ -1796,9 +1844,9 @@
     <section id="verkauf" class="sales-punch-section">
       <div class="container">
         <div class="sales-copy-box">
-          <h2 class="sales-headline">Starkes Design. Schnelle Antworten. Mehr Anfragen. 🎨 ⚡ 📈</h2>
+          <h2 class="sales-headline">Klares Design. Schnelle Antworten. ✨</h2>
           <p class="sales-body">
-            Schluss mit unbeantworteten Anfragen und austauschbaren Seiten: Wir machen dein Unternehmen online stark sichtbar 💬 und richten dir deinen eigenen KI-Berater ein 🤖, der rund um die Uhr für deine Besucher da ist. Freundlich, blitzschnell ⚡ und genau nach deinem Stil.
+            Weniger unbeantwortete Fragen und austauschbare Seiten: Wir gestalten Websites nach deinem Stil und richten auf Wunsch einen 24/7-KI-Berater ein, der Besucher rund um die Uhr informiert und Anfragen strukturiert erfasst – passend zu deinem Betrieb und deinem Tonfall.
           </p>
         </div>
       </div>
@@ -1809,22 +1857,22 @@
       <div class="container">
         <div class="section-head">
           <h2 id="benefitsTitle">Was Kai als 24/7 KI-Berater für deine Website übernimmt 🤖</h2>
-          <p>Weniger verpasste Anfragen während der Arbeit, mehr echte Kundenanfragen direkt in deinem Postfach. 📬</p>
+          <p>Auch nachts und außerhalb deiner Zeiten erreichbar – strukturierte Anfragen landen direkt in deinem Postfach. 📬</p>
         </div>
 
         <div class="grid-3">
           <div class="card">
-            <span class="card-icon">💬</span>
+            <img src="./chat.jpg" alt="Sofortige Antworten im Chat" class="card-visual" loading="lazy" />
             <h3>Sofortige Antworten</h3>
             <p>Erklärt Leistungen, Öffnungszeiten, Preise und Abläufe direkt im Chat – ohne Wartezeit für deine Besucher. ⚡</p>
           </div>
           <div class="card">
-            <span class="card-icon">📅</span>
+            <img src="./kalender.jpg" alt="Termin- und Rückrufanfragen" class="card-visual" loading="lazy" />
             <h3>Termin- &amp; Rückrufanfragen</h3>
             <p>Statt Besucher an lose Kontaktanfragen zu verlieren, werden gezielt Name, Anliegen sowie Termin- oder Rückrufwunsch abgefragt – auf Wunsch mit Live-Kalender. 🗓️</p>
           </div>
           <div class="card">
-            <span class="card-icon">📩</span>
+            <img src="./mail.jpg" alt="Automatische E-Mail-Zusammenfassung" class="card-visual" loading="lazy" />
             <h3>Automatische E-Mail an dich &amp; Kunden</h3>
             <p>Jede Anfrage geht automatisiert per E-Mail an dich und den Kunden – sauber zusammengefasst, damit du direkt nachfassen kannst. ✅</p>
           </div>
@@ -1879,6 +1927,7 @@
               <li><span>📩</span><span>Automatische E-Mail-Zusammenfassung an dich &amp; den Kunden</span></li>
               <li><span>🔐</span><span>Saubere Einbindung auf deiner bestehenden Website ohne Passwort-Weitergabe</span></li>
             </ul>
+            <img src="./24-7.jpg" alt="24/7 Betrieb des KI-Beraters" class="feature-visual" loading="lazy" />
           </div>
           <div class="price-panel">
             <div class="price-main">490 €</div>
@@ -1980,6 +2029,7 @@
             <p class="pkg-desc" style="margin-top: 8px; margin-bottom: 0; color: var(--text);">
               Feste Terminbuchung direkt über den KI-Bot mit automatischem Kalender-Abgleich. Wird am Telefon oder im Team manuell ein Termin eingetragen, erkennt und blockiert das System den Zeitraum sofort, damit keine Doppelbuchungen entstehen – inklusive Bestätigung per E-Mail an dich und den Kunden. 🔄
             </p>
+            <img src="./kalender.jpg" alt="Live-Terminkalender mit Echtzeit-Abgleich" class="feature-visual" loading="lazy" />
           </div>
           <div class="price-panel">
             <div class="price-main">490 €</div>
@@ -2084,6 +2134,7 @@
           </p>
           <div class="cta-buttons">
             <button type="button" class="btn btn-uv" id="ctaChatBtn" data-prefill-chat="Termin anfragen">Termin mit Kai anfragen 💬</button>
+            <a href="projektanfrage.html" class="btn btn-uv-outline">📝 Projektanfrage</a>
             <a href="mailto:kai.agentur@gmail.com?subject=Anfrage%20KAI%20Agentur" class="btn btn-email" aria-label="E-Mail senden">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--accent-dark);">
                 <rect x="2" y="4" width="20" height="16" rx="3"></rect>
@@ -2098,17 +2149,16 @@
             </a>
           </div>
         </div>
-
-        <div class="outside-cta-wrap">
-          <a href="projektanfrage.html" class="btn btn-uv-outline">📝 Projektanfrage</a>
-        </div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container footer-inner">
-      <span>© 2026 KAI Agentur – Kunden · Automatisch · Informieren</span>
+      <div class="footer-brand">
+        <div>© 2026 KAI Agentur</div>
+        <div class="footer-slogan">Kunden · Automatisch · Informieren</div>
+      </div>
       <nav class="footer-links" aria-label="Fußzeilen-Navigation">
         <a href="ueber-uns.html" class="footer-tab">✨ Über uns</a>
         <a href="ablauf.html" class="footer-tab">🧭 Ablauf</a>
