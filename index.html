@@ -579,7 +579,7 @@
       align-items: center;
       text-align: center;
       padding: 16px 12px 14px;
-      gap: 8px;
+      gap: 10px;
       position: relative;
       overflow: hidden;
       background: var(--hero-bg);
@@ -612,20 +612,21 @@
       font-weight: 600;
     }
 
+    /* Symbol „Wähle deinen Berater“ oben zwischen Kai und Nova */
     .hero-circle-badge {
       position: absolute;
-      top: -14px;
-      left: 50%;
+      top: -26px;
+      left: 65%;
       transform: translateX(-50%);
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 15px;
+      padding: 6px 15px;
       border-radius: 999px;
       background: var(--bg-soft);
       border: 1px solid var(--accent-pink);
       color: var(--accent-bright);
-      font-size: clamp(0.78rem, 1.5vw, 0.92rem);
+      font-size: clamp(0.76rem, 1.45vw, 0.9rem);
       font-weight: 800;
       letter-spacing: 0.02em;
       white-space: nowrap;
@@ -635,8 +636,8 @@
     }
 
     .hero-stage {
-      --stage-size: min(86vw, 66dvh, 640px);
-      --avatar-size: clamp(88px, calc(var(--stage-size) * 0.215), 136px);
+      --stage-size: min(86vw, 64dvh, 620px);
+      --avatar-size: clamp(86px, calc(var(--stage-size) * 0.21), 132px);
       --orbit-radius: calc(var(--stage-size) * 0.5 - var(--avatar-size) * 0.24);
       position: relative;
       width: var(--stage-size);
@@ -645,7 +646,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: auto;
+      margin: 22px auto auto;
       z-index: 2;
     }
 
@@ -689,7 +690,7 @@
       filter: brightness(1.08);
     }
 
-    /* Gleichmäßiger 60°-Abstand im Kreis */
+    /* Gleichmäßiger 60°-Abstand im Kreis: Kai (0°), Nova (60°), Kevin (120°), Marcel (180°), Bob (240°), Luna (300°) */
     .hero-orbit-btn[data-char="kai"]    { --angle: 0deg; }
     .hero-orbit-btn[data-char="nova"]   { --angle: 60deg; }
     .hero-orbit-btn[data-char="kevin"]  { --angle: 120deg; }
@@ -1080,7 +1081,7 @@
     .pricing-toggle-wrap {
       display: flex;
       justify-content: center;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .pricing-arrow-btn {
@@ -1144,7 +1145,7 @@
 
     .pricing-collapsible-inner {
       overflow: hidden;
-      padding: 4px 2px 12px;
+      padding: 6px 2px 16px;
     }
 
     /* Solo KI-Bot: Schönes Blau + dynamisches Bild des gewählten Beraters */
@@ -1330,7 +1331,6 @@
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
     }
 
-    /* Farbpsychologie (Bronze, Silber, Gold) ohne Edelmetall-Texte */
     .pkg-card.tier-bronze {
       background: linear-gradient(165deg, rgba(66, 36, 20, 0.92), rgba(28, 15, 9, 0.96));
       border: 1px solid rgba(205, 127, 50, 0.55);
@@ -1454,7 +1454,7 @@
       width: 100%;
     }
 
-    /* Live-Terminkalender App Add-on (Platin-Farbwelt, hochwertige Verkaufspräsentation) */
+    /* Live-Terminkalender App Add-on */
     .live-cal-box {
       max-width: 1120px;
       margin: 0 auto 64px;
@@ -1858,12 +1858,52 @@
       background: color-mix(in srgb, var(--accent) 26%, transparent);
     }
 
-    /* Chat Bubble */
-    .chat-launcher {
+    /* Unten rechts: Pfeil nach oben + Chat Bubble */
+    .floating-dock {
       position: fixed;
       right: 18px;
       bottom: calc(18px + env(safe-area-inset-bottom));
       z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .floating-dock.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .scroll-top-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--accent-pink);
+      font-size: 1.25rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), var(--glow);
+      transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .scroll-top-btn:hover {
+      transform: translateY(-2px);
+      background: color-mix(in srgb, var(--accent) 28%, var(--bg-soft));
+      box-shadow: var(--glow-strong);
+    }
+
+    .chat-launcher {
       background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-3));
       color: #fff;
       border: 1px solid var(--accent-pink);
@@ -1876,16 +1916,12 @@
       gap: 10px;
       cursor: pointer;
       box-shadow: var(--glow);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(16px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
     }
 
-    .chat-launcher.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
+    .chat-launcher:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--glow-strong);
     }
 
     .chat-launcher-avatar {
@@ -2072,15 +2108,22 @@
       }
 
       .hero-stage {
-        --stage-size: min(92vw, 62dvh, 540px);
+        --stage-size: min(92vw, 60dvh, 520px);
         --avatar-size: clamp(76px, calc(var(--stage-size) * 0.2), 112px);
       }
     }
 
     @media (max-width: 560px) {
       .hero-stage {
-        --stage-size: min(94vw, 56dvh, 410px);
-        --avatar-size: clamp(68px, calc(var(--stage-size) * 0.195), 82px);
+        --stage-size: min(94vw, 54dvh, 390px);
+        --avatar-size: clamp(66px, calc(var(--stage-size) * 0.19), 80px);
+      }
+
+      .hero-circle-badge {
+        top: -24px;
+        left: 66%;
+        font-size: 0.72rem;
+        padding: 4px 11px;
       }
 
       .hero-orbit-tag {
@@ -2094,6 +2137,17 @@
 
       .brand-sub {
         font-size: 0.64rem;
+      }
+
+      .scroll-top-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
+      }
+
+      .chat-launcher {
+        padding: 6px 14px 6px 7px;
+        font-size: 0.88rem;
       }
     }
   </style>
@@ -2364,7 +2418,7 @@
               </div>
             </div>
 
-            <!-- Die 3 Komplettpakete (Farbpsychologie Bronze/Silber/Gold ohne Edelmetall-Labels) -->
+            <!-- Die 3 Komplettpakete -->
             <div class="packages-section-wrap">
               <div class="packages-head">
                 <h3>Die 3 Komplettpakete – Website &amp; 24/7 KI-Berater 🌐</h3>
@@ -2449,7 +2503,7 @@
               </div>
             </div>
 
-            <!-- Zubuchbares App-Add-on: Live-Terminkalender-App (Platin-Farbwelt, hochwertige Verkaufspräsentation) -->
+            <!-- Zubuchbares App-Add-on: Live-Terminkalender-App -->
             <div class="live-cal-box" id="live-kalender">
               <div class="live-cal-top">
                 <div>
@@ -2468,7 +2522,7 @@
                 <div class="price-panel price-panel-platinum">
                   <div class="price-main">1.190 €</div>
                   <div class="price-caption">einmalig</div>
-                  <div class="price-sub price-sub-platinum">+ 49 € / Monat</div>
+                  <div class="price-sub price-sub-platinum">+ 69 € / Monat</div>
                   <div class="price-caption">App-Betrieb, Echtzeit-Sync &amp; Support</div>
                   <button type="button" class="btn btn-platinum offer-cta" data-package="Live Kalender app 📱">Live-Kalender-App anfragen 📱</button>
                 </div>
@@ -2667,16 +2721,19 @@
     </div>
   </footer>
 
-  <!-- Chat Bubble -->
-  <button type="button" class="chat-launcher" id="chatLauncher" aria-label="Chat öffnen">
-    <img
-      id="launcherAvatarImg"
-      class="chat-launcher-avatar"
-      src="./kai.png"
-      alt="Chat Avatar"
-    />
-    <span id="launcherLabel">Kai fragen 🤖</span>
-  </button>
+  <!-- Unten rechts: Pfeil nach oben + Chat Bubble -->
+  <div class="floating-dock" id="floatingDock">
+    <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Nach oben zur Startseite scrollen" title="Nach oben scrollen">↑</button>
+    <button type="button" class="chat-launcher" id="chatLauncher" aria-label="Chat öffnen">
+      <img
+        id="launcherAvatarImg"
+        class="chat-launcher-avatar"
+        src="./kai.png"
+        alt="Chat Avatar"
+      />
+      <span id="launcherLabel">Kai fragen 🤖</span>
+    </button>
+  </div>
 
   <!-- Chat Fenster -->
   <div class="chat-window" id="chatWindow" role="dialog" aria-label="Live Chat">
@@ -2736,9 +2793,10 @@
         "- Paket 1 · Starter: 990 € einmalig + 79 € / Monat (1 Monat gratis). 1–3 Seiten, KI-Berater, Google-Anmeldung, technische Einbindung bereitgestellter Rechtstexte.",
         "- Paket 2 · Business: 1.690 € einmalig + 119 € / Monat (2 Monate gratis). Bis zu 6 Seiten, KI-Berater, Google-Integration, E-Mail- & Rechnungsdesign sowie Visitenkartendesign.",
         "- Paket 3 · Premium: 2.490 € einmalig + 159 € / Monat (3 Monate gratis). Individuelles Design, mehrere Leistungsbereiche & Teams, maßgeschneiderte Anfrage-/Terminfunktionen, Google-Profil, Priority-Support.",
-        "- Zusätzliches App-Add-on (Live-Terminkalender-App mit Echtzeit-Abgleich): 1.190 € einmalig + 49 € / Monat (Rollen-Logins, Zimmer-/Teamsteuerung, Echtzeit-Sperrung gegen Doppelbuchungen).",
+        "- Zusätzliches App-Add-on (Live-Terminkalender-App mit Echtzeit-Abgleich): 1.190 € einmalig + 69 € / Monat (Rollen-Logins, Zimmer-/Teamsteuerung, Echtzeit-Sperrung gegen Doppelbuchungen).",
+        "- PFLICHTANTWORT LIVE-KALENDER VORAUSSETZUNGEN: Wenn jemand fragt, ob man für den Live-Kalender / die Live-Terminkalender-App noch etwas braucht oder was dafür vorausgesetzt wird, antworte exakt mit diesem Satz (und füge bei Bedarf nur agenturbezogene Details hinzu): „Der KI-Bot ist das Mindeste, was Sie dafür brauchen – und auf Wunsch machen wir auch gerne eine komplette Website.“",
         "- Einzelleistungen: Visitenkarten-Design 99 € einmalig, Google-Anmeldung & Maps-Setup 149 € einmalig, E-Mail- & Rechnungsdesign 199 € einmalig, Solo-Website (ohne KI) 690 € einmalig + 39 € / Monat.",
-        "- STRIKTE THEMEN-REGEL: Beantworte ausschließlich Fragen zum Nutzen, zu den Leistungen, Paketen, Preisen, Abläufen oder zur Kontaktaufnahme/Anfrage der KAI Agentur. Wenn jemand nach themenfremden Dingen fragt (z. B. Allgemeinwissen, Hausaufgaben, fremde Themen außerhalb der Agentur), lehne das freundlich ab und lenke zurück zu den Angeboten der KAI Agentur.",
+        "- STRIKTE THEMEN-REGEL: Beantworte ausschließlich Fragen zugunsten und im Rahmen der KAI Agentur (Leistungen, Pakete, Preise, KI-Berater, Live-Terminkalender-App, Abläufe, Sicherheit oder Kontakt/Projektanfrage). Wenn jemand nach themenfremden Dingen fragt (z. B. Allgemeinwissen, Rezepte, Politik, Sport, Programmieraufgaben außerhalb der Agentur oder fremde Themen), verneine das höflich und leite freundlich zurück zu den Angeboten der KAI Agentur.",
         "- Gesprächsverhalten: Berate zuerst ausführlich und beantworte Fragen. Frage erst im passenden Moment oder gegen Ende des Gesprächs freundlich nach, ob der Nutzer zur Projektanfrage möchte.",
         "- Prozess & Sicherheit: Live-Vorschau über unsere Muster-Domain; wir fragen niemals nach Passwörtern.",
         "- IMPRESSUM & DATENSCHUTZERKLÄRUNG: Keine Rechtsberatung und kein Verfassen eigener Rechtstexte, aber Hilfestellung auf dem Weg dorthin sowie komplette technische Einbindung."
@@ -2923,6 +2981,8 @@
       const ctaChatBtn = document.getElementById("ctaChatBtn");
       const chatInput = document.getElementById("chatInput");
       const chatMessages = document.getElementById("chatMessages");
+      const floatingDock = document.getElementById("floatingDock");
+      const scrollTopBtn = document.getElementById("scrollTopBtn");
       const chatLauncher = document.getElementById("chatLauncher");
       const chatWindow = document.getElementById("chatWindow");
       const chatClose = document.getElementById("chatClose");
@@ -3028,7 +3088,6 @@
         if (popoverQuote) popoverQuote.textContent = c.quote;
         if (popoverChatBtn) popoverChatBtn.textContent = "Mit " + c.name + " chatten " + charEmoji;
 
-        /* Bild & Beschreibung im Solo-KI-Bot-Angebot automatisch synchronisieren */
         setAvatarWithFallback(soloAdvisorImg, c);
         if (soloAdvisorImg) soloAdvisorImg.alt = c.name;
         if (soloAdvisorName) soloAdvisorName.textContent = c.roleTitle;
@@ -3094,17 +3153,28 @@
       });
 
       function updateBubbleVisibility() {
-        if (!chatLauncher) return;
+        if (!floatingDock) return;
         const heroEl = document.getElementById("start");
         const threshold = heroEl ? Math.max(120, heroEl.offsetHeight * 0.45) : 260;
         if (window.scrollY > threshold || chatWindow.classList.contains("open")) {
-          chatLauncher.classList.add("visible");
+          floatingDock.classList.add("visible");
         } else {
-          chatLauncher.classList.remove("visible");
+          floatingDock.classList.remove("visible");
         }
       }
 
       window.addEventListener("scroll", updateBubbleVisibility, { passive: true });
+
+      if (scrollTopBtn) {
+        scrollTopBtn.addEventListener("click", function () {
+          const startEl = document.getElementById("start");
+          if (startEl) {
+            startEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+      }
 
       function setChatOpen(isOpen, prefillText) {
         if (!chatWindow) return;
@@ -3113,7 +3183,7 @@
           closeAppLightbox();
           chatWindow.classList.add("open");
           chatWindow.style.display = "flex";
-          if (chatLauncher) chatLauncher.classList.add("visible");
+          if (floatingDock) floatingDock.classList.add("visible");
           if (chatInput) {
             if (typeof prefillText === "string" && prefillText.trim() !== "") {
               chatInput.value = prefillText.trim();
