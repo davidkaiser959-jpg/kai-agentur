@@ -612,24 +612,27 @@
       font-weight: 600;
     }
 
-    /* Symbol „Wähle deinen Berater“ oben zwischen Kai und Nova */
+    /* Sprechblase ohne Pfeil exakt an der Position des roten Kreuzes (rechts unterhalb von Kai) */
     .hero-circle-badge {
       position: absolute;
-      top: -26px;
-      left: 65%;
-      transform: translateX(-50%);
+      top: 15%;
+      left: 79%;
+      transform: translate(-50%, -50%);
       display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 15px;
-      border-radius: 999px;
-      background: var(--bg-soft);
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 7px 12px;
+      border-radius: 18px 18px 18px 4px;
+      background: color-mix(in srgb, var(--bg-soft) 92%, transparent);
       border: 1px solid var(--accent-pink);
       color: var(--accent-bright);
-      font-size: clamp(0.76rem, 1.45vw, 0.9rem);
+      font-size: clamp(0.72rem, 1.3vw, 0.85rem);
       font-weight: 800;
-      letter-spacing: 0.02em;
+      line-height: 1.22;
+      text-align: left;
       white-space: nowrap;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6), var(--glow);
       z-index: 5;
       pointer-events: none;
@@ -1148,7 +1151,7 @@
       padding: 6px 2px 16px;
     }
 
-    /* Solo KI-Bot: Schönes Blau + dynamisches Bild des gewählten Beraters */
+    /* Solo KI-Bot: Schönes Blau */
     .offer-box {
       background: linear-gradient(155deg, rgba(14, 52, 118, 0.92), rgba(7, 22, 54, 0.96));
       border: 1px solid rgba(96, 165, 250, 0.55);
@@ -1167,54 +1170,6 @@
       background: linear-gradient(135deg, #2563eb, #0284c7) !important;
       color: #ffffff !important;
       border: 1px solid rgba(147, 197, 253, 0.6);
-    }
-
-    .solo-selected-advisor {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-top: 20px;
-      padding: 14px 16px;
-      border-radius: min(16px, var(--radius));
-      background: rgba(8, 25, 62, 0.78);
-      border: 1px solid rgba(96, 165, 250, 0.4);
-    }
-
-    .solo-selected-avatar {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #93c5fd;
-      background: #0b1e46;
-      flex-shrink: 0;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
-    }
-
-    .solo-selected-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .solo-selected-kicker {
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #93c5fd;
-    }
-
-    .solo-selected-name {
-      font-size: 1.05rem;
-      font-weight: 850;
-      color: #ffffff;
-    }
-
-    .solo-selected-desc {
-      font-size: 0.86rem;
-      color: #dbeafe;
-      line-height: 1.45;
     }
 
     .offer-list {
@@ -1805,6 +1760,50 @@
       gap: 12px;
     }
 
+    /* Sticky Track für den Pfeil-nach-oben-Button direkt über der dünnen Footer-Linie */
+    .scroll-top-track {
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+      padding: 0 18px 14px;
+      pointer-events: none;
+    }
+
+    .scroll-top-btn {
+      position: sticky;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--accent-pink);
+      font-size: 1.25rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), var(--glow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease, box-shadow 0.2s ease;
+      z-index: 58;
+    }
+
+    .scroll-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .scroll-top-btn:hover {
+      transform: translateY(-2px);
+      background: color-mix(in srgb, var(--accent) 28%, var(--bg-soft));
+      box-shadow: var(--glow-strong);
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--card-border);
@@ -1858,7 +1857,7 @@
       background: color-mix(in srgb, var(--accent) 26%, transparent);
     }
 
-    /* Unten rechts: Pfeil nach oben + Chat Bubble */
+    /* Unten rechts: Chat Bubble */
     .floating-dock {
       position: fixed;
       right: 18px;
@@ -1877,30 +1876,6 @@
       opacity: 1;
       pointer-events: auto;
       transform: translateY(0);
-    }
-
-    .scroll-top-btn {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: var(--bg-soft);
-      color: var(--text);
-      border: 1px solid var(--accent-pink);
-      font-size: 1.25rem;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), var(--glow);
-      transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
-      flex-shrink: 0;
-    }
-
-    .scroll-top-btn:hover {
-      transform: translateY(-2px);
-      background: color-mix(in srgb, var(--accent) 28%, var(--bg-soft));
-      box-shadow: var(--glow-strong);
     }
 
     .chat-launcher {
@@ -2120,10 +2095,10 @@
       }
 
       .hero-circle-badge {
-        top: -24px;
-        left: 66%;
-        font-size: 0.72rem;
-        padding: 4px 11px;
+        top: 16%;
+        left: 80%;
+        font-size: 0.68rem;
+        padding: 5px 10px;
       }
 
       .hero-orbit-tag {
@@ -2139,10 +2114,15 @@
         font-size: 0.64rem;
       }
 
+      .scroll-top-track {
+        padding: 0 18px 14px;
+      }
+
       .scroll-top-btn {
-        width: 42px;
-        height: 42px;
-        font-size: 1.1rem;
+        bottom: calc(74px + env(safe-area-inset-bottom));
+        width: 44px;
+        height: 44px;
+        font-size: 1.15rem;
       }
 
       .chat-launcher {
@@ -2205,7 +2185,10 @@
 
       <div class="hero-stage" aria-label="Berater im Kreis">
         <div class="hero-circle-ring" aria-hidden="true"></div>
-        <div class="hero-circle-badge">✨ Wähle deinen Berater</div>
+        <div class="hero-circle-badge">
+          <span>✨ Wähle</span>
+          <span>deinen Berater</span>
+        </div>
 
         <!-- Mitte: Großes Hauptbild (öffnet Popover mit Charakter-Texten) -->
         <button type="button" class="hero-center-btn" id="heroCenterTrigger" aria-haspopup="dialog" aria-expanded="false" aria-label="Charakter-Infos und Stil öffnen">
@@ -2388,7 +2371,7 @@
 
         <div class="pricing-collapsible is-collapsed" id="pricingCollapsible">
           <div class="pricing-collapsible-inner">
-            <!-- Solo KI-Bot (Blau + dynamisches Bild des oben gewählten Beraters) -->
+            <!-- Solo KI-Bot (Blau, ohne Aktiver-Berater-Stil-Box) -->
             <div class="offer-box">
               <div>
                 <span class="pkg-badge offer-badge-blue">Solo KI-Bot 🤖</span>
@@ -2399,15 +2382,6 @@
                   <li><span>📩</span><span>Automatische E-Mail-Zusammenfassung an dich &amp; den Kunden</span></li>
                   <li><span>🔐</span><span>Saubere Einbindung auf deiner bestehenden Website ohne Passwort-Weitergabe</span></li>
                 </ul>
-
-                <div class="solo-selected-advisor" aria-live="polite">
-                  <img id="soloAdvisorImg" class="solo-selected-avatar" src="./kai.png" alt="Kai" />
-                  <div class="solo-selected-meta">
-                    <span class="solo-selected-kicker">Aktiver Berater-Stil</span>
-                    <div class="solo-selected-name" id="soloAdvisorName">Kai – Strategischer KI-Berater 🤖✨</div>
-                    <div class="solo-selected-desc" id="soloAdvisorQuote">Strukturiert Fragen, ordnet Optionen nach Nutzen und bringt Besucher Schritt für Schritt ohne Hektik zur passenden Lösung. 🤖</div>
-                  </div>
-                </div>
               </div>
               <div class="price-panel price-panel-blue">
                 <div class="price-main">490 €</div>
@@ -2702,6 +2676,11 @@
         </div>
       </div>
     </section>
+
+    <!-- Pfeil nach oben: schwebt unten rechts über dem Chat-Button, stoppt aber exakt an der dünnen Footer-Linie -->
+    <div class="scroll-top-track">
+      <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Nach oben zur Startseite scrollen" title="Nach oben scrollen">↑</button>
+    </div>
   </main>
 
   <footer>
@@ -2721,9 +2700,8 @@
     </div>
   </footer>
 
-  <!-- Unten rechts: Pfeil nach oben + Chat Bubble -->
+  <!-- Unten rechts: Chat Bubble -->
   <div class="floating-dock" id="floatingDock">
-    <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Nach oben zur Startseite scrollen" title="Nach oben scrollen">↑</button>
     <button type="button" class="chat-launcher" id="chatLauncher" aria-label="Chat öffnen">
       <img
         id="launcherAvatarImg"
@@ -2968,10 +2946,6 @@
       const popoverQuote = document.getElementById("popoverQuote");
       const popoverChatBtn = document.getElementById("popoverChatBtn");
 
-      const soloAdvisorImg = document.getElementById("soloAdvisorImg");
-      const soloAdvisorName = document.getElementById("soloAdvisorName");
-      const soloAdvisorQuote = document.getElementById("soloAdvisorQuote");
-
       const launcherAvatarImg = document.getElementById("launcherAvatarImg");
       const launcherLabel = document.getElementById("launcherLabel");
       const chatHeaderAvatar = document.getElementById("chatHeaderAvatar");
@@ -3088,11 +3062,6 @@
         if (popoverQuote) popoverQuote.textContent = c.quote;
         if (popoverChatBtn) popoverChatBtn.textContent = "Mit " + c.name + " chatten " + charEmoji;
 
-        setAvatarWithFallback(soloAdvisorImg, c);
-        if (soloAdvisorImg) soloAdvisorImg.alt = c.name;
-        if (soloAdvisorName) soloAdvisorName.textContent = c.roleTitle;
-        if (soloAdvisorQuote) soloAdvisorQuote.textContent = c.quote;
-
         setAvatarWithFallback(launcherAvatarImg, c);
         if (launcherAvatarImg) launcherAvatarImg.alt = c.name;
         if (launcherLabel) launcherLabel.textContent = c.name + " fragen " + charEmoji;
@@ -3153,13 +3122,15 @@
       });
 
       function updateBubbleVisibility() {
-        if (!floatingDock) return;
         const heroEl = document.getElementById("start");
         const threshold = heroEl ? Math.max(120, heroEl.offsetHeight * 0.45) : 260;
-        if (window.scrollY > threshold || chatWindow.classList.contains("open")) {
-          floatingDock.classList.add("visible");
-        } else {
-          floatingDock.classList.remove("visible");
+        const shouldShow = window.scrollY > threshold || (chatWindow && chatWindow.classList.contains("open"));
+
+        if (floatingDock) {
+          floatingDock.classList.toggle("visible", shouldShow);
+        }
+        if (scrollTopBtn) {
+          scrollTopBtn.classList.toggle("visible", shouldShow);
         }
       }
 
@@ -3184,6 +3155,7 @@
           chatWindow.classList.add("open");
           chatWindow.style.display = "flex";
           if (floatingDock) floatingDock.classList.add("visible");
+          if (scrollTopBtn) scrollTopBtn.classList.add("visible");
           if (chatInput) {
             if (typeof prefillText === "string" && prefillText.trim() !== "") {
               chatInput.value = prefillText.trim();
