@@ -447,6 +447,7 @@
       margin: 26px auto 0;
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 12px;
     }
 
@@ -469,9 +470,10 @@
       border-color: var(--card-border);
     }
 
+    /* Footer (wie index.html) */
     footer {
       border-top: 1px solid var(--card-border);
-      padding: 28px 0 40px;
+      padding: 28px 0 98px;
       color: var(--muted);
       font-size: 0.92rem;
     }
@@ -482,6 +484,18 @@
       justify-content: space-between;
       align-items: center;
       gap: 14px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      line-height: 1.35;
+    }
+
+    .footer-slogan {
+      font-size: 0.84rem;
+      opacity: 0.9;
     }
 
     .footer-links {
@@ -501,6 +515,12 @@
       color: var(--text);
       font-size: 0.86rem;
       font-weight: 650;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .footer-tab:hover {
+      border-color: var(--accent-pink);
+      background: color-mix(in srgb, var(--accent) 26%, transparent);
     }
 
     @media (max-width: 560px) {
@@ -633,7 +653,10 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>© 2026 KAI Agentur – Kunden · Automatisch · Informieren</span>
+      <div class="footer-brand">
+        <div>© 2026 KAI Agentur</div>
+        <div class="footer-slogan">Kunden · Automatisch · Informieren</div>
+      </div>
       <nav class="footer-links" aria-label="Fußzeilen-Navigation">
         <a href="ueber-uns.html" class="footer-tab">✨ Über uns</a>
         <a href="ablauf.html" class="footer-tab">🧭 Ablauf</a>
